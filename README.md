@@ -13,6 +13,7 @@ Then open http://localhost:8000
 - `index.html`: the page
 - `css/site.css`: design tokens at the top, then one block per section
 - `js/site.js`: giving panel, phone menu, the walk past the home photos and scroll motion
+- `js/ribbon.js`: the satin heart and the folding N
 - `img/`: logo, camp photographs, torn edges and brush strokes. `share.jpg` is the picture shown when the link is shared
 
 ## Giving
@@ -65,7 +66,9 @@ The middle of the page follows one camp day: morning at the outreach photograph,
 
 ### Wall, heart and ribbon
 
-Three supplied backgrounds give the white sections depth. The files the page uses were made from them: `img/wall.webp` (from `Whitebg.jpg`, made to repeat without a seam), `img/ribbon.webp` (from `bg.jpg`, cut out with its shadow) and the heart, redrawn as one line in `index.html` (from `Red Heart.jpg`). The wall passes at two thirds of the page's speed; change `.66` in `js/site.js` to make it slower or faster. The heart and ribbon use `data-drift`.
+`img/wall.webp` is the plaster behind the white sections. It passes at two thirds of the page's speed; change `.66` in `js/site.js` to make it slower or faster.
+
+The heart and the N are original artwork, drawn live by `js/ribbon.js`: one satin ribbon curls into a heart, the other lies across the page like a banner and folds into an N for Nissi. Their colours are `front` and `back` at the top of each shape. `img/heart.webp` and `img/ribbon-n.webp` are pictures of the finished shapes. They mark where each one comes to rest, and are shown when a device cannot draw them, so remake them if a shape or colour changes.
 
 ## Photo dome
 
