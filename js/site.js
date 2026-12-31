@@ -1,22 +1,101 @@
 {
-  // Giving panel: the button and message follow the chosen amount.
-  const covers = document.getElementById('covers');
-  const btn = document.getElementById('giveBtn');
-  const update = r => {
-    covers.textContent = r.dataset.c;
-    btn.textContent = 'Give UGX ' + r.value;
-    btn.href = 'https://wa.me/256782862777?text=' +
-      encodeURIComponent('Hello Nissi, I would like to give UGX ' + r.value + '.');
+  // Giving panel. The chosen cause, amount, currency and rhythm all reach the button and the message.
+  const AMOUNTS = { UGX: [40000, 100000, 200000, 400000], USD: [10, 25, 50, 100] };
+  const CAUSES = {
+    camp: {
+      to: 'the next camp',
+      does: ['Covers malaria medicine.', 'Helps buy medicine and test kits.', 'Helps buy medicine and test kits, and get them to the camp.', 'Supports a mobile clinic day.'],
+      any: 'Goes to medicine, test kits and transport.'
+    },
+    clinic: { to: 'the Mukono clinic', any: 'Goes towards building the Mukono health centre.' },
+    medicine: {
+      to: 'medicine',
+      does: ['Covers malaria medicine.', 'Helps pay for malaria tests and treatment.', 'Helps pay for malaria treatment and prenatal checks.', 'Helps pay for malaria treatment, prenatal checks and child wellness.'],
+      any: 'Goes to malaria treatment, prenatal checks and child wellness.'
+    },
+    school: { to: 'school visits', any: 'Goes towards teaching girls in more schools to make reusable pads.' }
   };
-  document.getElementById('gift').addEventListener('change', e => update(e.target));
-  update(document.querySelector('input[name=amt]:checked'));
+  const $ = id => document.getElementById(id);
+  const form = $('gift'), other = $('other'), btn = $('giveBtn');
+  const amounts = [...form.querySelectorAll('[name=amt]')];
+  const picked = name => form.querySelector(`[name=${name}]:checked`)?.value;
+  const link = key => /^https:\/\//.test(form.dataset[key]) ? form.dataset[key] : '';
+  const typed = () => Math.round(parseFloat(other.value.replace(/[^\d.]/g, ''))) || 0;
 
-  // Phone menu closes after a choice or on Escape.
+  const update = () => {
+    const cur = picked('cur'), cause = CAUSES[picked('cause')], monthly = picked('often') === 'monthly';
+    // Typing an amount takes over from the tiles; clearing it hands back to them.
+    const own = typed();
+    if (own) amounts.forEach(a => { a.checked = false; });
+    else if (!picked('amt')) amounts[1].checked = true;
+    const i = picked('amt');
+    const sum = own || AMOUNTS[cur][i];
+    const shown = (cur === 'USD' ? '$' : 'UGX ') + sum.toLocaleString('en');
+
+    amounts.forEach((a, n) => { a.nextElementSibling.textContent = (cur === 'USD' ? '$' : '') + AMOUNTS[cur][n].toLocaleString('en'); });
+    $('unit').textContent = cur;
+    other.parentElement.classList.toggle('on', own > 0);
+    $('covers').textContent = own || !cause.does ? cause.any : cause.does[i];
+    btn.textContent = 'Give ' + shown + (monthly ? ' a month' : '');
+
+    const whatsapp = 'https://wa.me/256782862777?text=' + encodeURIComponent(
+      `Hello Nissi, I would like to give ${cur} ${sum.toLocaleString('en')}${monthly ? ' every month' : ''} for ${cause.to}.`);
+    // A Pesapal link takes single gifts. Monthly gifts are still set up in person.
+    const pesapal = !monthly && link('pesapal');
+    btn.href = pesapal || whatsapp;
+    $('orWhatsApp').hidden = !pesapal;
+    $('orWhatsApp').firstElementChild.href = whatsapp;
+    $('how').textContent = pesapal ? `Opens our Pesapal page. Enter ${shown} there.`
+      : monthly ? 'Opens WhatsApp with your message ready. The team will set up your monthly gift with you.'
+      : 'Opens WhatsApp with your message ready. The team will help you complete your gift.';
+    $('payPesapal').hidden = !pesapal;
+    $('payWorldremit').hidden = !link('worldremit');
+    form.querySelector('.pay').hidden = !pesapal && !link('worldremit');
+  };
+  if (link('worldremit')) $('payWorldremit').querySelector('a').href = link('worldremit');
+
+  form.addEventListener('change', e => {
+    // A tile or a new currency replaces whatever was typed.
+    if (e.target.name === 'amt' || e.target.name === 'cur') other.value = '';
+    if (e.target === other && typed()) other.value = typed().toLocaleString('en');
+    update();
+  });
+  other.addEventListener('input', update);
+  form.addEventListener('submit', e => { e.preventDefault(); btn.click(); });
+  // "Help build the clinic" and the other needs arrive with their cause already chosen.
+  document.addEventListener('click', e => {
+    const cause = e.target.closest('[data-cause]')?.dataset.cause;
+    if (cause) { form.querySelector(`[name=cause][value=${cause}]`).checked = true; update(); }
+  });
+  update();
+
+  // Phone menu closes after a choice, on Escape, or on a tap anywhere else.
   const menu = document.querySelector('.menu');
-  menu.addEventListener('click', e => { if (e.target.closest('a')) menu.open = false; });
+  document.addEventListener('click', e => {
+    if (menu.open && (e.target.closest('.menu a') || !e.target.closest('.menu'))) menu.open = false;
+  });
   addEventListener('keydown', e => {
     if (e.key === 'Escape' && menu.open) { menu.open = false; menu.querySelector('summary').focus(); }
   });
+}
+{
+  // Walking through the village: the buttons move by one drawing and rest at either end.
+  const walk = document.querySelector('.walk'), steps = document.querySelector('.steps');
+  const [back, on] = steps.querySelectorAll('button');
+  const calm = matchMedia('(prefers-reduced-motion:reduce)');
+  const rest = () => {
+    const end = walk.scrollWidth - walk.clientWidth;
+    steps.hidden = end < 4;
+    back.disabled = walk.scrollLeft < 4;
+    on.disabled = walk.scrollLeft > end - 4;
+  };
+  steps.addEventListener('click', e => {
+    const b = e.target.closest('button');
+    if (b) walk.scrollBy({ left: b.dataset.step * walk.querySelector('li').offsetWidth, behavior: calm.matches ? 'auto' : 'smooth' });
+  });
+  walk.addEventListener('scroll', rest, { passive: true });
+  addEventListener('resize', rest);
+  rest();
 }
 {
   // Motion. Runs only when the visitor has not asked for less of it.
@@ -24,10 +103,10 @@
   if (!calm && 'IntersectionObserver' in window) {
     document.documentElement.classList.add('js');
 
-    // Panels and pictures settle into place once, as they arrive.
+    // Panels and pictures settle into place once, starting as their first edge arrives.
     const arrive = new IntersectionObserver(list => {
       for (const e of list) if (e.isIntersecting) { e.target.classList.add('in'); arrive.unobserve(e.target); }
-    }, { threshold: .08 });
+    }, { rootMargin: '0px 0px 4% 0px' });
     document.querySelectorAll('[data-r]').forEach(el => arrive.observe(el));
 
     // The village drawings move each time they come into view.
@@ -47,7 +126,7 @@
     const draw = () => {
       due = false;
       const h = innerHeight, b = line.getBoundingClientRect();
-      const n = (h * .88 - b.top) / (b.height + h * .3) * spans.length;
+      const n = (h * .96 - b.top) / (b.height + h * .18) * spans.length;
       spans.forEach((s, i) => { s.style.opacity = i < n ? 1 : .3; });
       for (const p of pics) {
         const r = p.parentElement.getBoundingClientRect();
