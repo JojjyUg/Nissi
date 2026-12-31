@@ -50,29 +50,20 @@
 </header>
 
 <main id="main">
-<section class="hero">
-  <div class="wrap hero-grid">
-    <div class="hero-text">
+<section class="hero" data-stage>
+  <img class="hero-photo" data-drift=".17" src="img/nurse-listening.webp" srcset="img/nurse-listening.webp 1280w, img/6.webp 2000w" sizes="max(100vw,150vh)" width="2000" height="1333" fetchpriority="high" alt="A nurse in pale blue scrubs looks up from her notes and smiles at the woman across the table">
+  <div class="wrap">
+    <div class="hero-text" data-drift=".13">
       <h1>Care that comes to the village</h1>
       <p>Nissi Foundation works with Ugandan communities on health, clean water, safe toilets and healthier homes.</p>
       <div class="row">
-        <a class="btn big" href="#give" data-cause="camp">Give to the next camp</a>
+        <a class="btn lime big" href="#give" data-cause="camp">Give to the next camp</a>
         <a class="plain" href="#work">See what we do</a>
       </div>
     </div>
-    <div class="pair">
-      <!-- Two photographs held in the two leaning forms of the Nissi mark -->
-      <svg viewBox="-345 -395 690 790" role="img" aria-label="Two camp photographs: a nurse in pale blue scrubs smiling at a woman across a desk, and a clinician in a white coat sharing a high five with a child">
-        <defs>
-          <clipPath id="formA"><path transform="rotate(45)" d="M-318 -238H-12V88A153 153 0 0 1-318 88Z"/></clipPath>
-          <clipPath id="formB"><path transform="rotate(225)" d="M-318 -238H-12V88A153 153 0 0 1-318 88Z"/></clipPath>
-        </defs>
-        <g class="a"><g clip-path="url(#formA)"><image href="img/nurse-listening.webp" x="-495" y="-396" width="792" height="528" preserveAspectRatio="xMidYMid slice"/></g></g>
-        <g class="b"><g clip-path="url(#formB)"><image href="img/high-five.webp" x="-157" y="-105" width="900" height="600" preserveAspectRatio="xMidYMid slice"/></g></g>
-      </svg>
-      <p class="badge"><strong>Free</strong> for every<br>patient</p>
-    </div>
   </div>
+  <!-- Two torn sheets slide over the photograph, the lime one faster -->
+  <div class="tear" aria-hidden="true"><i class="lime" data-drift="-.1"></i><i class="white" data-drift="-.035"></i></div>
 </section>
 
 <section id="foundation" class="wrap sec">
@@ -274,9 +265,16 @@
 </main>
 
 <footer id="contact">
-  <div class="wrap">
-    <div class="foot-top">
-      <p class="close">Come and see the work. We would love to hear from you.</p>
+  <!-- The page tears away and the photograph rises slowly from behind it -->
+  <div class="foot-photo" data-stage>
+    <img data-drift=".36" src="img/footer-girls.webp" srcset="img/footer-girls-1200.webp 1200w, img/footer-girls.webp 2000w" sizes="max(100vw,133vh)" width="2000" height="1500" loading="lazy" alt="Schoolgirls and a nurse stand together in front of a camp tent, smiling and holding up reusable sanitary pads">
+    <div class="tear down" aria-hidden="true"><i class="lime" data-drift=".07"></i><i class="white"></i></div>
+  </div>
+  <div class="foot-sheet" data-stage>
+    <div class="tear" aria-hidden="true"><i class="deep" data-drift="-.05"></i></div>
+    <div class="wrap">
+      <div class="foot-top">
+        <p class="close">Come and see the work. We would love to hear from you.</p>
       <a class="btn white big" href="https://wa.me/256782862777?text=Hello%20Nissi%2C%20please%20send%20me%20news%20from%20your%20latest%20camp.">Message us on WhatsApp</a>
     </div>
     <div class="foot">
@@ -298,6 +296,7 @@
     </div>
     <!-- Before launch: add the registration number after the name, for example "Registered in Uganda, no. ...". -->
     <p class="end">© 2026 Nissi Foundation</p>
+  </div>
   </div>
 </footer>
 <script src="js/site.js"></script>

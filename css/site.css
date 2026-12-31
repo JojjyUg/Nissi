@@ -58,16 +58,26 @@ a{color:inherit}
 .menu nav a{display:block;padding:12px 0;font:600 24px/1.2 var(--head);text-decoration:none}
 .menu nav a+a{border-top:1px solid #d5e6e8}
 
-/* Hero */
-.hero{position:relative;background:linear-gradient(rgb(166 206 57/.62),rgb(166 206 57/.62)),var(--lime) url(../img/hero-ground.webp) 50% 40%/cover;padding:124px 0 90px}
-.hero::after{content:"";position:absolute;inset:auto 0 -1px;height:70px;background:url(../img/torn-white.svg) 50% 100%/1600px 70px repeat-x;pointer-events:none}
-.hero-grid{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);gap:24px;align-items:center}
-.hero-text p{margin:clamp(20px,3.8vh,34px) 0 clamp(24px,4.2vh,38px);max-width:27em;font-size:clamp(18px,1.55vw,22px);line-height:1.45}
+/* Torn paper. Each sheet is a rendered edge (img/paper-*.webp) with solid paper behind it, so it can slide without opening a gap. */
+.tear{position:absolute;inset:auto 0 0;height:0;pointer-events:none}
+.tear i{--h:clamp(116px,12.5vw,180px);position:absolute;inset:auto 0 0;height:var(--h);background:var(--edge-img) var(--at,50%) 0/calc(var(--h)*10.667) var(--h) repeat-x}
+.tear i::after{content:"";position:absolute;inset:calc(100% - 1px) 0 auto;height:60vh;background:var(--paper)}
+.tear .white{--edge-img:url(../img/paper-white.webp);--paper:#fff;bottom:-36px}
+.tear .lime{--edge-img:url(../img/paper-lime.webp);--paper:var(--lime);bottom:-14px}
+.tear .deep{--edge-img:url(../img/paper-deep.webp);--paper:var(--deep)}
+.down{inset:0 0 auto}.down i{inset:0 0 auto;scale:1 -1}
+.down .white{--at:22%;inset-block:-36px auto}.down .lime{--at:78%;inset-block:-18px auto}
+
+/* Hero: the photograph is the first thing anyone meets */
+.hero{position:relative;overflow:clip;background:#2b2019;color:#fff;min-height:clamp(600px,100svh,1080px);display:flex;align-items:center;padding:112px 0 clamp(110px,min(14vw,21vh),190px)}
+.hero-photo{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-position:50% 32%}
+.hero::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgb(8 32 36/.86),rgb(8 32 36/.66) 34%,rgb(8 32 36/0) 62%)}
+.hero .wrap,.hero .tear{z-index:2}.hero .wrap{position:relative}
+.hero h1{font-size:clamp(48px,min(6.3vw,11.5vh),100px);max-width:5.4em}
+.hero-text p{margin:clamp(18px,3vh,30px) 0 clamp(22px,3.6vh,36px);max-width:min(23em,34vw);font-size:clamp(18px,1.4vw,21px);line-height:1.45}
+.hero :focus-visible{outline-color:#fff}
+@media (min-width:1001px) and (max-width:1240px){.hero .row{flex-direction:column;align-items:flex-start;gap:4px}} /* keeps the link off the white papers */
 .row{display:flex;flex-wrap:wrap;align-items:center;gap:12px 30px}
-.pair{position:relative;justify-self:end;width:min(100%,630px,max(360px,(100vh - 214px)*.873))}
-.pair svg{display:block;width:100%;overflow:visible}
-.badge{position:absolute;left:0;bottom:6%;width:clamp(116px,29%,184px);aspect-ratio:1;border-radius:50%;background:var(--deep);color:#fff;display:grid;place-content:center;text-align:center;font-size:clamp(14px,1.1vw,16px);line-height:1.2}
-.badge strong{display:block;font:600 clamp(30px,3vw,46px)/1.1 var(--head);letter-spacing:-.03em;color:var(--lime)}
 
 /* Foundation: the largest figure on the page is the one that matters most */
 .impact{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:28px clamp(32px,5vw,80px);align-items:end}
@@ -178,9 +188,14 @@ legend{padding:0;margin-bottom:8px;font-weight:600}
 /* The arch is flatter than a half circle so that it clears the taller man's cap */
 .name .pic{height:clamp(420px,54vw,740px);border-radius:50% 50% calc(var(--r) - 6px) calc(var(--r) - 6px)/24% 24% calc(var(--r) - 6px) calc(var(--r) - 6px)}.name .pic img{object-position:50% 0}
 
-/* Footer */
-footer{position:relative;background:var(--deep);color:#fff;margin-top:calc(var(--s) + 40px);padding-block:clamp(48px,6vw,96px) 32px}
-footer::before{content:"";position:absolute;inset:-68px 0 auto;height:70px;background:url(../img/torn-deep.svg) 70% 100%/1600px 70px repeat-x}
+/* Footer: the photograph fills the screen, then the last sheet carries the details */
+footer{position:relative;color:#fff;margin-top:calc(var(--s) - 20px)}
+.foot-photo{position:relative;overflow:clip;height:clamp(560px,108svh,1240px);background:#8fa3ad}
+.foot-photo img{position:absolute;inset:-6% 0 0;width:100%;height:106%;max-width:none;object-position:50% 70%}
+.foot-sheet{position:relative;background:var(--deep);padding:clamp(20px,3vw,48px) 0 32px}
+.foot-sheet .tear{inset:0 0 auto}.foot-sheet .tear i{bottom:calc(5vh - 14px)} /* high enough that its lowest drift still covers the seam */
+.foot-sheet .tear i::after{height:12vh}
+.foot-sheet .wrap{position:relative}
 .foot-top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:32px}
 .close{font:600 var(--t1)/1 var(--head);letter-spacing:-.035em;max-width:12em;text-wrap:balance}
 .foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:36px 64px;margin-top:clamp(56px,7vw,104px);padding-top:36px;border-top:1px solid #2c626a}
@@ -202,9 +217,7 @@ footer::before{content:"";position:absolute;inset:-68px 0 auto;height:70px;backg
 
 /* Motion. Nothing is hidden while it waits, so every word is readable without it. */
 @media (prefers-reduced-motion:no-preference){
-  .pair .a{animation:a 1.3s var(--ease) both}.pair .b{animation:b 1.3s var(--ease) both}
-  @keyframes a{from{transform:translate(120px,-120px)}}@keyframes b{from{transform:translate(-120px,120px)}}
-  .badge{animation:pop .7s .75s var(--ease) both}@keyframes pop{from{transform:scale(0)}}
+  [data-drift]{will-change:transform}
   .js [data-r]{transition:transform .6s var(--ease),background .3s}
   .js [data-r]:not(.in){transform:translateY(20px)}
   .js .faces li:nth-child(even):not(.in){transform:translateY(-20px)}
@@ -232,6 +245,11 @@ footer::before{content:"";position:absolute;inset:-68px 0 auto;height:70px;backg
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 
 @media (max-width:1000px){
+  /* On phones and tablets the faces take the top of the screen and the words sit below them */
+  .hero{align-items:flex-end;min-height:max(100svh,700px);padding:min(41svh,370px) 0 94px}
+  .hero-photo{height:min(66svh,560px);object-position:41% 0}
+  .hero::before{background:linear-gradient(rgb(8 32 36/0) 22svh,rgb(8 32 36/.8) min(44svh,385px),#082024 min(62svh,530px))}
+  .hero-text p{max-width:23em}
   .links{display:none}.top{gap:10px}.top>.btn{margin-left:auto}.menu{display:block}
   /* The page dims behind the open menu, so the panel never merges with what is under it */
   body::before{content:"";position:fixed;inset:0;z-index:9;background:rgb(13 58 64/.55);opacity:0;pointer-events:none;transition:opacity .2s}
@@ -245,8 +263,8 @@ footer::before{content:"";position:absolute;inset:-68px 0 auto;height:70px;backg
 }
 @media (max-width:760px){
   .top{height:68px;padding:0 10px 0 18px;margin-bottom:-80px}.logo{font-size:17px;gap:9px}.logo img{height:40px}
-  .hero{padding-top:124px}.hero-grid,.impact,.split,.care,.give,.camps,.name,.partners{grid-template-columns:minmax(0,1fr)}
-  .pair{justify-self:center;width:min(94%,430px);margin-top:20px}
+  .impact,.split,.care,.give,.camps,.name,.partners{grid-template-columns:minmax(0,1fr)}
+  .foot-photo{height:clamp(460px,78svh,760px)}.foot-photo img{object-position:88% 50%}
   .figure strong{font-size:min(29vw,160px)}
   .core,.m4{grid-template-columns:minmax(0,1fr)}
   .care .pic{aspect-ratio:3/2}

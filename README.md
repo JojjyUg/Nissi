@@ -38,3 +38,7 @@ To take payments online, paste the foundation's own links into the form tag in `
 - Add the registration number in the footer
 - Replace the Gmail address with one on the foundation's own domain
 - Put the full web address in `og:image` in `index.html`, or WhatsApp may not show the picture
+
+## Torn paper
+
+The torn edges are the three `img/paper-*.webp` images. In `index.html`, `data-drift` sets how far a layer travels as the page scrolls, as a share of the screen height: `0` holds it still, and a larger number moves it further. Visitors who ask their device for less motion see everything still.

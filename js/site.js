@@ -139,5 +139,29 @@
     addEventListener('scroll', ask, { passive: true });
     addEventListener('resize', ask);
     draw();
+
+    // Torn sheets and the two full photographs glide after the scroll and settle slowly.
+    // data-drift is how far each one travels, as a share of the screen height.
+    const layers = [...document.querySelectorAll('[data-drift]')].map(el => ({ el, stage: el.closest('[data-stage]'), by: +el.dataset.drift, at: null }));
+    let running = false, last = 0;
+    const glide = now => {
+      const h = innerHeight, ease = 1 - Math.exp(-Math.min(now - last, 50) / 170);
+      last = now;
+      let moving = false;
+      for (const l of layers) {
+        const r = l.stage.getBoundingClientRect();
+        // -1 as the stage enters from below, 0 when it fills the screen, 1 as it leaves.
+        const to = Math.max(-1, Math.min(1, r.top > 0 ? -r.top / h : -r.top / r.height)) * l.by * h;
+        const hidden = r.bottom < 0 || r.top > h;
+        l.at = l.at === null || hidden ? to : l.at + (to - l.at) * ease;
+        if (Math.abs(to - l.at) > .2) moving = true; else l.at = to;
+        l.el.style.transform = `translate3d(0,${l.at.toFixed(2)}px,0)`;
+      }
+      if (moving) requestAnimationFrame(glide); else running = false;
+    };
+    const go = () => { if (!running) { running = true; last = performance.now(); requestAnimationFrame(glide); } };
+    addEventListener('scroll', go, { passive: true });
+    addEventListener('resize', go);
+    go();
   }
 }
