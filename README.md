@@ -57,6 +57,12 @@ The photos in `img/homes` are free library photos, not Nissi's own work, and the
 
 Torn paper is only used under the hero and above the footer. In between, each section has its own movement, described beside its rule under "How the other sections change hands" in `css/site.css`. `js/site.js` gives anything marked `data-move` two numbers, `--t` (0 to 1 as it arrives) and `--u` (0 to 1 as it leaves), and the CSS turns them into a shape. `data-held` keeps a section still while the next one, marked `over`, slides across it; the two must sit together in a `pair`. With motion off or no JavaScript, every section is simply in place.
 
+### Light through the page
+
+The middle of the page follows one camp day: morning at the outreach photograph, the hall at midday, dusk where help is needed, and a new morning at the giving form. A `place` is a photograph that fills the screen and stays still while words and cards pass over it (`over-place` holds the words and carries the shade that keeps them readable). `data-through` gives a section `--p`, 0 to 1 as the visitor moves through it: it brings the dusk on and lights the marks beside 459.
+
+`img/people-459.svg` has exactly 459 marks, one for each person at the Gingo Village camp. If that figure is ever corrected, the picture must be redrawn to match.
+
 ## Photo dome
 
 The dome's photos are in `img/dome`: a small one (480 by 360) for the dome, and a `-large` one that opens when it is tapped. Each photo is one line in the `prints` list in `index.html`. Its `alt` text is also the caption people read, so change it there. The first nine make the outer arch and the rest the inner one; if that split changes, update the numbers beside `wheel(` in `js/site.js`. Without JavaScript the photos show as a simple wall.

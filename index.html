@@ -124,9 +124,8 @@
 
 <div class="pair">
 <section class="ground" data-move data-held aria-labelledby="origin-title">
-  <div class="wrap">
-    <h2 id="origin-title" class="key">Nissi Medical Outreach began in 2018, with a few medical students and one village.</h2>
-    <div class="tucked"><img src="img/one-village-800.webp" srcset="img/one-village-800.webp 800w, img/one-village.webp 1400w" sizes="(max-width:800px) 90vw, 55vw" width="1400" height="933" loading="lazy" alt="A health worker leans in to examine a baby held in a man's arms"></div>
+  <div class="place"><img data-p src="img/scene-baby-1000.webp" srcset="img/scene-baby-1000.webp 1000w, img/scene-baby.webp 2000w" sizes="max(100vw,150svh)" width="2000" height="1333" loading="lazy" alt="A father holds his baby on his lap while a health worker leans in to examine the child"></div>
+  <div class="over-place"><div class="wrap"><h2 id="origin-title" class="key">Nissi Medical Outreach began in 2018, with a few medical students and one village.</h2></div></div>
     <div class="since">
       <div class="origin"><img src="img/nissi-medical-outreach.webp" width="300" height="359" loading="lazy" alt=""><p>It is one of the services of Nissi Foundation: free medical camps for people who live far from a health centre.</p></div>
       <dl data-r>
@@ -135,7 +134,6 @@
         <div><dt>Teaching that remains</dt><dd>Nurses teach hygiene, nutrition and how to prevent disease.</dd></div>
       </dl>
     </div>
-  </div>
 </section>
 
 <dialog class="look" aria-label="Photograph">
@@ -157,8 +155,8 @@
   </div>
 
   <div id="care" class="sheet slant" data-move>
+    <div class="hall"><img data-p src="img/scene-hall-1000.webp" srcset="img/scene-hall-1000.webp 1000w, img/scene-hall.webp 2000w" sizes="(max-width:1000px) 100vw, 75vw" width="2000" height="1333" loading="lazy" alt="Two health workers in white coats see a young boy at a wooden table"></div>
     <div class="wrap care">
-    <div class="pic photo" data-r><img data-p src="img/examination.webp" width="1280" height="853" loading="lazy" alt="Two health workers in white coats see a young boy at a wooden table"></div>
     <div class="care-text">
       <h3 class="minor">Specialised medical care</h3>
       <ul>
@@ -205,6 +203,8 @@
 <section id="team" class="wrap sec">
   <h2>The people behind the camps</h2>
   <!-- Before launch: add full names and roles. A role left empty does not show. -->
+  <div class="hung">
+  <svg class="line" viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0 Q50 20 100 0"/></svg>
   <ul class="team">
     <li data-r><div class="pic"><img src="img/baale.webp" width="322" height="310" loading="lazy" alt="Portrait of Dr. Emmanuel Baale in a white coat with a stethoscope"></div><div><h3>Dr. Emmanuel Baale</h3><p>Founder and medical director, Nissi Medical Outreach</p></div></li>
     <li data-r><div class="pic"><img src="img/Jemba.webp" width="670" height="606" loading="lazy" alt="Portrait of Jemba, smiling, in blue scrubs, glasses and a cap"></div><div><h3>Jemba</h3><p></p></div></li>
@@ -212,6 +212,7 @@
     <li data-r><div class="pic"><img src="img/Okware.webp" width="421" height="501" loading="lazy" alt="Portrait of Okware, smiling, arms folded"></div><div><h3>Okware</h3><p></p></div></li>
     <li data-r><div class="pic"><img src="img/Slyvia.webp" width="361" height="378" loading="lazy" alt="Portrait of Slyvia, smiling, in a teal shirt"></div><div><h3>Slyvia</h3><p></p></div></li>
   </ul>
+  </div>
   <div class="partners">
     <h3>Partners who have served with us</h3>
     <p>Next Generation Ministries and Dr. Rebecca Hunter, for four days of care in Gulu in 2024.</p>
@@ -220,11 +221,13 @@
 
 <svg class="stitch" data-move viewBox="0 0 1000 170" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M-10 40 C120 150 230 150 330 84 S470 -18 520 52 S420 160 480 120 S740 10 1010 104"/></svg>
 
-<section id="help" class="wrap sec tight">
-  <h2>Where help is needed now</h2>
+<section class="dusk" data-move data-through aria-labelledby="need-title">
+  <div class="place"><img src="img/scene-tent-1000.webp" srcset="img/scene-tent-1000.webp 1000w, img/scene-tent.webp 2000w" sizes="max(100vw,134svh)" width="2000" height="1500" loading="lazy" alt="People wait on chairs under a white tent and outside a blue building on a camp day"><i class="amber"></i><i class="night"></i></div>
+  <div class="over-place"><div class="wrap"><p class="key">By evening the tent comes down. The need does not.</p></div></div>
+  <div id="help" class="wrap">
+  <h2 id="need-title">Where help is needed now</h2>
   <div class="bento">
-    <article class="t1 pic" data-r>
-      <img data-p src="img/camp-tent.webp" width="1134" height="853" loading="lazy" alt="People wait on chairs under a white tent and outside a blue building on a camp day">
+    <article class="t1" data-r>
       <div>
         <h3 class="minor">Build a clinic in Mukono</h3>
         <p>A camp leaves at sunset. A clinic stays. We are raising money for a small health centre, open day and night.</p>
@@ -232,22 +235,25 @@
       </div>
     </article>
     <article class="t2" data-r>
+      <img class="photo" src="img/sorting-medicine.webp" width="940" height="853" loading="lazy" alt="Three volunteers sort boxes of medicine on a table">
       <h3 class="minor">Medicine for the next camp</h3>
       <p>Malaria tests and treatment, prenatal checks and child wellness for people far from a health centre.</p>
       <a class="plain" href="#give" data-cause="medicine">Give medicine</a>
     </article>
     <article class="t3" data-r>
+      <img class="photo" src="img/training1.webp" width="1016" height="762" loading="lazy" alt="Women and girls hold up the reusable pads they have made">
       <h3 class="minor">Keep girls in school</h3>
       <p>In Namutumba, girls learned to make reusable sanitary pads. Help carry that teaching to more schools.</p>
       <a class="plain" href="#give" data-cause="school">Support a school visit</a>
     </article>
   </div>
+  </div>
 </section>
 
 <div id="give" class="pair">
 <section class="sheet giving" data-move data-held>
+  <div class="talk"><img data-p src="img/health-talk.webp" srcset="img/health-talk.webp 1280w, img/health-talk-1800.webp 1800w" sizes="(min-width:761px) max(60vw,150svh), 100vw" width="1280" height="853" loading="lazy" alt="A nurse stands at the door of a mud-walled building, teaching a seated crowd of women and children"></div>
   <div class="wrap give">
-  <div class="pic photo" data-r><img data-p src="img/health-talk.webp" srcset="img/health-talk.webp 1280w, img/health-talk-1800.webp 1800w" sizes="(min-width:761px) 1500px, 100vw" width="1280" height="853" loading="lazy" alt="A nurse stands at the door of a mud-walled building, teaching a seated crowd of women and children"></div>
   <!-- Online payment: paste the foundation's own https links below. While a link is empty, that option stays hidden and giving goes through WhatsApp. -->
   <form id="gift" data-pesapal="" data-worldremit="">
     <h2 class="key">What will your gift carry?</h2>
@@ -298,7 +304,7 @@
   </div>
 </section>
 
-<section id="volunteer" class="over sec">
+<section id="volunteer" class="over sec" data-stage>
   <div class="wrap">
   <div class="split top-line">
     <h2>You do not have to be a doctor</h2>
@@ -308,21 +314,23 @@
     </div>
   </div>
   <ul class="faces">
-    <li data-r><div class="face"><img src="img/training3.webp" width="1016" height="762" loading="lazy" style="object-position:76% 50%" alt="A woman in a pink dress sews a reusable pad beside a sewing machine while others hold up finished ones"></div><span>Sew reusable pads</span></li>
-    <li data-r><div class="face"><img src="img/counting-medicine.webp" width="640" height="981" loading="lazy" alt="A volunteer in a patterned shirt sorts boxes of medicine on a wooden table"></div><span>Count out medicine</span></li>
-    <li data-r><div class="face"><img src="img/training6.webp" width="765" height="1020" loading="lazy" style="object-position:30% 50%" alt="Young people sit in a circle on mats outdoors around a sheet of red cloth during a lesson"></div><span>Teach a class outdoors</span></li>
-    <li data-r><div class="face"><img src="img/training2.webp" width="1016" height="762" loading="lazy" style="object-position:12% 50%" alt="A woman in a pink dress marks out a pattern on cloth at a table outside"></div><span>Measure and cut cloth</span></li>
+    <li data-drift="0"><div class="face"><img src="img/training3.webp" width="1016" height="762" loading="lazy" alt="A woman in a pink dress sews a reusable pad beside a sewing machine while others hold up finished ones"></div><span>Sew reusable pads</span></li>
+    <li data-drift=".07"><div class="face"><img src="img/counting-medicine.webp" width="640" height="981" loading="lazy" alt="A volunteer in a patterned shirt sorts boxes of medicine on a wooden table"></div><span>Count out medicine</span></li>
+    <li data-drift=".05"><div class="face"><img src="img/training6.webp" width="765" height="1020" loading="lazy" alt="Young people sit in a circle on mats outdoors around a sheet of red cloth during a lesson"></div><span>Teach a class outdoors</span></li>
+    <li data-drift=".02"><div class="face"><img src="img/training2.webp" width="1016" height="762" loading="lazy" alt="A woman in a pink dress marks out a pattern on cloth at a table outside"></div><span>Measure and cut cloth</span></li>
   </ul>
   </div>
 </section>
 </div>
 
-<section id="camps" class="sheet climb" data-move>
+<section id="camps" class="sheet climb" data-move data-through>
   <div class="wrap camps">
   <div class="lead" data-r>
     <h2>Where we have been</h2>
-    <p><strong>459</strong>people came to a free medical camp in Gingo Village, Mityana, in 2024.</p>
+    <p><strong>459</strong>people came to a free medical camp in Gingo Village, Mityana, in 2024. Each light here is one of them.</p>
   </div>
+  <!-- 459 marks, one for each person at that camp -->
+  <div class="people" aria-hidden="true"><i></i></div>
   <ol>
     <li><time datetime="2026-02-16">16 Feb 2026</time><div><h3 class="minor">Luwero District</h3><p>Triage, prenatal consultations, malaria screening and child wellness checks.</p></div></li>
     <li><time datetime="2024">2024</time><div><h3 class="minor">Gulu</h3><p>Four days of care with Next Generation Ministries and Dr. Rebecca Hunter.</p></div></li>
@@ -331,13 +339,13 @@
   </div>
 </section>
 
-<section class="wrap sec name">
+<section class="name">
   <div class="name-text">
     <h2>Why we are called Nissi</h2>
     <p>After the battle with Amalek, Moses built an altar and named it “The Lord is my banner” (Exodus 17:15). In Hebrew the last word is <i>nissi</i>, my banner.</p>
     <p>The victory was God’s, and the altar said so. We carry the name for the same reason: whatever good comes of this work, the credit is his.</p>
   </div>
-  <div class="pic photo" data-r><img src="img/volunteers.webp" width="900" height="1200" loading="lazy" alt="Two volunteers, one in a white coat and one in blue scrubs, stand arm in arm beside a camp tent"></div>
+  <div class="banner"><img data-p src="img/volunteers.webp" width="900" height="1200" loading="lazy" alt="Two volunteers, one in a white coat and one in blue scrubs, stand arm in arm beside a camp tent"></div>
 </section>
 </main>
 

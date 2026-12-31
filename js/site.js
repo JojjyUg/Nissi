@@ -111,15 +111,17 @@
 
     // The service being read, or pointed at, brings its photograph to the top of the pile.
     const services = [...document.querySelectorAll('.core li')];
-    const show = li => services.forEach(s => s.classList.toggle('now', s === li));
+    // Those not reached yet wait off to the side, to be dealt onto the pile.
+    const show = li => { const n = services.indexOf(li); services.forEach((s, i) => { s.classList.toggle('now', i === n); s.classList.toggle('next', i > n); }); };
     const read = new IntersectionObserver(list => {
       const e = list.find(e => e.isIntersecting);
-      if (e) show(e.target);
+      if (e) show(e.target.parentElement);
     }, { rootMargin: '-46% 0px -46% 0px' });
-    services.forEach(li => { read.observe(li); li.addEventListener('pointerenter', () => show(li)); });
+    services.forEach(li => read.observe(li.firstElementChild));
+    show(services[0]);
 
     // Section changes. Each sheet's shape follows the scroll with a little give, and is finished before its words are reached.
-    const sheets = [...document.querySelectorAll('[data-move]')].map(el => ({ el, t: null, u: null }));
+    const sheets = [...document.querySelectorAll('[data-move]')].map(el => ({ el, through: 'through' in el.dataset, t: null, u: null, p: null }));
     const held = [...document.querySelectorAll('[data-held]')];
     const hold = () => held.forEach(el => el.style.setProperty('--stick', Math.min(0, innerHeight - el.offsetHeight) + 'px'));
     let moving = false, before = 0;
@@ -131,13 +133,16 @@
       sheets.forEach((s, i) => {
         const r = seen[i], line = s.el.classList.contains('stitch');
         const t = line ? part((h * .95 - r.top) / (h * .6)) : part((h - r.top) / (h * .5)), u = part((h * .92 - r.bottom) / (h * .6));
+        // --p: how far the visitor has come through a tall section, from its top at mid-screen to its last line.
+        const p = s.through ? part((h * .6 - r.top) / (r.height - h * .4)) : 0;
         const off = r.bottom < -h * .2 || r.top > h * 1.2;
-        const nt = s.t === null || off ? t : s.t + (t - s.t) * ease, nu = s.u === null || off ? u : s.u + (u - s.u) * ease;
-        const dt = Math.abs(t - nt) > .001 ? nt : t, du = Math.abs(u - nu) > .001 ? nu : u;
-        if (dt !== t || du !== u) more = true;
+        const nt = s.t === null || off ? t : s.t + (t - s.t) * ease, nu = s.u === null || off ? u : s.u + (u - s.u) * ease, np = s.p === null || off ? p : s.p + (p - s.p) * ease;
+        const dt = Math.abs(t - nt) > .001 ? nt : t, du = Math.abs(u - nu) > .001 ? nu : u, dp = Math.abs(p - np) > .001 ? np : p;
+        if (dt !== t || du !== u || dp !== p) more = true;
         if (dt !== s.t) s.el.style.setProperty('--t', dt.toFixed(4));
         if (du !== s.u) s.el.style.setProperty('--u', du.toFixed(4));
-        s.t = dt; s.u = du;
+        if (s.through && dp !== s.p) s.el.style.setProperty('--p', dp.toFixed(4));
+        s.t = dt; s.u = du; s.p = dp;
       });
       if (more) requestAnimationFrame(move); else moving = false;
     };
