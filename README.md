@@ -63,6 +63,10 @@ The middle of the page follows one camp day: morning at the outreach photograph,
 
 `img/people-459.svg` has exactly 459 marks, one for each person at the Gingo Village camp. If that figure is ever corrected, the picture must be redrawn to match.
 
+### Wall, heart and ribbon
+
+Three supplied backgrounds give the white sections depth. The files the page uses were made from them: `img/wall.webp` (from `Whitebg.jpg`, made to repeat without a seam), `img/ribbon.webp` (from `bg.jpg`, cut out with its shadow) and the heart, redrawn as one line in `index.html` (from `Red Heart.jpg`). The wall passes at two thirds of the page's speed; change `.66` in `js/site.js` to make it slower or faster. The heart and ribbon use `data-drift`.
+
 ## Photo dome
 
 The dome's photos are in `img/dome`: a small one (480 by 360) for the dome, and a `-large` one that opens when it is tapped. Each photo is one line in the `prints` list in `index.html`. Its `alt` text is also the caption people read, so change it there. The first nine make the outer arch and the rest the inner one; if that split changes, update the numbers beside `wheel(` in `js/site.js`. Without JavaScript the photos show as a simple wall.

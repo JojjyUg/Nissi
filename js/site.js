@@ -159,6 +159,25 @@
       if (r.bottom > cover) scrollBy({ top: cover - r.bottom - innerHeight * .3, behavior: 'instant' });
     });
 
+    // The wall passes at two thirds of the page's speed. Each piece is placed by where it is on the screen, so the pieces always match.
+    const walls = [...document.querySelectorAll('.wall')], TILE = 700;
+    let hung = false;
+    const pass = () => {
+      hung = false;
+      const h = innerHeight, seen = walls.map(w => w.getBoundingClientRect());
+      walls.forEach((w, i) => {
+        const r = seen[i];
+        if (r.bottom < 0 || r.top > h) return;
+        const top = r.top > 0 ? r.top : Math.min(0, r.bottom - h);
+        const y = (-scrollY * .66 - top) % TILE;
+        w.firstElementChild.firstElementChild.style.transform = `translate3d(0,${(y > 0 ? y - TILE : y).toFixed(1)}px,0)`;
+      });
+    };
+    const slip = () => { if (!hung) { hung = true; requestAnimationFrame(pass); } };
+    addEventListener('scroll', slip, { passive: true });
+    addEventListener('resize', slip);
+    pass();
+
     // Statement words deepen with the scroll; photographs drift inside their frames.
     const line = document.getElementById('statement');
     const under = line.closest('.under');

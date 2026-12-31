@@ -85,6 +85,16 @@ a{color:inherit}
 .pair{position:relative}.over{position:relative;z-index:2;background:#fff}
 .js .over{border-radius:clamp(28px,4vw,60px) clamp(28px,4vw,60px) 0 0;box-shadow:0 -30px 40px -22px rgb(13 58 64/.22);margin-top:24svh} /* the margin is a pause: the held sheet stays whole for that long */
 .js [data-held]{position:sticky;top:var(--stick,0);min-height:100svh;display:grid;align-content:center}
+/* The wall: plaster behind every white section, passing at two thirds of the page's speed so what hangs on it stands forward.
+   One stretch of wall runs behind the whole page; the sheets that slide over others carry their own piece of it, always lined up with the rest. */
+.wall{position:absolute;inset:0;z-index:-1;overflow:clip;border-radius:inherit;pointer-events:none}
+.wall i{position:sticky;top:0;display:block;height:100svh;overflow:hidden}
+.wall b{position:absolute;inset:0 0 -700px;background:linear-gradient(rgb(255 255 255/.34),rgb(255 255 255/.34)),url(../img/wall.webp) 50% 0/700px 700px;will-change:transform}
+.over{isolation:isolate}
+/* The heart is one open line, like the thread, and draws itself as the visitor reads */
+#volunteer{overflow:clip}.table{position:relative}
+.heart{position:absolute;z-index:-1;right:0;top:0;width:39%;height:auto;fill:none;stroke:var(--thread);stroke-width:41;pointer-events:none}
+.heart path{stroke-dasharray:calc(var(--p,1)*2.4) 2}
 /* A photograph printed with a white border */
 .photo{border:clamp(8px,.9vw,13px) solid #fff;border-radius:3px!important;background:#fff;rotate:-1.4deg;box-shadow:0 0 0 1px rgb(13 58 64/.07),0 3px 5px rgb(20 30 30/.16),0 18px 36px rgb(20 30 30/.2)}
 .fibre{--img:url(../img/paper-core-1.webp);bottom:calc(var(--crack) - var(--sink))}
@@ -122,7 +132,7 @@ main{position:relative;z-index:3;background:#fff}
 dt{font:600 var(--t4)/1.15 var(--head);letter-spacing:-.01em;margin-bottom:10px}dd{font-size:16px;line-height:1.5}
 
 /* Photo dome. Without scripts it is a plain wall of prints; js/site.js adds .on and places each print on the arches. */
-.dome{position:relative}
+.dome{position:relative;background:#fff}
 .dome-pin{position:relative;overflow:clip;padding:clamp(24px,4vw,60px) 0}
 .prints{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;padding-inline:var(--edge)}
 .prints button{display:block;width:100%;padding:0;border:0;background:none;cursor:pointer;font:inherit}
@@ -317,10 +327,10 @@ legend{padding:0;margin-bottom:8px;font-weight:600}
 .faces{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:0 var(--g);margin-top:clamp(40px,5vw,76px);padding-bottom:clamp(20px,4vw,60px)}
 .faces li{padding:clamp(8px,1vw,15px);padding-bottom:0;background:#fff;border-radius:3px;rotate:var(--lean);align-self:start;box-shadow:0 0 0 1px rgb(13 58 64/.07),0 4px 7px rgb(20 30 30/.16),0 34px 70px rgb(20 30 30/.26)}
 .faces li:nth-child(1){--lean:-1.4deg;grid-area:1/1/auto/8}
-.faces li:nth-child(2){--lean:2deg;grid-area:1/8/auto/12;margin:clamp(40px,8vw,130px) 0 0 clamp(-40px,-2.6vw,-16px);z-index:2}
-.faces li:nth-child(3){--lean:1.2deg;grid-area:2/2/auto/6;margin-top:clamp(-70px,-4vw,-20px);z-index:3}
-.faces li:nth-child(4){--lean:-1.8deg;grid-area:2/6/auto/13;margin:clamp(10px,3vw,48px) 0 0 clamp(-30px,-1.6vw,-10px)}
-.face{overflow:hidden;aspect-ratio:4/3}.faces li:is(:nth-child(2),:nth-child(3)) .face{aspect-ratio:3/4}
+.faces li:nth-child(2){--lean:2deg;grid-area:2/1/auto/5;margin-top:clamp(24px,3vw,48px);z-index:2}
+.faces li:nth-child(3){--lean:-1.2deg;grid-area:2/5/auto/9;margin:clamp(50px,8vw,130px) 0 0 -6px;z-index:3}
+.faces li:nth-child(4){--lean:1.8deg;grid-area:2/9/auto/13;margin:clamp(-60px,-3vw,-20px) 0 0 -6px}
+.face{overflow:hidden;aspect-ratio:4/3}.faces li:nth-child(n+2) .face{aspect-ratio:3/4}.faces li:nth-child(4) img{object-position:32% 50%}
 .face img{width:100%;height:100%}
 .faces span{display:block;padding:14px 4px 18px;font:600 clamp(18px,1.9vw,28px)/1.15 var(--head);letter-spacing:-.02em}
 
@@ -338,8 +348,10 @@ legend{padding:0;margin-bottom:8px;font-weight:600}
 .camps time{padding-top:.4em;font-weight:500;color:#d6e6e4}.camps li p{margin-top:10px;color:#d6e6e4;max-width:30em}
 
 /* Name: the photograph hangs the full height of the page, like the banner the name comes from */
-.name{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.92fr);gap:clamp(32px,6vw,96px);padding-left:var(--edge);min-height:min(108svh,1100px)}
-.name-text{align-self:center;padding-block:var(--s)}.name h2{font-size:clamp(44px,7vw,108px);line-height:.94;letter-spacing:-.04em}
+.name{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.92fr);gap:clamp(32px,6vw,96px);padding-left:var(--edge);min-height:max(138svh,86vw)}
+.name-text{align-self:start;padding-block:calc(var(--s)*1.1) 34vw}.name h2{font-size:clamp(44px,7vw,108px);line-height:.94;letter-spacing:-.04em}
+.name{isolation:isolate}
+.ribbon{position:absolute;z-index:-1;left:calc(var(--edge) + 9vw);bottom:clamp(70px,8vw,130px);width:clamp(300px,34vw,620px);height:auto;pointer-events:none}
 .name p{margin-top:26px;font-size:clamp(18px,1.5vw,22px);max-width:30em}
 .banner{overflow:hidden;box-shadow:-30px 0 80px rgb(13 58 64/.2)}.banner img{width:100%;height:100%;object-position:50% 30%}
 
@@ -350,7 +362,7 @@ footer{position:relative;color:#fff}
 .foot-photo img{position:absolute;inset:-6% 0 0;width:100%;height:106%;max-width:none;object-position:50% 70%}
 .page-edge{position:absolute;inset:calc(var(--v) - var(--h) + var(--sink) - var(--crack)) 0 auto;height:var(--h);z-index:2;pointer-events:none}
 .page-edge .fibre{--img:url(../img/paper-core-2.webp);bottom:0}
-.page-edge .print{--mask:url(../img/paper-mask-2.webp);height:100%;background:#fff}
+.page-edge .print{--mask:url(../img/paper-mask-2.webp);height:100%;background:linear-gradient(rgb(255 255 255/.34),rgb(255 255 255/.34)),url(../img/wall.webp) 50% 100%/700px 700px}
 .foot-sheet{position:relative;z-index:3;background:var(--deep);padding:clamp(20px,3vw,48px) 0 32px}
 .foot-top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:32px}
 .close{font:600 var(--t1)/1 var(--head);letter-spacing:-.035em;max-width:12em;text-wrap:balance}
@@ -407,6 +419,7 @@ footer{position:relative;color:#fff}
   .talk{position:relative;inset:auto;height:clamp(330px,72vw,600px)}.give{padding-top:0;margin-top:-90px}.give form{margin-inline:auto}
   .care{min-height:0;padding-top:0;margin-top:-56px}.care-text{width:100%}
   .village-head{grid-template-columns:minmax(0,1fr) auto}.village-head p{grid-row:2;grid-column:1/3}
+  .name{min-height:126vw}
   .team{grid-template-columns:repeat(6,minmax(0,1fr));gap:34px 22px;padding-bottom:0}.team li{grid-column:span 2}.team li:nth-child(4){grid-column:2/4}.team li:nth-child(1),.team li:nth-child(3){--drop:.55}.team li:nth-child(2){--drop:1}.team li:nth-child(n+4){--drop:.6}
   .bento{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:96px;margin-top:40px}.t1{grid-column:1/3}
 }
@@ -416,7 +429,8 @@ footer{position:relative;color:#fff}
   .foot-photo img{object-position:88% 50%}
   .figure strong{font-size:min(29vw,200px)}.statement{grid-column:1/-1}
   .people{margin-right:0}.camps ol{grid-template-columns:minmax(0,1fr);gap:30px}
-  .name{padding-left:0;min-height:0;gap:0}.name-text{padding-inline:var(--edge)}.banner{height:min(120vw,88svh)}
+  .name{padding-left:0;min-height:0;gap:0}.name-text{padding:var(--s) var(--edge) 104vw}.ribbon{left:13vw;bottom:calc(min(120vw,88svh) + 8vw);width:76vw}
+  .heart{top:44vw;right:-22vw;width:122vw}.faces li:nth-child(4) .face{aspect-ratio:4/3}.banner{height:min(120vw,88svh)}
   .faces li:nth-child(1){grid-area:1/1/auto/12}.faces li:nth-child(2){grid-area:2/5/auto/13;margin:30px 0 0}.faces li:nth-child(3){grid-area:3/1/auto/9;margin-top:26px}.faces li:nth-child(4){grid-area:4/2/auto/13;margin:26px 0 0}
   .ground .place img{object-position:22% 50%}
 }
