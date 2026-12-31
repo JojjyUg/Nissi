@@ -39,6 +39,8 @@ To take payments online, paste the foundation's own links into the form tag in `
 - Replace the Gmail address with one on the foundation's own domain
 - Put the full web address in `og:image` in `index.html`, or WhatsApp may not show the picture
 
-## Torn paper
+## Torn paper and reveals
 
-The torn edges are the three `img/paper-*.webp` images. In `index.html`, `data-drift` sets how far a layer travels as the page scrolls, as a share of the screen height: `0` holds it still, and a larger number moves it further. Visitors who ask their device for less motion see everything still.
+The torn edges are the `img/paper-*.webp` images. A section with the class `under` waits beneath the one before it and is uncovered as that one scrolls away. In `css/site.css`, `--hold` sets how long it stays once it is fully open.
+
+In `index.html`, `data-drift` and `data-rise` set how far a layer travels, as a share of the screen height: `0` holds it still, and a larger number moves it further. Visitors who ask their device for less motion see the sections one after another, with nothing held or moving.

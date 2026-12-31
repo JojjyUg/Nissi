@@ -59,32 +59,50 @@ a{color:inherit}
 .menu nav a+a{border-top:1px solid #d5e6e8}
 
 /* Torn paper. Each sheet is a rendered edge (img/paper-*.webp) with solid paper behind it, so it can slide without opening a gap. */
+:root{--h:clamp(116px,12.5vw,180px)} /* height of a torn edge */
 .tear{position:absolute;inset:auto 0 0;height:0;pointer-events:none}
-.tear i{--h:clamp(116px,12.5vw,180px);position:absolute;inset:auto 0 0;height:var(--h);background:var(--edge-img) var(--at,50%) 0/calc(var(--h)*10.667) var(--h) repeat-x}
+.tear i{position:absolute;inset:auto 0 0;height:var(--h);background:var(--edge-img) var(--at,50%) 0/calc(var(--h)*10.667) var(--h) repeat-x}
 .tear i::after{content:"";position:absolute;inset:calc(100% - 1px) 0 auto;height:60vh;background:var(--paper)}
 .tear .white{--edge-img:url(../img/paper-white.webp);--paper:#fff;bottom:-36px}
-.tear .lime{--edge-img:url(../img/paper-lime.webp);--paper:var(--lime);bottom:-14px}
-.tear .deep{--edge-img:url(../img/paper-deep.webp);--paper:var(--deep)}
-.down{inset:0 0 auto}.down i{inset:0 0 auto;scale:1 -1}
-.down .white{--at:22%;inset-block:-36px auto}.down .lime{--at:78%;inset-block:-18px auto}
+.tear .lime{--edge-img:url(../img/paper-lime.webp);--paper:var(--lime)}
+.down i{inset:0 0 auto;scale:1 -1}
+.down .white{--at:22%;inset-block:-36px auto}.down .lime{--at:78%;inset-block:calc(8vh - 16px) auto}
+/* A photograph torn along its bottom edge: the picture is masked, and the white core shows just below it */
+.print{position:absolute;inset:0;overflow:clip;
+  -webkit-mask:linear-gradient(#000,#000) 0 0/100% calc(100% - var(--h) + 1px) no-repeat,url(../img/paper-print-mask.webp) var(--at,50%) 100%/calc(var(--h)*10.667) var(--h) repeat-x;
+  mask:linear-gradient(#000,#000) 0 0/100% calc(100% - var(--h) + 1px) no-repeat,url(../img/paper-print-mask.webp) var(--at,50%) 100%/calc(var(--h)*10.667) var(--h) repeat-x}
+.print-edge{position:absolute;inset:auto 0 0;height:var(--h);background:url(../img/paper-print.webp) var(--at,50%) 0/calc(var(--h)*10.667) var(--h) repeat-x;pointer-events:none}
+
+/* The reveal. A section marked .under waits, held still, beneath the one before it. As that one scrolls away the gap opens.
+   --v is the screen it waits behind; --hold is how long it stays once it is fully open. */
+main{position:relative;z-index:3;background:#fff}
+.under{--v:100svh;--hold:0px;position:relative;margin-top:calc(var(--v)*-1)}
+.under::after{content:"";display:block;height:calc(var(--v) + var(--hold))}
+.pin{position:sticky;top:0;min-height:var(--v);overflow:clip}
+.stop{position:absolute;top:var(--v);scroll-margin-top:-110px}
 
 /* Hero: the photograph is the first thing anyone meets */
-.hero{position:relative;overflow:clip;background:#2b2019;color:#fff;min-height:clamp(600px,100svh,1080px);display:flex;align-items:center;padding:112px 0 clamp(110px,min(14vw,21vh),190px)}
+.hero{position:relative;z-index:2;color:#fff;min-height:clamp(600px,100svh,1080px);display:flex}
+.hero .print,.hero .print-edge{bottom:22px}
+.hero .print{position:relative;flex:1;margin-bottom:22px;bottom:auto;display:flex;align-items:center;background:#2b2019;padding:112px 0 clamp(96px,min(13vw,19vh),170px)}
 .hero-photo{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-position:50% 32%}
-.hero::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgb(8 32 36/.86),rgb(8 32 36/.66) 34%,rgb(8 32 36/0) 62%)}
-.hero .wrap,.hero .tear{z-index:2}.hero .wrap{position:relative}
+.hero .print::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgb(8 32 36/.86),rgb(8 32 36/.66) 34%,rgb(8 32 36/0) 62%)}
+.hero .wrap{z-index:2}.hero .wrap{position:relative}
 .hero h1{font-size:clamp(48px,min(6.3vw,11.5vh),100px);max-width:5.4em}
 .hero-text p{margin:clamp(18px,3vh,30px) 0 clamp(22px,3.6vh,36px);max-width:min(23em,34vw);font-size:clamp(18px,1.4vw,21px);line-height:1.45}
 .hero :focus-visible{outline-color:#fff}
 @media (min-width:1001px) and (max-width:1240px){.hero .row{flex-direction:column;align-items:flex-start;gap:4px}} /* keeps the link off the white papers */
 .row{display:flex;flex-wrap:wrap;align-items:center;gap:12px 30px}
 
-/* Foundation: the largest figure on the page is the one that matters most */
-.impact{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:28px clamp(32px,5vw,80px);align-items:end}
-.figure{font-weight:500;font-size:clamp(18px,1.5vw,21px);line-height:1.4}
-.figure strong{display:block;font:600 clamp(104px,17vw,248px)/.82 var(--head);letter-spacing:-.04em;margin:0 0 clamp(16px,2vw,28px) -.04em;white-space:nowrap}
-.statement{font-size:var(--t3);line-height:1.16;letter-spacing:-.022em}
-.mosaic{margin-top:var(--m);display:grid;gap:var(--g);grid-template-columns:5fr 4fr 3fr;grid-template-rows:minmax(340px,1fr) auto}
+/* Foundation: the largest figure on the page is the one that matters most, so it gets the whole opening */
+.impact-stage{--hold:35svh;z-index:1}
+.impact-stage .pin{background:var(--lime);display:flex;align-items:center;padding:104px 0 clamp(80px,9vw,140px)}
+.impact{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:clamp(20px,4vh,44px) 24px}
+.figure{grid-column:1/-1;font-weight:500;font-size:clamp(18px,1.6vw,23px);line-height:1.4}
+.figure strong{display:block;font:600 clamp(104px,min(26vw,40vh),400px)/.82 var(--head);letter-spacing:-.045em;margin:0 0 .17em -.04em;white-space:nowrap}
+.statement{grid-column:6/-1;font-size:var(--t2);line-height:1.08;letter-spacing:-.03em}
+.first{padding-top:clamp(28px,4vw,60px)}
+.mosaic{display:grid;gap:var(--g);grid-template-columns:5fr 4fr 3fr;grid-template-rows:minmax(340px,1fr) auto}
 .m1{grid-row:span 2;min-height:600px}
 .m3{background:var(--mist);border-radius:var(--r);padding:clamp(22px,2vw,30px);display:flex;flex-direction:column;justify-content:space-between;gap:20px;font-size:15px;line-height:1.5}
 .m3 img{width:auto;height:88px;align-self:flex-start}.m3 strong{font-weight:600}
@@ -188,14 +206,16 @@ legend{padding:0;margin-bottom:8px;font-weight:600}
 /* The arch is flatter than a half circle so that it clears the taller man's cap */
 .name .pic{height:clamp(420px,54vw,740px);border-radius:50% 50% calc(var(--r) - 6px) calc(var(--r) - 6px)/24% 24% calc(var(--r) - 6px) calc(var(--r) - 6px)}.name .pic img{object-position:50% 0}
 
-/* Footer: the photograph fills the screen, then the last sheet carries the details */
-footer{position:relative;color:#fff;margin-top:calc(var(--s) - 20px)}
-.foot-photo{position:relative;overflow:clip;height:clamp(560px,108svh,1240px);background:#8fa3ad}
+/* Footer: the page opens onto the photograph, and the photograph onto the details */
+footer{position:relative;color:#fff}
+main{padding-bottom:calc(var(--s) - 30px)}
+footer .under{--v:100lvh} /* phones hide their address bar by this point */
+.foot-photo{--hold:22svh;z-index:2;pointer-events:none}
+.foot-photo>.tear{top:var(--v);z-index:2}
+.foot-photo .print{background:#8fa3ad;--at:12%}.foot-photo .print-edge{--at:12%}
 .foot-photo img{position:absolute;inset:-6% 0 0;width:100%;height:106%;max-width:none;object-position:50% 70%}
-.foot-sheet{position:relative;background:var(--deep);padding:clamp(20px,3vw,48px) 0 32px}
-.foot-sheet .tear{inset:0 0 auto}.foot-sheet .tear i{bottom:calc(5vh - 14px)} /* high enough that its lowest drift still covers the seam */
-.foot-sheet .tear i::after{height:12vh}
-.foot-sheet .wrap{position:relative}
+.foot-sheet{z-index:1}
+.foot-sheet .pin{background:var(--deep);display:flex;align-items:center;padding:112px 0 32px}
 .foot-top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:32px}
 .close{font:600 var(--t1)/1 var(--head);letter-spacing:-.035em;max-width:12em;text-wrap:balance}
 .foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:36px 64px;margin-top:clamp(56px,7vw,104px);padding-top:36px;border-top:1px solid #2c626a}
@@ -217,7 +237,7 @@ footer{position:relative;color:#fff;margin-top:calc(var(--s) - 20px)}
 
 /* Motion. Nothing is hidden while it waits, so every word is readable without it. */
 @media (prefers-reduced-motion:no-preference){
-  [data-drift]{will-change:transform}
+  [data-drift],[data-rise]{will-change:transform}
   .js [data-r]{transition:transform .6s var(--ease),background .3s}
   .js [data-r]:not(.in){transform:translateY(20px)}
   .js .faces li:nth-child(even):not(.in){transform:translateY(-20px)}
@@ -242,13 +262,19 @@ footer{position:relative;color:#fff;margin-top:calc(var(--s) - 20px)}
   @keyframes fall{from{transform:translateY(-18px)}to{transform:translateY(44px);opacity:0}}
   @keyframes bin{50%{transform:rotate(12deg)}}
 }
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}*{transition:none!important}
+  /* No held screens: each section simply follows the last, tucked under its torn edge */
+  .under,footer .under{margin-top:calc(var(--h)*-1)}.under::after{display:none}.pin{position:relative}
+  .down .lime{inset-block:-18px auto}.foot-photo img{object-position:50% 40%}
+  .stop{top:var(--h)}.foot-photo>.tear{top:var(--h)}.impact-stage .pin,.foot-sheet .pin{padding-top:calc(var(--h) + 40px)}
+}
 
 @media (max-width:1000px){
   /* On phones and tablets the faces take the top of the screen and the words sit below them */
-  .hero{align-items:flex-end;min-height:max(100svh,700px);padding:min(41svh,370px) 0 94px}
+  .hero{min-height:max(100svh,700px)}.hero .print{align-items:flex-end;padding:min(40svh,360px) 0 92px}
   .hero-photo{height:min(66svh,560px);object-position:41% 0}
-  .hero::before{background:linear-gradient(rgb(8 32 36/0) 22svh,rgb(8 32 36/.8) min(44svh,385px),#082024 min(62svh,530px))}
+  .hero .print::before{background:linear-gradient(rgb(8 32 36/0) 22svh,rgb(8 32 36/.8) min(44svh,385px),#082024 min(62svh,530px))}
   .hero-text p{max-width:23em}
   .links{display:none}.top{gap:10px}.top>.btn{margin-left:auto}.menu{display:block}
   /* The page dims behind the open menu, so the panel never merges with what is under it */
@@ -263,9 +289,9 @@ footer{position:relative;color:#fff;margin-top:calc(var(--s) - 20px)}
 }
 @media (max-width:760px){
   .top{height:68px;padding:0 10px 0 18px;margin-bottom:-80px}.logo{font-size:17px;gap:9px}.logo img{height:40px}
-  .impact,.split,.care,.give,.camps,.name,.partners{grid-template-columns:minmax(0,1fr)}
-  .foot-photo{height:clamp(460px,78svh,760px)}.foot-photo img{object-position:88% 50%}
-  .figure strong{font-size:min(29vw,160px)}
+  .split,.care,.give,.camps,.name,.partners{grid-template-columns:minmax(0,1fr)}
+  .foot-photo img{object-position:88% 50%}
+  .figure strong{font-size:min(29vw,200px)}.statement{grid-column:1/-1}
   .core,.m4{grid-template-columns:minmax(0,1fr)}
   .care .pic{aspect-ratio:3/2}
   .give .pic{min-height:0;height:300px}

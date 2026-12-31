@@ -51,6 +51,8 @@
 
 <main id="main">
 <section class="hero" data-stage>
+  <i class="print-edge" aria-hidden="true"></i>
+  <div class="print">
   <img class="hero-photo" data-drift=".17" src="img/nurse-listening.webp" srcset="img/nurse-listening.webp 1280w, img/6.webp 2000w" sizes="max(100vw,150vh)" width="2000" height="1333" fetchpriority="high" alt="A nurse in pale blue scrubs looks up from her notes and smiles at the woman across the table">
   <div class="wrap">
     <div class="hero-text" data-drift=".13">
@@ -62,15 +64,22 @@
       </div>
     </div>
   </div>
-  <!-- Two torn sheets slide over the photograph, the lime one faster -->
-  <div class="tear" aria-hidden="true"><i class="lime" data-drift="-.1"></i><i class="white" data-drift="-.035"></i></div>
+  </div>
 </section>
 
-<section id="foundation" class="wrap sec">
-  <div class="impact">
-    <p class="figure"><strong>6,000+</strong> patients seen at free village camps</p>
-    <h2 class="statement" id="statement">We bring clinicians, medicine and teaching to people who live far from a health centre.</h2>
+<!-- The hero lifts away like a torn print and this section, already waiting beneath it, fills the gap -->
+<section class="under impact-stage" aria-labelledby="statement">
+  <span id="foundation" class="stop"></span>
+  <div class="pin">
+    <div class="wrap impact" data-rise=".4" data-fade>
+      <p class="figure"><strong>6,000+</strong> patients seen at free village camps</p>
+      <h2 class="statement" id="statement">We bring clinicians, medicine and teaching to people who live far from a health centre.</h2>
+    </div>
+    <div class="tear" aria-hidden="true"><i class="white"></i></div>
   </div>
+</section>
+
+<section class="wrap sec first">
   <div class="mosaic">
     <div class="m1 pic" data-r><img data-p src="img/consultation-tree.webp" width="900" height="1200" alt="A clinician in blue scrubs writes notes while two men talk with her at a table under a tree"></div>
     <div class="m2 pic" data-r><img data-p src="img/sorting-medicine.webp" width="940" height="853" loading="lazy" alt="Three volunteers sort boxes of medicine on a long table"></div>
@@ -264,15 +273,19 @@
 </section>
 </main>
 
-<footer id="contact">
-  <!-- The page tears away and the photograph rises slowly from behind it -->
-  <div class="foot-photo" data-stage>
-    <img data-drift=".36" src="img/footer-girls.webp" srcset="img/footer-girls-1200.webp 1200w, img/footer-girls.webp 2000w" sizes="max(100vw,133vh)" width="2000" height="1500" loading="lazy" alt="Schoolgirls and a nurse stand together in front of a camp tent, smiling and holding up reusable sanitary pads">
-    <div class="tear down" aria-hidden="true"><i class="lime" data-drift=".07"></i><i class="white"></i></div>
+<footer>
+  <!-- The page lifts off the photograph, then the photograph lifts off the contact details -->
+  <div class="under foot-photo">
+    <div class="tear down" aria-hidden="true"><i class="lime" data-rise="-.08"></i><i class="white"></i></div>
+    <div class="pin">
+      <i class="print-edge" aria-hidden="true"></i>
+      <div class="print"><img data-rise=".5" src="img/footer-girls.webp" srcset="img/footer-girls-1200.webp 1200w, img/footer-girls.webp 2000w" sizes="max(100vw,133vh)" width="2000" height="1500" loading="lazy" alt="Schoolgirls and a nurse stand together in front of a camp tent, smiling and holding up reusable sanitary pads"></div>
+    </div>
   </div>
-  <div class="foot-sheet" data-stage>
-    <div class="tear" aria-hidden="true"><i class="deep" data-drift="-.05"></i></div>
-    <div class="wrap">
+  <div class="under foot-sheet">
+    <span id="contact" class="stop"></span>
+    <div class="pin">
+    <div class="wrap" data-rise=".3" data-fade>
       <div class="foot-top">
         <p class="close">Come and see the work. We would love to hear from you.</p>
       <a class="btn white big" href="https://wa.me/256782862777?text=Hello%20Nissi%2C%20please%20send%20me%20news%20from%20your%20latest%20camp.">Message us on WhatsApp</a>
@@ -297,6 +310,7 @@
     <!-- Before launch: add the registration number after the name, for example "Registered in Uganda, no. ...". -->
     <p class="end">© 2026 Nissi Foundation</p>
   </div>
+    </div>
   </div>
 </footer>
 <script src="js/site.js"></script>

@@ -117,6 +117,7 @@
 
     // Statement words deepen with the scroll; photographs drift inside their frames.
     const line = document.getElementById('statement');
+    const under = line.closest('.under');
     const words = line.textContent.split(' ');
     line.replaceChildren(...words.flatMap(w => {
       const s = document.createElement('span'); s.textContent = w; return [s, ' '];
@@ -125,8 +126,8 @@
     let due = false;
     const draw = () => {
       due = false;
-      const h = innerHeight, b = line.getBoundingClientRect();
-      const n = (h * .96 - b.top) / (b.height + h * .18) * spans.length;
+      // The statement waits under the hero, so its words follow how far that opening has gone.
+      const h = innerHeight, n = (-under.getBoundingClientRect().top / h - .55) / .6 * spans.length;
       spans.forEach((s, i) => { s.style.opacity = i < n ? 1 : .3; });
       for (const p of pics) {
         const r = p.parentElement.getBoundingClientRect();
@@ -140,9 +141,14 @@
     addEventListener('resize', ask);
     draw();
 
-    // Torn sheets and the two full photographs glide after the scroll and settle slowly.
-    // data-drift is how far each one travels, as a share of the screen height.
-    const layers = [...document.querySelectorAll('[data-drift]')].map(el => ({ el, stage: el.closest('[data-stage]'), by: +el.dataset.drift, at: null }));
+    // Layers glide after the scroll and settle slowly.
+    // data-drift: how far a layer travels as its stage crosses the screen.
+    // data-rise: how far below its place a layer starts; it arrives as the section above has cleared it.
+    // Both are a share of the screen height.
+    const layers = [...document.querySelectorAll('[data-drift],[data-rise]')].map(el => {
+      const rise = 'rise' in el.dataset;
+      return { el, rise, fade: 'fade' in el.dataset, stage: el.closest(rise ? '.under' : '[data-stage]'), by: +(rise ? el.dataset.rise : el.dataset.drift), at: null };
+    });
     let running = false, last = 0;
     const glide = now => {
       const h = innerHeight, ease = 1 - Math.exp(-Math.min(now - last, 50) / 170);
@@ -151,9 +157,14 @@
       for (const l of layers) {
         const r = l.stage.getBoundingClientRect();
         // -1 as the stage enters from below, 0 when it fills the screen, 1 as it leaves.
-        const to = Math.max(-1, Math.min(1, r.top > 0 ? -r.top / h : -r.top / r.height)) * l.by * h;
+        const part = l.rise ? 1 - Math.max(0, Math.min(1, -r.top / h)) : Math.max(-1, Math.min(1, r.top > 0 ? -r.top / h : -r.top / r.height));
+        const to = part * l.by * h;
+        // Words stay out of the gap until it is wide enough to read them in.
+        if (l.fade) l.el.style.opacity = Math.max(0, Math.min(1, (.9 - part) / .25)).toFixed(3);
         const hidden = r.bottom < 0 || r.top > h;
         l.at = l.at === null || hidden ? to : l.at + (to - l.at) * ease;
+        // On a very fast scroll, never trail so far that bare ground shows above the photograph.
+        if (l.rise && l.by > 0) l.at = Math.min(l.at, (part + .05) * h);
         if (Math.abs(to - l.at) > .2) moving = true; else l.at = to;
         l.el.style.transform = `translate3d(0,${l.at.toFixed(2)}px,0)`;
       }
@@ -163,5 +174,11 @@
     addEventListener('scroll', go, { passive: true });
     addEventListener('resize', go);
     go();
+
+    // A link reached by keyboard inside a section that is still covered opens that section first.
+    document.addEventListener('focusin', e => {
+      const stage = e.target.closest('.under');
+      if (stage && stage.getBoundingClientRect().top > -innerHeight + 2) stage.querySelector('.stop')?.scrollIntoView();
+    });
   }
 }
