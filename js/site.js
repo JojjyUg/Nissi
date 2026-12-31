@@ -80,7 +80,7 @@
 }
 {
   // Walking through the village: the buttons move by one drawing and rest at either end.
-  const walk = document.querySelector('.walk'), steps = document.querySelector('.steps');
+  const walk = document.querySelector('.walk'), steps = document.querySelector('#homes .steps');
   const [back, on] = steps.querySelectorAll('button');
   const calm = matchMedia('(prefers-reduced-motion:reduce)');
   const rest = () => {
@@ -183,4 +183,165 @@
       if (stage && stage.getBoundingClientRect().top > -innerHeight + 2) stage.querySelector('.stop')?.scrollIntoView();
     });
   }
+}
+{
+  // Photo dome. Sixteen prints on two arches; each arch is a whole wheel, so it can be turned without end.
+  const dome = document.querySelector('.dome'), pin = dome.querySelector('.dome-pin'), list = dome.querySelector('.prints');
+  const text = dome.querySelector('.dome-text'), look = document.querySelector('.look');
+  const calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
+  const mod = (a, n) => ((a % n) + n) % n;
+  const smooth = t => t * t * t * (t * (t * 6 - 15) + 10);
+  const originals = [...list.children];
+  // The second half of each wheel repeats the first, on the far side where both are never seen together.
+  const copies = originals.map(li => {
+    const c = li.cloneNode(true);
+    c.setAttribute('aria-hidden', 'true');
+    c.firstElementChild.tabIndex = -1;
+    return c;
+  });
+  list.append(...copies);
+  const wheel = (from, to, inner) => [...originals.slice(from, to), ...copies.slice(from, to)].map((el, i, all) => ({
+    el, inner, copy: i >= to - from, slot: i * 360 / all.length, tilt: ((i * 47 + (inner ? 23 : 0)) % 17) - 8, pile: (i * 7) % all.length
+  }));
+  const prints = [...wheel(0, 9, false), ...wheel(9, 16, true)];
+  prints.forEach(p => { p.img = p.el.querySelector('img'); });
+  dome.classList.add('on');
+  text.querySelector('.steps').hidden = false;
+
+  let W, H, size;
+  const measure = () => {
+    W = pin.clientWidth; H = pin.clientHeight;
+    const phone = W < 761, foot = Math.min(H * .1, 90);
+    const cy = H - foot, w = phone ? Math.min(W * .34, 170) : 0;
+    const ry = cy - 104 - (phone ? w * .5 : Math.min(H * .1, 84));
+    const rx = phone ? Math.max(W * .8, 300) : Math.min(W * .44, ry * 1.42);
+    const pw = phone ? w : Math.min(Math.sqrt(rx * ry) * (H < 760 ? .275 : .31), 250);
+    const ix = phone ? W * .62 : rx * .67, k = phone ? .9 : H < 760 ? .72 : .8;
+    dome.style.setProperty('--w', pw + 'px');
+    dome.style.setProperty('--foot', foot + (phone ? 28 : 22) + 'px');
+    const room = phone ? W * .62 : (ix - pw * .5) * 1.7;
+    dome.style.setProperty('--room', Math.max(230, Math.min(room, 620)) + 'px');
+    dome.style.setProperty('--dh', Math.max(26, Math.min(room * .098, H * (H < 760 ? .043 : .052), 52)) + 'px');
+    // The inner arch rises as far as the words beneath it need, without touching the outer one.
+    const roof = text.offsetHeight + pw * k * .62 + (phone ? 0 : H < 760 ? 62 : 34);
+    const iy = phone ? ry - w * 1.02 : Math.min(Math.max(ry * .65, roof), ry - pw * (H < 760 ? .6 : .7));
+    size = { cy, pw, outer: [rx, ry], inner: [ix, iy], k };
+  };
+
+  let atTop = null; // the print the keyboard is on, held at the top
+  let turn = 0, want = 0, open = calm ? 1 : null, speed = 0, running = false, last = 0;
+  // How far the pile has opened (0 to 1), and how far past that the page has gone.
+  const progress = () => {
+    const r = dome.getBoundingClientRect(), h = innerHeight;
+    return { r, open: Math.max(0, Math.min(1, (h * .3 - r.top) / (h * 1.05))), past: Math.max(0, Math.min(1, (-r.top - h * .75) / (h * .55))) };
+  };
+  const place = (o, spin) => {
+    for (const p of prints) {
+      const [rx, ry] = p.inner ? size.inner : size.outer;
+      const a = mod(p.slot + spin * (p.inner ? -.75 : 1) + 180, 360) - 180, far = Math.abs(a);
+      // Prints nearest the top leave the pile first, so it opens like a hand fan.
+      const q = smooth(Math.max(0, Math.min(1, o * 1.4 - far / 100 * .4)));
+      const rad = a * q * Math.PI / 180, out = .5 + .5 * q;
+      const x = Math.sin(rad) * rx * (q < 1 ? .4 + .6 * q : 1), y = size.cy - Math.cos(rad) * ry * out;
+      const sink = Math.max(0, far - 78) * size.pw * .034 * q; // the outermost prints slip down behind the ground
+      const rot = p.tilt * (1 - q) + a * .42 * q, scale = (p.inner ? size.k : 1) * q + 1.75 * (1 - q);
+      p.el.style.transform = `translate3d(${x.toFixed(1)}px,${(y + sink - size.pw * .39).toFixed(1)}px,0) rotate(${rot.toFixed(2)}deg) scale(${scale.toFixed(3)})`;
+      // Out of sight, a print keeps its place in the keyboard order; only the copies are taken out of it.
+      const gone = far > 101 || (p.copy && q < .04);
+      // It waits unseen at the top of the arch, so the browser never scrolls away to look for it.
+      if (gone) p.el.style.transform = `translate3d(0,${(size.cy - ry - size.pw * .39).toFixed(1)}px,0)`;
+      p.el.style.opacity = gone ? 0 : 1;
+      p.el.style.pointerEvents = gone ? 'none' : '';
+      if (p.copy) p.el.style.visibility = gone ? 'hidden' : 'visible';
+      p.el.style.zIndex = q < .98 ? 10 + p.pile : p.inner ? 20 : 10;
+      p.img.style.setProperty('--straight', (-rot).toFixed(1) + 'deg');
+    }
+    const t = smooth(Math.max(0, Math.min(1, (o - .55) / .35)));
+    text.style.opacity = t.toFixed(3);
+    text.style.transform = `translateY(${((1 - t) * 40).toFixed(1)}px)`;
+    text.style.visibility = t ? 'visible' : 'hidden';
+  };
+  const tick = now => {
+    const dt = Math.min(now - last, 100); last = now;
+    const at = progress(), ease = 1 - Math.exp(-dt / 150);
+    const away = at.r.bottom < -50 || at.r.top > innerHeight + 50;
+    const goal = calm ? 1 : at.open;
+    open = open === null || away ? goal : open + (goal - open) * ease;
+    if (!held) { want += speed * dt; speed *= Math.exp(-dt / 320); if (Math.abs(speed) < .002) speed = 0; }
+    let aim = want - (calm ? 0 : at.past * 26);
+    if (atTop) {
+      const f = atTop.inner ? -.75 : 1, off = (mod(atTop.slot + aim * f + 180, 360) - 180) / f;
+      want -= off; aim -= off;
+    }
+    turn = calm || away ? aim : turn + (aim - turn) * (held ? .5 : ease);
+    if (!away) place(open, turn);
+    if (!away && (held || speed || Math.abs(goal - open) > .0004 || Math.abs(aim - turn) > .02)) requestAnimationFrame(tick);
+    else running = false;
+  };
+  const go = () => { if (!running) { running = true; last = performance.now(); requestAnimationFrame(tick); } };
+
+  // Dragging: sideways turns the dome, up and down still scrolls the page.
+  let held = null, moved = 0;
+  pin.addEventListener('pointerdown', e => {
+    if (e.button || e.target.closest('.steps')) return;
+    held = { id: e.pointerId, x: e.clientX, t: performance.now() }; moved = 0; speed = 0; atTop = null;
+  });
+  addEventListener('pointermove', e => {
+    if (!held || e.pointerId !== held.id) return;
+    const d = e.clientX - held.x, now = performance.now(), deg = d / size.outer[0] * 57.3;
+    moved += Math.abs(d);
+    if (moved > 6) dome.classList.add('held');
+    if (d) speed = speed * .6 + deg / Math.max(8, now - held.t) * .4;
+    want += deg; held.x = e.clientX; held.t = now; go();
+  });
+  const drop = e => {
+    if (!held || e.pointerId !== held.id) return;
+    if (performance.now() - held.t > 90 || calm) speed = 0;
+    held = null; dome.classList.remove('held'); go();
+  };
+  addEventListener('pointerup', drop); addEventListener('pointercancel', drop);
+  text.querySelector('.steps').addEventListener('click', e => {
+    const b = e.target.closest('button');
+    if (b) { speed = 0; atTop = null; want += b.dataset.turn * 40; go(); }
+  });
+
+  // A print reached by keyboard comes round to the top.
+  list.addEventListener('focusin', e => {
+    if (!e.target.matches(':focus-visible')) return;
+    const p = prints.find(q => q.el.contains(e.target));
+    if (!calm && progress().open < 1) scrollTo({ top: scrollY + dome.getBoundingClientRect().top + innerHeight * .75 });
+    speed = 0; atTop = p; go();
+  });
+
+  list.addEventListener('focusout', () => { atTop = null; });
+
+  // Opening a print: it grows from its place in the dome and goes back there.
+  const big = look.querySelector('img'), words = look.querySelector('figcaption');
+  let from = null;
+  const change = (before, after, act) => {
+    if (calm || !document.startViewTransition) return act();
+    before.style.viewTransitionName = 'print';
+    const v = document.startViewTransition(() => { before.style.viewTransitionName = ''; act(); after.style.viewTransitionName = 'print'; });
+    v.finished.finally(() => { after.style.viewTransitionName = ''; });
+  };
+  list.addEventListener('click', e => {
+    const b = e.target.closest('button');
+    if (!b || moved > 6) return;
+    from = b.firstElementChild;
+    big.width = b.dataset.w; big.height = b.dataset.h; big.alt = from.alt; words.textContent = from.alt;
+    // The small print stands in, stretched behind, until the large one has arrived.
+    big.style.background = `#fff url(${from.currentSrc || from.src}) 50%/cover`;
+    big.src = from.src.replace('.webp', '-large.webp');
+    change(from, big, () => look.showModal());
+  });
+  const shut = () => change(big, from, () => look.close());
+  look.addEventListener('cancel', e => { e.preventDefault(); shut(); });
+  look.addEventListener('click', e => { if (!e.target.closest('figure')) { e.preventDefault(); shut(); } });
+  look.addEventListener('close', () => { big.removeAttribute('src'); from?.parentElement.focus({ preventScroll: true }); });
+
+  const fresh = () => { measure(); go(); };
+  addEventListener('scroll', go, { passive: true });
+  addEventListener('resize', fresh);
+  document.fonts?.ready.then(fresh); // the words' height decides where the inner arch sits
+  measure(); open = calm ? 1 : progress().open; place(open, 0); go();
 }

@@ -79,18 +79,56 @@
   </div>
 </section>
 
-<section class="wrap sec first">
-  <div class="mosaic">
-    <div class="m1 pic" data-r><img data-p src="img/consultation-tree.webp" width="900" height="1200" alt="A clinician in blue scrubs writes notes while two men talk with her at a table under a tree"></div>
-    <div class="m2 pic" data-r><img data-p src="img/sorting-medicine.webp" width="940" height="853" loading="lazy" alt="Three volunteers sort boxes of medicine on a long table"></div>
-    <div class="m3" data-r><img src="img/nissi-medical-outreach.webp" width="300" height="359" alt=""><p><strong>Nissi Medical Outreach</strong> is our medical work. It began in 2018 with a few medical students visiting one village. Nissi Foundation is the umbrella over it, and over our work on water, sanitation and homes.</p></div>
-    <dl class="m4" data-r>
+<!-- The photo dome: a pile of prints that opens as the page scrolls. The button text for each comes from its alt text, which is also the caption.
+     To add a photo, add a 480x360 file and a "-large" file to img/dome, then copy a line here. The first nine make the outer arch. -->
+<section class="dome" aria-labelledby="dome-title">
+  <div class="dome-pin">
+    <ul class="prints">
+      <li><button type="button" data-w="1500" data-h="1000"><img src="img/dome/high-five.webp" width="480" height="360" loading="lazy" draggable="false" alt="A high five across the medicine table."></button></li>
+      <li><button type="button" data-w="1500" data-h="1000"><img src="img/dome/baby.webp" width="480" height="360" loading="lazy" draggable="false" alt="A baby held close while the clinician listens."></button></li>
+      <li><button type="button" data-w="978" data-h="731"><img src="img/dome/at-the-table.webp" width="480" height="360" loading="lazy" draggable="false" alt="A boy and a clinician at the examination table, with the queue behind them."></button></li>
+      <li><button type="button" data-w="1016" data-h="762"><img src="img/dome/pads.webp" width="480" height="360" loading="lazy" draggable="false" alt="Women hold up the reusable pads from their sewing class."></button></li>
+      <li><button type="button" data-w="1500" data-h="1125"><img src="img/dome/tent.webp" width="480" height="360" loading="lazy" draggable="false" alt="The tent is up, the chairs are full and the day begins."></button></li>
+      <li><button type="button" data-w="810" data-h="1080"><img src="img/dome/colleagues.webp" width="480" height="360" loading="lazy" draggable="false" alt="Two of the team, between patients."></button></li>
+      <li><button type="button" data-w="1500" data-h="1000"><img src="img/dome/boy.webp" width="480" height="360" loading="lazy" draggable="false" alt="A clinician checks a young boy while his family looks on."></button></li>
+      <li><button type="button" data-w="1080" data-h="810"><img src="img/dome/consultation.webp" width="480" height="360" loading="lazy" draggable="false" alt="A consultation at a wooden table in the open air."></button></li>
+      <li><button type="button" data-w="1500" data-h="1000"><img src="img/dome/mother.webp" width="480" height="360" loading="lazy" draggable="false" alt="A mother and baby are met with a smile."></button></li>
+      <li><button type="button" data-w="1080" data-h="1080"><img src="img/dome/stitching.webp" width="480" height="360" loading="lazy" draggable="false" alt="Learning to stitch, close enough to see every thread."></button></li>
+      <li><button type="button" data-w="1270" data-h="1150"><img src="img/dome/sorting.webp" width="480" height="360" loading="lazy" draggable="false" alt="Volunteers sort the medicine by hand."></button></li>
+      <li><button type="button" data-w="1500" data-h="1000"><img src="img/dome/classroom.webp" width="480" height="360" loading="lazy" draggable="false" alt="For one day, a classroom becomes a clinic."></button></li>
+      <li><button type="button" data-w="1500" data-h="1125"><img src="img/dome/dental.webp" width="480" height="360" loading="lazy" draggable="false" alt="Outside the dental room, with its handwritten sign."></button></li>
+      <li><button type="button" data-w="765" data-h="1020"><img src="img/dome/mats.webp" width="480" height="360" loading="lazy" draggable="false" alt="A sewing lesson on mats under the trees."></button></li>
+      <li><button type="button" data-w="1500" data-h="1125"><img src="img/dome/waiting.webp" width="480" height="360" loading="lazy" draggable="false" alt="Waiting while the medicine is counted out."></button></li>
+      <li><button type="button" data-w="810" data-h="1080"><img src="img/dome/outside.webp" width="480" height="360" loading="lazy" draggable="false" alt="When the room is full, the work moves outside."></button></li>
+    </ul>
+    <div class="dome-text">
+      <h2 id="dome-title">Come and spend a day at camp</h2>
+      <p>A tree for shade, a table, and someone who listens. Turn the photographs, or open one to look closer.</p>
+      <div class="steps" hidden>
+        <button type="button" data-turn="1" aria-label="Turn the photographs back"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+        <button type="button" data-turn="-1" aria-label="Turn the photographs on"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+      </div>
+    </div>
+    <div class="tear" aria-hidden="true"><i class="sand"></i></div>
+  </div>
+</section>
+
+<section class="ground">
+  <div class="wrap">
+    <div class="origin"><img src="img/nissi-medical-outreach.webp" width="300" height="359" loading="lazy" alt=""><p><strong>Nissi Medical Outreach</strong> is our medical work. It began in 2018 with a few medical students visiting one village. Nissi Foundation is the umbrella over it, and over our work on water, sanitation and homes.</p></div>
+    <dl>
       <div><dt>Free medical care</dt><dd>At a camp, no one pays to be examined, tested or given medicine.</dd></div>
       <div><dt>Close to home</dt><dd>A tree, a school or a mud-walled hall becomes the clinic.</dd></div>
       <div><dt>Teaching that remains</dt><dd>Nurses teach hygiene, nutrition and how to prevent disease.</dd></div>
     </dl>
   </div>
+  <div class="tear" aria-hidden="true"><i class="white"></i></div>
 </section>
+
+<dialog class="look" aria-label="Photograph">
+  <figure><img alt=""><figcaption></figcaption></figure>
+  <form method="dialog"><button class="btn white">Close</button></form>
+</dialog>
 
 <section id="work" class="work">
   <div class="wrap">

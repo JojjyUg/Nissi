@@ -99,13 +99,45 @@ main{position:relative;z-index:3;background:#fff}
 .figure{grid-column:1/-1;font-weight:500;font-size:clamp(18px,1.6vw,23px);line-height:1.4}
 .figure strong{display:block;font:600 clamp(104px,min(26vw,34vh),400px)/.82 var(--head);letter-spacing:-.045em;margin:0 0 .17em -.04em;white-space:nowrap}
 .statement{grid-column:6/-1;font-size:clamp(30px,min(3.7vw,6.6vh),52px);line-height:1.08;letter-spacing:-.03em}
-.first{padding-top:clamp(28px,4vw,60px)}
-.mosaic{display:grid;gap:var(--g);grid-template-columns:5fr 4fr 3fr;grid-template-rows:minmax(340px,1fr) auto}
-.m1{grid-row:span 2;min-height:600px}
-.m3{background:var(--mist);border-radius:var(--r);padding:clamp(22px,2vw,30px);display:flex;flex-direction:column;justify-content:space-between;gap:20px;font-size:15px;line-height:1.5}
-.m3 img{width:auto;height:88px;align-self:flex-start}.m3 strong{font-weight:600}
-.m4{grid-column:2/4;background:var(--sand);border-radius:var(--r);padding:clamp(24px,2.8vw,44px);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
 dt{font:600 var(--t4)/1.15 var(--head);letter-spacing:-.01em;margin-bottom:10px}dd{font-size:16px;line-height:1.5}
+
+/* Photo dome. Without scripts it is a plain wall of prints; js/site.js adds .on and places each print on the arches. */
+.dome{position:relative}
+.dome-pin{position:relative;overflow:clip;padding:clamp(24px,4vw,60px) 0 calc(var(--h) + 20px)}
+.prints{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;padding-inline:var(--edge)}
+.prints button{display:block;width:100%;padding:0;border:0;background:none;cursor:pointer;font:inherit}
+.prints img{width:100%;aspect-ratio:4/3;border:solid #fff;border-width:6px 6px 6px;border-radius:3px;background:#fff;box-shadow:0 0 0 1px rgb(13 58 64/.07),0 2px 3px rgb(20 30 30/.14),0 8px 18px rgb(20 30 30/.12);transition:transform .45s var(--ease),box-shadow .45s}
+.dome-text{width:min(460px,100% - 40px);margin:40px auto 0;text-align:center}
+.dome-text p{margin:16px auto 0;max-width:25em;color:var(--quiet)}
+.dome-text .steps{justify-content:center;margin-top:20px}
+.tear .sand{--img:url(../img/paper-sand.webp);--paper:var(--sand);background-position-x:30%}
+.dome.on{height:230svh}
+.dome.on .dome-pin{position:sticky;top:0;height:100svh;min-height:540px;padding:0;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}
+.dome.held .dome-pin,.dome.held button{cursor:grabbing}
+.dome.on .prints{display:block;padding:0}
+.dome.on .prints li{position:absolute;left:50%;top:0;width:var(--w);margin-left:calc(var(--w)/-2);will-change:transform}
+.dome.on .prints li:is(:hover,:focus-within){z-index:60!important}
+.dome.on .prints :focus-visible{outline-offset:2px;border-radius:4px}
+.dome.on .dome-text{position:absolute;left:50%;bottom:var(--foot);width:var(--room);margin:0;translate:-50% 0;z-index:40;pointer-events:none}
+.dome.on .dome-text h2{font-size:var(--dh)}
+.dome.on .dome-text .steps{pointer-events:auto}
+.dome .tear{z-index:50}
+@media (hover:hover) and (prefers-reduced-motion:no-preference){.dome.on:not(.held) button:hover img{transform:rotate(var(--straight,0deg)) scale(1.16);box-shadow:0 0 0 1px rgb(13 58 64/.07),0 6px 10px rgb(13 58 64/.18),0 26px 50px rgb(13 58 64/.32)}}
+/* The ground the dome stands on */
+.ground{position:relative;background:var(--sand);padding:clamp(20px,3vw,44px) 0 calc(var(--h) + 24px)}
+.ground .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:36px clamp(32px,6vw,96px);align-items:start}
+.origin img{height:84px;width:auto;margin-bottom:18px;mix-blend-mode:multiply}.origin strong{font-weight:600}
+.ground dl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px clamp(20px,2.6vw,40px)}
+/* One print, held up close */
+.look{border:0;padding:0;background:none;max-width:none;max-height:none;width:100%;height:100%;color:#fff;overflow:auto}
+.look[open]{display:grid;place-content:center;justify-items:center;gap:18px;padding:20px}
+.look::backdrop{background:rgb(8 32 36/.9)}
+.look figure{margin:0;display:grid;justify-items:center;gap:16px}
+.look figure img{width:auto;height:auto;max-width:min(1100px,100vw - 40px);max-height:calc(100dvh - 210px);border:10px solid #fff;border-radius:3px;background:#fff;object-fit:contain}
+.look figcaption{font:600 var(--t4)/1.25 var(--head);max-width:26em;text-align:center;text-wrap:balance}
+.look form{margin:0}.look .btn{border:0;font:600 17px/1.6 var(--body);cursor:pointer}.look :focus-visible{outline-color:#fff}
+::view-transition-group(print){animation-duration:.5s;animation-timing-function:cubic-bezier(.2,.75,.15,1)}
+::view-transition-old(root),::view-transition-new(root){animation-duration:.3s}
 
 /* What we do: medical care, then the village it serves */
 .work{background:linear-gradient(#fff,var(--mist) 30%);overflow:clip}
@@ -260,7 +292,7 @@ footer{position:relative;color:#fff}
   @keyframes bin{50%{transform:rotate(12deg)}}
 }
 @media (prefers-reduced-motion:reduce){
-  html{scroll-behavior:auto}*{transition:none!important}
+  html{scroll-behavior:auto}*{transition:none!important}.dome.on{height:auto}.dome.on .dome-pin{position:relative}
   /* No held screens: each section simply follows the last, tucked under its torn edge */
   .under{margin-top:calc(var(--h)*-1)}.under::after{display:none}.pin{position:relative}
   .stop{top:var(--h)}.impact-stage .pin{padding-top:calc(var(--h) + 40px)}
@@ -268,6 +300,7 @@ footer{position:relative;color:#fff}
 }
 
 @media (max-width:1000px){
+  .ground .wrap{grid-template-columns:minmax(0,1fr)}
   /* On phones and tablets the faces take the top of the screen and the words sit below them */
   .hero{min-height:max(100svh,700px)}.hero .print{align-items:flex-end;padding:min(41svh,370px) 0 118px}
   .hero-photo{height:min(66svh,560px);object-position:41% 0}
@@ -277,8 +310,6 @@ footer{position:relative;color:#fff}
   /* The page dims behind the open menu, so the panel never merges with what is under it */
   body::before{content:"";position:fixed;inset:0;z-index:9;background:rgb(13 58 64/.55);opacity:0;pointer-events:none;transition:opacity .2s}
   body:has(.menu[open])::before{opacity:1;pointer-events:auto}
-  .mosaic{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:none}
-  .m1{grid-row:auto;grid-column:1/3;min-height:0;height:clamp(340px,70vw,620px)}.m2{min-height:320px}.m4{grid-column:1/3}
   .care{grid-template-columns:minmax(0,1fr)}.care .pic{min-height:0;aspect-ratio:2/1}
   .village-head{grid-template-columns:minmax(0,1fr) auto}.village-head p{grid-row:2;grid-column:1/3}
   .team{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:28px}
@@ -289,14 +320,13 @@ footer{position:relative;color:#fff}
   .split,.care,.give,.camps,.name,.partners{grid-template-columns:minmax(0,1fr)}
   .foot-photo img{object-position:88% 50%}
   .figure strong{font-size:min(29vw,200px)}.statement{grid-column:1/-1}
-  .core,.m4{grid-template-columns:minmax(0,1fr)}
+  .core,.ground .wrap,.ground dl{grid-template-columns:minmax(0,1fr)}
   .care .pic{aspect-ratio:3/2}
   .give .pic{min-height:0;height:300px}
   .faces{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:28px}.faces li:nth-child(even){margin-top:36px}
   .lead{min-height:340px}.camps li{grid-template-columns:minmax(0,1fr)}
 }
 @media (max-width:560px){
-  .mosaic{grid-template-columns:minmax(0,1fr)}.m1,.m4{grid-column:auto}.m2{height:280px;min-height:0}
   .team{grid-template-columns:repeat(2,minmax(0,1fr))}
   .team li:first-child{grid-column:1/3;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--g);align-items:center}
   .bento{grid-template-columns:minmax(0,1fr)}.t1{grid-column:auto;min-height:0;flex-direction:column;align-items:stretch;background:var(--deep)}.t1>img{position:static;height:270px;object-position:50% 85%}.t1>div{margin:0;max-width:none;border-radius:0}.t2,.t3{min-height:0;gap:18px}
