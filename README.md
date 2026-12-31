@@ -39,6 +39,10 @@ To take payments online, paste the foundation's own links into the form tag in `
 - Replace the Gmail address with one on the foundation's own domain
 - Put the full web address in `og:image` in `index.html`, or WhatsApp may not show the picture
 
+## Colours and fonts
+
+All colours are named at the top of `css/site.css`, and each has one job: deep teal for the weighty moments; white, sand and leaf green are the papers; bright lime is only for giving; red is only the thread. Headings are Brygada 1918 and everything else is Instrument Sans. The name beside the logo keeps its own lettering, Funnel Display. `share.jpg` has the headline and colours built in, so remake it if either changes.
+
 ## Torn paper and reveals
 
 A tear is two halves cut along the same line, so when they are closed they fit exactly. The hero photograph parts from the white page, and the white page parts from the teal footer sheet. The section between them has the class `under`: it waits there and is uncovered as the halves separate. In `css/site.css`, `--hold` sets how long it stays once it is fully open. The paper itself is the `img/paper-*.webp` images; the ones ending in 1 belong with `paper-white`, and the ones ending in 2 with `paper-deep`.
