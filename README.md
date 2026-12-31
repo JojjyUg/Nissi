@@ -41,7 +41,7 @@ To take payments online, paste the foundation's own links into the form tag in `
 
 ## Colours and fonts
 
-All colours are named at the top of `css/site.css`, and each has one job: deep teal for the weighty moments; white, sand and leaf green are the papers; bright lime is only for giving; red is only the thread. Headings are Brygada 1918 and everything else is Instrument Sans. The name beside the logo keeps its own lettering, Funnel Display. `share.jpg` has the headline and colours built in, so remake it if either changes.
+All colours are named at the top of `css/site.css`, and each has one job: deep teal for the weighty moments; white, sand and leaf green are the papers; bright lime is only for giving; red is only the thread. Headings are Bricolage Grotesque and everything else is Figtree. The name beside the logo keeps its own lettering, Funnel Display. `share.jpg` has the headline and colours built in, so remake it if either changes.
 
 ## Torn paper and reveals
 

@@ -1,9 +1,9 @@
 /* Tokens. Each colour has one job: deep for the weighty moments; white, sand and leaf are papers; bright lime means "give"; red is only ever the thread. */
 :root{
   --lime:#a6ce39; --teal:#54a7b0; --deep:#0d3a40; --leaf:#e3ecc4; --mist:#eef1e7; --sand:#eadfc8; --quiet:#46605f; --line:#d3d9ca; --thread:#c4302b;
-  --head:"Brygada 1918","Iowan Old Style",Georgia,serif; --body:"Instrument Sans","Segoe UI",sans-serif;
+  --head:"Bricolage Grotesque","Trebuchet MS",sans-serif; --body:"Figtree","Segoe UI",sans-serif;
   /* Titles: key moments, standard sections, minor titles. Item names use --t4. */
-  --t1:clamp(40px,5.3vw,76px); --t2:clamp(34px,3.7vw,52px); --t3:clamp(27px,2.6vw,36px); --t4:clamp(22px,1.8vw,26px);
+  --t1:clamp(40px,5.3vw,76px); --t2:clamp(34px,3.7vw,52px); --t3:clamp(27px,2.6vw,36px); --t4:clamp(21px,1.7vw,25px);
   --s:clamp(76px,9.6vw,140px);     /* space between sections */
   --m:clamp(32px,4.4vw,64px);      /* space inside sections */
   --g:clamp(12px,1.4vw,20px);      /* gap between tiles */
@@ -87,7 +87,7 @@ main{position:relative;z-index:3;background:#fff}
 .hero .print::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgb(8 32 36/.86),rgb(8 32 36/.66) 34%,rgb(8 32 36/0) 62%)}
 .hero .wrap{z-index:2}.hero .wrap{position:relative}
 .hero h1{font-size:clamp(48px,min(6.3vw,11.5vh),100px);max-width:5.4em}
-.hero-text p{margin:clamp(18px,3vh,30px) 0 clamp(22px,3.6vh,36px);max-width:min(23em,34vw);font-size:clamp(18px,1.4vw,21px);line-height:1.45}
+.hero-text p{text-wrap:pretty;margin:clamp(18px,3vh,30px) 0 clamp(22px,3.6vh,36px);max-width:min(23em,34vw);font-size:clamp(18px,1.4vw,21px);line-height:1.45}
 .hero :focus-visible{outline-color:#fff}
 @media (min-width:1001px) and (max-width:1240px){.hero .row{flex-direction:column;align-items:flex-start;gap:4px}} /* keeps the link off the white papers */
 .row{display:flex;flex-wrap:wrap;align-items:center;gap:12px 30px}
@@ -114,6 +114,7 @@ dt{font:600 var(--t4)/1.15 var(--head);letter-spacing:-.01em;margin-bottom:10px}
 .dome-lead{padding:clamp(24px,4vw,60px) 20px;text-align:center;font:600 var(--t1)/1 var(--head);letter-spacing:-.035em;text-wrap:balance}
 .dome.on .dome-pin .dome-lead{padding:0;font-size:var(--lead);pointer-events:none}
 .dome.on .dome-pin .dome-lead span{position:absolute;left:0;top:0;width:var(--side);text-wrap:balance;will-change:transform}
+.dome.on:not(.tall) .dome-pin .dome-lead span:last-child{width:4.7em} /* two lines, to answer the two on the left */
 .dome.on:not(.tall) .dome-lead span:first-child{text-align:right}.dome.on:not(.tall) .dome-lead span:last-child{text-align:left}
 /* Notes on torn scraps, strung along a red thread behind the pile */
 .notes{display:flex;flex-wrap:wrap;justify-content:center;gap:12px 20px;padding:0 20px clamp(24px,4vw,48px)}
@@ -136,10 +137,23 @@ dt{font:600 var(--t4)/1.15 var(--head);letter-spacing:-.01em;margin-bottom:10px}
 .dome .tear{z-index:50}
 @media (hover:hover) and (prefers-reduced-motion:no-preference){.dome.on:not(.held) button:hover img{transform:rotate(var(--straight,0deg)) scale(1.16);box-shadow:0 0 0 1px rgb(13 58 64/.07),0 6px 10px rgb(13 58 64/.18),0 26px 50px rgb(13 58 64/.32)}}
 /* The ground the dome stands on */
-.ground{position:relative;background:var(--sand);padding:clamp(20px,3vw,44px) 0 calc(var(--h) + 24px)}
-.ground .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:36px clamp(32px,6vw,96px);align-items:start}
-.origin img{height:84px;width:auto;margin-bottom:18px;mix-blend-mode:multiply}.origin strong{font-weight:600}
-.ground dl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px clamp(20px,2.6vw,40px)}
+.ground{position:relative;background:var(--sand);padding:clamp(36px,5vw,76px) 0 calc(var(--h) + 24px)}
+.ground .wrap{display:grid;grid-template-columns:minmax(0,1.28fr) minmax(0,1fr);gap:clamp(36px,5vw,72px) clamp(36px,6vw,96px);align-items:end}
+.ground .key{grid-column:1/-1;max-width:15.5em}
+/* The print is slipped behind the torn sheet below it */
+.tucked{align-self:stretch;margin-bottom:calc(-24px - var(--h)*1.05);display:flex}
+.tucked img{width:100%;height:100%;min-height:clamp(380px,42vw,620px);object-position:42% 50%;border:clamp(8px,.9vw,13px) solid #fff;border-radius:3px;background:#fff;rotate:-1.6deg;transform-origin:50% 100%;box-shadow:0 0 0 1px rgb(13 58 64/.07),0 3px 5px rgb(20 30 30/.16),0 18px 36px rgb(20 30 30/.2)}
+.ground .tear{z-index:1}
+.origin{display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 22px;align-items:center}
+.origin img{height:84px;width:auto;mix-blend-mode:multiply}.origin strong{font-weight:600}
+/* The three promises, knotted along the thread */
+.ground dl{position:relative;display:grid;gap:clamp(22px,2.3vw,34px);margin-top:clamp(28px,3vw,44px);padding-left:44px}
+.ground dl::before{content:"";position:absolute;left:10px;top:12px;bottom:0;width:2.5px;border-radius:2px;background:var(--thread);transform-origin:0 0;transition:transform 1.5s .15s var(--ease)}
+.ground dl>div{position:relative}
+.ground dl>div::before{content:"";position:absolute;left:-41px;top:.5em;width:17px;height:17px;border-radius:50%;background:var(--sand);border:2.5px solid var(--thread)}
+.ground dt{margin-bottom:5px}.ground dd{font-size:17px;text-wrap:pretty}
+.js .ground dl:not(.in)::before{transform:scaleY(0)}
+@media (max-width:1000px){.ground .wrap{grid-template-columns:minmax(0,1fr)}.tucked{margin-bottom:0}.tucked img{height:auto;min-height:0}}
 /* One print, held up close */
 .look{border:0;padding:0;background:none;max-width:none;max-height:none;width:100%;height:100%;color:#fff;overflow:auto}
 .look[open]{display:grid;place-content:center;justify-items:center;gap:18px;padding:20px}
@@ -302,7 +316,6 @@ footer{position:relative;color:#fff}
 }
 
 @media (max-width:1000px){
-  .ground .wrap{grid-template-columns:minmax(0,1fr)}
   /* On phones and tablets the faces take the top of the screen and the words sit below them */
   .hero{min-height:max(100svh,700px)}.hero .print{align-items:flex-end;padding:min(41svh,370px) 0 118px}
   .hero-photo{height:min(66svh,560px);object-position:41% 0}
@@ -322,7 +335,7 @@ footer{position:relative;color:#fff}
   .split,.care,.give,.camps,.name,.partners{grid-template-columns:minmax(0,1fr)}
   .foot-photo img{object-position:88% 50%}
   .figure strong{font-size:min(29vw,200px)}.statement{grid-column:1/-1}
-  .core,.ground .wrap,.ground dl{grid-template-columns:minmax(0,1fr)}
+  .core,.ground .wrap{grid-template-columns:minmax(0,1fr)}
   .care .pic{aspect-ratio:3/2}
   .give .pic{min-height:0;height:300px}
   .faces{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:28px}.faces li:nth-child(even){margin-top:36px}
