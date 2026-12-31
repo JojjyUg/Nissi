@@ -48,3 +48,5 @@ In `index.html`, `data-drift` and `data-rise` set how far a layer travels, as a 
 ## Photo dome
 
 The dome's photos are in `img/dome`: a small one (480 by 360) for the dome, and a `-large` one that opens when it is tapped. Each photo is one line in the `prints` list in `index.html`. Its `alt` text is also the caption people read, so change it there. The first nine make the outer arch and the rest the inner one; if that split changes, update the numbers beside `wheel(` in `js/site.js`. Without JavaScript the photos show as a simple wall.
+
+The four torn notes around the pile are the `notes` list in `index.html`. Keep each to a short bold fact and one line under it. Phones show only the first two, so put the strongest facts first.

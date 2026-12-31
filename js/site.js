@@ -188,6 +188,7 @@
   // Photo dome. Sixteen prints on two arches; each arch is a whole wheel, so it can be turned without end.
   const dome = document.querySelector('.dome'), pin = dome.querySelector('.dome-pin'), list = dome.querySelector('.prints');
   const lead = dome.querySelector('.dome-lead'), lines = [...lead.children];
+  const notes = dome.querySelector('.notes'), scraps = [...notes.children];
   const text = dome.querySelector('.dome-text'), look = document.querySelector('.look');
   const calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
   const mod = (a, n) => ((a % n) + n) % n;
@@ -207,7 +208,15 @@
   const prints = [...wheel(0, 9, false), ...wheel(9, 16, true)];
   prints.forEach(p => { p.img = p.el.querySelector('img'); });
   dome.classList.add('on');
-  if (calm) dome.prepend(lead); // with no pile to stand around, the line simply comes first
+  if (calm) dome.prepend(lead, notes); // with no pile to stand around, the words simply come first
+  const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+  svg.setAttribute('class', 'thread'); svg.setAttribute('aria-hidden', 'true');
+  const threads = [0, 1].map(() => {
+    const t = svg.appendChild(document.createElementNS('http://www.w3.org/2000/svg', 'path'));
+    t.setAttribute('pathLength', 1); t.setAttribute('stroke-dasharray', '1 1');
+    return t;
+  });
+  if (!calm) pin.prepend(svg);
   text.querySelector('.steps').hidden = false;
 
   let W, H, size;
@@ -241,6 +250,26 @@
     size.lines = tall
       ? [[20, Math.max(94, up - a - pw * .36), 0, -70, .04], [20, Math.min(down + pw * .2, H - 84 - b), 0, 90, .16]]
       : [[W / 2 - half - side, mid - a / 2, -60, 70, .27], [W / 2 + half, mid - b / 2, 60, 70, .27]];
+    // The notes: in the four corners around the pile; on a tablet two above and two beside it; on a phone two above.
+    const top = size.lines[0][1], bottom = size.lines[1][1] + b, floor = H - (phone ? 70 : 76), middle = (up + down) / 2;
+    const nw = phone ? Math.min(W * .44, 190) : tall ? Math.min((W / 2 - half) * .9, 230) : Math.min(room2 * .66, H * .3, 270), nh = nw * .482;
+    dome.style.setProperty('--note', nw + 'px');
+    const high = tall ? (88 + top) / 2 : (98 + mid - a / 2) / 2, low = (mid + a / 2 + floor) / 2;
+    const gutter = edge + nw / 2;
+    size.nw = nw; size.nh = nh;
+    size.notes = phone ? [[W * .26, high - 5, -7], [W * .74, high + 7, 5]]
+      : tall ? [[W * .24, high - 8, -6], [W * .76, high + 8, 5], [gutter, middle - 6, 5], [W - gutter, middle + 16, -5]]
+      : [[W / 2 - half - room2 * .56, high - 6, -5], [W / 2 + half + room2 * .5, high + 6, 4], [W / 2 - half - room2 * .42, low + 4, 4], [W / 2 + half + room2 * .64, low + 3, -5]];
+    const fits = !tall || top - 88 > nh * .95;
+    scraps.forEach((s, i) => { s.style.display = !calm && (!size.notes[i] || (i < 2 && !fits)) ? 'none' : ''; });
+    svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+    threads.forEach((t, i) => {
+      const [p, q] = [size.notes[i * 2], size.notes[i * 2 + 1]];
+      t.style.display = p && (i || fits) ? '' : 'none';
+      if (!p) return;
+      const y1 = p[1] - nh * .22, y2 = q[1] - nh * .22, sag = phone ? 10 : nh * .32;
+      t.setAttribute('d', `M-10 ${y1 - sag} Q${p[0] / 2} ${y1 - sag * .2} ${p[0]} ${y1} Q${(p[0] + q[0]) / 2} ${(y1 + y2) / 2 + sag * 1.6} ${q[0]} ${y2} Q${(q[0] + W) / 2} ${y2 - sag * .2} ${W + 10} ${y2 - sag}`);
+    });
   };
 
   let atTop = null; // the print the keyboard is on, held at the top
@@ -278,6 +307,22 @@
       l.style.transform = `translate3d(${(x + (1 - stay) * dx).toFixed(1)}px,${(y + (1 - near) * 90 + (1 - stay) * dy).toFixed(1)}px,0)`;
       l.style.opacity = (near * stay).toFixed(3);
     });
+    if (!calm) {
+      const tall = dome.classList.contains('tall');
+      size.notes.forEach(([x, y, lean], i) => {
+        const from = tall && i < 2 ? .02 : .2 + (i > 1 ? .05 : 0), side = i % 2 ? 1 : -1;
+        const near = smooth(Math.max(0, Math.min(1, come * 1.5 - .3 - i * .06))), stay = 1 - smooth(Math.max(0, Math.min(1, (o - from) / .2)));
+        const g = near * stay;
+        scraps[i].style.transform = `translate3d(${(x - size.nw / 2 + side * (1 - g) * 130).toFixed(1)}px,${(y - size.nh / 2 + (1 - near) * 70 - (1 - stay) * (i < 2 ? 50 : -50)).toFixed(1)}px,0) rotate(${(lean + side * (1 - g) * 16).toFixed(2)}deg)`;
+        scraps[i].style.opacity = g.toFixed(3);
+      });
+      // The thread is drawn across as the notes arrive, and pulled on through as they go.
+      threads.forEach((t, i) => {
+        const from = tall && !i ? .02 : .2, inn = smooth(Math.max(0, Math.min(1, come * 1.4 - .4))), out = smooth(Math.max(0, Math.min(1, (o - from) / .22)));
+        t.setAttribute('stroke-dashoffset', (1 - inn - out).toFixed(4));
+        t.style.opacity = inn < .01 || out > .99 ? 0 : 1;
+      });
+    }
     const t = smooth(Math.max(0, Math.min(1, (o - .55) / .35)));
     text.style.opacity = t.toFixed(3);
     text.style.transform = `translateY(${((1 - t) * 40).toFixed(1)}px)`;

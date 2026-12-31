@@ -115,6 +115,14 @@ dt{font:600 var(--t4)/1.15 var(--head);letter-spacing:-.01em;margin-bottom:10px}
 .dome.on .dome-pin .dome-lead{padding:0;font-size:var(--lead);pointer-events:none}
 .dome.on .dome-pin .dome-lead span{position:absolute;left:0;top:0;width:var(--side);text-wrap:balance;will-change:transform}
 .dome.on:not(.tall) .dome-lead span:first-child{text-align:right}.dome.on:not(.tall) .dome-lead span:last-child{text-align:left}
+/* Notes on torn scraps, strung along a red thread behind the pile */
+.notes{display:flex;flex-wrap:wrap;justify-content:center;gap:12px 20px;padding:0 20px clamp(24px,4vw,48px)}
+.notes li{--n:var(--note,220px);width:var(--n);aspect-ratio:560/270;padding:0 calc(var(--n)*.09);display:flex;flex-direction:column;justify-content:center;font-size:max(13px,calc(var(--n)*.066));line-height:1.25;text-align:center;text-wrap:balance;background:50%/100% 100% no-repeat;filter:drop-shadow(0 3px 5px rgb(20 30 30/.2))}
+.notes strong{display:block;font:600 1.75em/1.1 var(--head);letter-spacing:-.025em;margin-bottom:.15em}
+.notes .lime{background-image:url(../img/scrap-lime.webp)}.notes .blue{background-image:url(../img/scrap-blue.webp)}.notes .sand{background-image:url(../img/scrap-sand.webp)}.notes .mist{background-image:url(../img/scrap-mist.webp)}
+.dome.on .dome-pin .notes{display:block;padding:0;pointer-events:none}
+.dome.on .dome-pin .notes li{position:absolute;left:0;top:0;will-change:transform}
+.thread{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;fill:none;stroke:#d62221;stroke-width:2.5;stroke-linecap:round}
 .dome.on{height:262svh}
 .dome.on .dome-pin{position:sticky;top:0;height:100svh;min-height:540px;padding:0;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}
 .dome.held .dome-pin,.dome.held button{cursor:grabbing}
