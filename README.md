@@ -41,6 +41,6 @@ To take payments online, paste the foundation's own links into the form tag in `
 
 ## Torn paper and reveals
 
-The torn edges are the `img/paper-*.webp` images. A section with the class `under` waits beneath the one before it and is uncovered as that one scrolls away. In `css/site.css`, `--hold` sets how long it stays once it is fully open.
+A tear is two halves cut along the same line, so when they are closed they fit exactly. The hero photograph parts from the white page, and the white page parts from the teal footer sheet. The section between them has the class `under`: it waits there and is uncovered as the halves separate. In `css/site.css`, `--hold` sets how long it stays once it is fully open. The paper itself is the `img/paper-*.webp` images; the ones ending in 1 belong with `paper-white`, and the ones ending in 2 with `paper-deep`.
 
 In `index.html`, `data-drift` and `data-rise` set how far a layer travels, as a share of the screen height: `0` holds it still, and a larger number moves it further. Visitors who ask their device for less motion see the sections one after another, with nothing held or moving.

@@ -145,9 +145,10 @@
     // data-drift: how far a layer travels as its stage crosses the screen.
     // data-rise: how far below its place a layer starts; it arrives as the section above has cleared it.
     // Both are a share of the screen height.
-    const layers = [...document.querySelectorAll('[data-drift],[data-rise]')].map(el => {
-      const rise = 'rise' in el.dataset;
-      return { el, rise, fade: 'fade' in el.dataset, stage: el.closest(rise ? '.under' : '[data-stage]'), by: +(rise ? el.dataset.rise : el.dataset.drift), at: null };
+    const layers = [...document.querySelectorAll('[data-drift],[data-rise],[data-peel]')].map(el => {
+      const peel = 'peel' in el.dataset, rise = peel || 'rise' in el.dataset;
+      const stage = peel ? (el.closest('.under') || document.querySelector('.impact-stage')) : el.closest(rise ? '.under' : '[data-stage]');
+      return { el, peel, rise, fade: 'fade' in el.dataset, stage, by: +(el.dataset.rise || el.dataset.drift || 0), at: null };
     });
     let running = false, last = 0;
     const glide = now => {
@@ -158,7 +159,8 @@
         const r = l.stage.getBoundingClientRect();
         // -1 as the stage enters from below, 0 when it fills the screen, 1 as it leaves.
         const part = l.rise ? 1 - Math.max(0, Math.min(1, -r.top / h)) : Math.max(-1, Math.min(1, r.top > 0 ? -r.top / h : -r.top / r.height));
-        const to = part * l.by * h;
+        // data-peel: the white core stays tucked in while the halves are closed and slides out as they part.
+        const to = l.peel ? -Math.max(0, 1 - (1 - part) / .12) * .3 * l.el.offsetHeight : part * l.by * h;
         // Words stay out of the gap until it is wide enough to read them in.
         if (l.fade) l.el.style.opacity = Math.max(0, Math.min(1, (.9 - part) / .25)).toFixed(3);
         const hidden = r.bottom < 0 || r.top > h;
