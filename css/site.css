@@ -151,7 +151,7 @@ dt{font:600 var(--t4)/1.15 var(--head);letter-spacing:-.01em;margin-bottom:10px}
 ::view-transition-group(print){animation-duration:.5s;animation-timing-function:cubic-bezier(.2,.75,.15,1)}
 ::view-transition-old(root),::view-transition-new(root){animation-duration:.3s}
 
-/* What we do: medical care, then the village it serves */
+/* What we do: medical care, then the homes it serves */
 .work{background:linear-gradient(#fff,var(--mist) 30%);overflow:clip}
 .core{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px clamp(28px,5vw,80px);margin-top:var(--m)}
 .core p{margin-top:8px;color:var(--quiet)}
@@ -169,12 +169,19 @@ dt{font:600 var(--t4)/1.15 var(--head);letter-spacing:-.01em;margin-bottom:10px}
 .steps button:disabled svg{stroke:var(--quiet)}
 .walk{margin-top:clamp(8px,1.6vw,24px);overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x proximity;scroll-padding-inline:var(--edge);scrollbar-width:thin;scrollbar-color:#b39a6d var(--sand)}
 .walk:focus-visible{outline-offset:-5px}
-/* The drawings stand at two thirds of their width, so the ground starts there */
-.scene{--w:clamp(236px,23vw,320px);display:grid;grid-auto-flow:column;grid-auto-columns:var(--w);width:max-content;min-width:100%;padding-inline:var(--edge);background:linear-gradient(var(--sand),var(--sand)) 0 calc(var(--w)*.6667) no-repeat}
-.scene li{scroll-snap-align:start}
-.scene svg{display:block;width:100%;overflow:visible}
-.scene li>div{padding:10px 24px clamp(32px,3.4vw,48px) 0}
+/* Prints stand on torn sand-coloured ground */
+.scene{--w:clamp(264px,26vw,372px);--up:calc(var(--w)*.4);display:grid;grid-auto-flow:column;grid-auto-columns:var(--w);width:max-content;min-width:100%;padding:18px var(--edge) 0;background:url(../img/paper-sand.webp) 0 var(--up)/100% 130px no-repeat,linear-gradient(var(--sand),var(--sand)) 0 calc(var(--up) + 128px) no-repeat}
+.scene li{scroll-snap-align:start;padding-right:28px}
+.scene img,.torn>div{rotate:var(--lean,-1.4deg);transition:rotate .5s var(--ease),translate .5s var(--ease)}
+.scene li:nth-child(even){--lean:1.2deg}.scene li:nth-child(3n){--lean:-.6deg}
+.scene img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border:7px solid #fff;border-radius:3px;background:#fff;box-shadow:0 0 0 1px rgb(13 58 64/.07),0 2px 3px rgb(20 30 30/.16),0 12px 24px rgb(20 30 30/.16)}
+.scene li>div{padding:18px 0 clamp(24px,2.6vw,36px)}
 .scene p{margin-top:6px;font-size:16px;line-height:1.45}
+.scene .torn>div{aspect-ratio:4/3;display:flex;flex-direction:column;justify-content:center;padding:0 13%;background:url(../img/scrap-lime.webp) 50%/100% 100% no-repeat;filter:drop-shadow(0 4px 7px rgb(20 30 30/.2))}
+.torn h4{font-size:var(--t3);line-height:1.08}
+@media (hover:hover) and (prefers-reduced-motion:no-preference){.scene li:hover :is(img,div:only-child){rotate:0deg;translate:0 -4px}}
+.borrowed{background:var(--sand);padding-bottom:clamp(28px,3vw,44px);font-size:15px;line-height:1.5}
+.borrowed p{max-width:75ch}.borrowed details p{line-height:2.1}.borrowed details a{padding-block:7px}.borrowed summary{display:inline-block;padding:10px 0;font-weight:600;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
 
 /* Team */
 .team{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:var(--g);margin-top:var(--m)}
@@ -285,23 +292,6 @@ footer{position:relative;color:#fff}
   .js li[data-r]:nth-child(2){transition-delay:.05s}.js li[data-r]:nth-child(3){transition-delay:.1s}.js li[data-r]:nth-child(4){transition-delay:.15s}.js li[data-r]:nth-child(5){transition-delay:.2s}
   .js [data-p]{scale:1.14;translate:0 var(--y,0)}
   .statement span{transition:opacity .3s}
-  /* The village comes alive for a few seconds each time it is reached */
-  .live svg *{animation-iteration-count:4!important}
-  .pump{transform-origin:126px 70px}.bin{transform-origin:112px 112px}.flame{transform-origin:106px 200px}.broom{transform-origin:28px 122px}
-  .live .pump{animation:pump 1.3s ease-in-out}.live .flow{animation:flow 1.3s ease-in-out}
-  .live .drop{animation:drop 1.2s ease-in}.live .d1{animation-delay:.25s}.live .d2{animation-delay:.5s}
-  .live .pull{animation:pull 1.2s ease-in-out}.live .flame{animation:flame .5s ease-in-out;animation-iteration-count:12!important}
-  .live .steam{animation:steam 1.6s ease-out}.live .broom{animation:broom 1.1s ease-in-out}
-  .live .fall{animation:fall 1.2s ease-in}.live .bin{animation:bin 1.2s ease-in-out}
-  @keyframes pump{50%{transform:rotate(-24deg)}}
-  @keyframes flow{0%,100%{opacity:.25}50%{opacity:1}}
-  @keyframes drop{from{transform:translateY(-14px);opacity:0}40%{opacity:1}to{transform:translateY(20px);opacity:0}}
-  @keyframes pull{50%{transform:translateY(5px)}}
-  @keyframes flame{50%{transform:scale(1.12,.86)}}
-  @keyframes steam{from{transform:translateY(12px);opacity:0}50%{opacity:1}to{transform:translateY(-12px);opacity:0}}
-  @keyframes broom{50%{transform:rotate(-13deg)}}
-  @keyframes fall{from{transform:translateY(-18px)}to{transform:translateY(44px);opacity:0}}
-  @keyframes bin{50%{transform:rotate(12deg)}}
 }
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}*{transition:none!important}.dome.on{height:auto}.dome.on .dome-pin{position:relative}

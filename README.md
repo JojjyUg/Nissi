@@ -10,9 +10,9 @@ Then open http://localhost:8000
 
 ## Files
 
-- `index.html`: the page, including the village drawings as inline SVG
+- `index.html`: the page
 - `css/site.css`: design tokens at the top, then one block per section
-- `js/site.js`: giving panel, phone menu, the walk through the village and scroll motion
+- `js/site.js`: giving panel, phone menu, the walk past the home photos and scroll motion
 - `img/`: logo, camp photographs, torn edges and brush strokes. `share.jpg` is the picture shown when the link is shared
 
 ## Giving
@@ -44,6 +44,10 @@ To take payments online, paste the foundation's own links into the form tag in `
 A tear is two halves cut along the same line, so when they are closed they fit exactly. The hero photograph parts from the white page, and the white page parts from the teal footer sheet. The section between them has the class `under`: it waits there and is uncovered as the halves separate. In `css/site.css`, `--hold` sets how long it stays once it is fully open. The paper itself is the `img/paper-*.webp` images; the ones ending in 1 belong with `paper-white`, and the ones ending in 2 with `paper-deep`.
 
 In `index.html`, `data-drift` and `data-rise` set how far a layer travels, as a share of the screen height: `0` holds it still, and a larger number moves it further. Visitors who ask their device for less motion see the sections one after another, with nothing held or moving.
+
+## Water, toilets and homes photos
+
+The photos in `img/homes` are free library photos, not Nissi's own work, and the page says so. Their licences require the names and links under "Photo credits", so keep those for as long as the photos are used. When Nissi's own photo of something is ready, save it over the matching file (4:3), correct its `alt` text and remove its credit. Remove the note as well once every photo is Nissi's. The waste pit card is words on torn paper because no suitable free photo was found.
 
 ## Photo dome
 

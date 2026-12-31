@@ -79,7 +79,7 @@
   });
 }
 {
-  // Walking through the village: the buttons move by one drawing and rest at either end.
+  // Walking past the prints: the buttons move by one and rest at either end.
   const walk = document.querySelector('.walk'), steps = document.querySelector('#homes .steps');
   const [back, on] = steps.querySelectorAll('button');
   const calm = matchMedia('(prefers-reduced-motion:reduce)');
@@ -108,12 +108,6 @@
       for (const e of list) if (e.isIntersecting) { e.target.classList.add('in'); arrive.unobserve(e.target); }
     }, { rootMargin: '0px 0px 4% 0px' });
     document.querySelectorAll('[data-r]').forEach(el => arrive.observe(el));
-
-    // The village drawings move each time they come into view.
-    const village = new IntersectionObserver(list => {
-      for (const e of list) e.target.classList.toggle('live', e.isIntersecting);
-    }, { threshold: .35 });
-    document.querySelectorAll('[data-live] li').forEach(el => village.observe(el));
 
     // Statement words deepen with the scroll; photographs drift inside their frames.
     const line = document.getElementById('statement');
