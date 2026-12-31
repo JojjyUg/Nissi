@@ -111,7 +111,11 @@ dt{font:600 var(--t4)/1.15 var(--head);letter-spacing:-.01em;margin-bottom:10px}
 .dome-text p{margin:16px auto 0;max-width:25em;color:var(--quiet)}
 .dome-text .steps{justify-content:center;margin-top:20px}
 .tear .sand{--img:url(../img/paper-sand.webp);--paper:var(--sand);background-position-x:30%}
-.dome.on{height:230svh}
+.dome-lead{padding:clamp(24px,4vw,60px) 20px;text-align:center;font:600 var(--t1)/1 var(--head);letter-spacing:-.035em;text-wrap:balance}
+.dome.on .dome-pin .dome-lead{padding:0;font-size:var(--lead);pointer-events:none}
+.dome.on .dome-pin .dome-lead span{position:absolute;left:0;top:0;width:var(--side);text-wrap:balance;will-change:transform}
+.dome.on:not(.tall) .dome-lead span:first-child{text-align:right}.dome.on:not(.tall) .dome-lead span:last-child{text-align:left}
+.dome.on{height:262svh}
 .dome.on .dome-pin{position:sticky;top:0;height:100svh;min-height:540px;padding:0;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}
 .dome.held .dome-pin,.dome.held button{cursor:grabbing}
 .dome.on .prints{display:block;padding:0}

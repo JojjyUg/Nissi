@@ -187,6 +187,7 @@
 {
   // Photo dome. Sixteen prints on two arches; each arch is a whole wheel, so it can be turned without end.
   const dome = document.querySelector('.dome'), pin = dome.querySelector('.dome-pin'), list = dome.querySelector('.prints');
+  const lead = dome.querySelector('.dome-lead'), lines = [...lead.children];
   const text = dome.querySelector('.dome-text'), look = document.querySelector('.look');
   const calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
   const mod = (a, n) => ((a % n) + n) % n;
@@ -206,6 +207,7 @@
   const prints = [...wheel(0, 9, false), ...wheel(9, 16, true)];
   prints.forEach(p => { p.img = p.el.querySelector('img'); });
   dome.classList.add('on');
+  if (calm) dome.prepend(lead); // with no pile to stand around, the line simply comes first
   text.querySelector('.steps').hidden = false;
 
   let W, H, size;
@@ -226,16 +228,29 @@
     const roof = text.offsetHeight + pw * k * .62 + (phone ? 0 : H < 760 ? 62 : 34);
     const iy = phone ? ry - w * 1.02 : Math.min(Math.max(ry * .65, roof), ry - pw * (H < 760 ? .6 : .7));
     size = { cy, pw, outer: [rx, ry], inner: [ix, iy], k };
+    // The opening line: either side of the pile, or above and below it on a tall screen.
+    const tall = phone || W < H, half = pw * 1.75 * .66, edge = Math.max(20, W * .045, (W - 1320) / 2);
+    const room2 = W / 2 - half - edge, type = tall ? Math.min(W * .125, H * .062) : Math.min(room2 / 6, H * .105, 84);
+    const side = tall ? W - 40 : type * 6.1;
+    dome.style.setProperty('--side', side + 'px');
+    dome.style.setProperty('--lead', type + 'px');
+    dome.classList.toggle('tall', tall);
+    const mid = cy - (ry + iy) / 4, [a, b] = lines.map(l => l.offsetHeight);
+    const up = cy - ry * .5 - pw * .76, down = cy - iy * .5 + pw * .76;
+    // Each line: where it rests, and which way it leaves (across, down), and when. On a tall screen the top prints rise first, so the top line goes first.
+    size.lines = tall
+      ? [[20, Math.max(94, up - a - pw * .36), 0, -70, .04], [20, Math.min(down + pw * .2, H - 84 - b), 0, 90, .16]]
+      : [[W / 2 - half - side, mid - a / 2, -60, 70, .27], [W / 2 + half, mid - b / 2, 60, 70, .27]];
   };
 
   let atTop = null; // the print the keyboard is on, held at the top
-  let turn = 0, want = 0, open = calm ? 1 : null, speed = 0, running = false, last = 0;
-  // How far the pile has opened (0 to 1), and how far past that the page has gone.
+  let turn = 0, want = 0, open = calm ? 1 : null, come = 0, speed = 0, running = false, last = 0;
+  // How far the section has arrived, how far the pile has opened (each 0 to 1), and how far past that the page has gone.
   const progress = () => {
     const r = dome.getBoundingClientRect(), h = innerHeight;
-    return { r, open: Math.max(0, Math.min(1, (h * .3 - r.top) / (h * 1.05))), past: Math.max(0, Math.min(1, (-r.top - h * .75) / (h * .55))) };
+    return { r, come: Math.max(0, Math.min(1, (h * .6 - r.top) / (h * .5))), open: Math.max(0, Math.min(1, (-r.top - h * .16) / (h * .9))), past: Math.max(0, Math.min(1, (-r.top - h * 1.06) / (h * .5))) };
   };
-  const place = (o, spin) => {
+  const place = (o, spin, come) => {
     for (const p of prints) {
       const [rx, ry] = p.inner ? size.inner : size.outer;
       const a = mod(p.slot + spin * (p.inner ? -.75 : 1) + 180, 360) - 180, far = Math.abs(a);
@@ -256,6 +271,13 @@
       p.el.style.zIndex = q < .98 ? 10 + p.pile : p.inner ? 20 : 10;
       p.img.style.setProperty('--straight', (-rot).toFixed(1) + 'deg');
     }
+    // The line gathers with the prints: up into place as they close, down and apart as they open.
+    if (!calm) lines.forEach((l, i) => {
+      const [x, y, dx, dy, from] = size.lines[i];
+      const near = smooth(Math.max(0, Math.min(1, come * 1.25 - i * .25))), stay = 1 - smooth(Math.max(0, Math.min(1, (o - from) / .2)));
+      l.style.transform = `translate3d(${(x + (1 - stay) * dx).toFixed(1)}px,${(y + (1 - near) * 90 + (1 - stay) * dy).toFixed(1)}px,0)`;
+      l.style.opacity = (near * stay).toFixed(3);
+    });
     const t = smooth(Math.max(0, Math.min(1, (o - .55) / .35)));
     text.style.opacity = t.toFixed(3);
     text.style.transform = `translateY(${((1 - t) * 40).toFixed(1)}px)`;
@@ -267,6 +289,7 @@
     const away = at.r.bottom < -50 || at.r.top > innerHeight + 50;
     const goal = calm ? 1 : at.open;
     open = open === null || away ? goal : open + (goal - open) * ease;
+    come = away ? at.come : come + (at.come - come) * ease;
     if (!held) { want += speed * dt; speed *= Math.exp(-dt / 320); if (Math.abs(speed) < .002) speed = 0; }
     let aim = want - (calm ? 0 : at.past * 26);
     if (atTop) {
@@ -274,8 +297,8 @@
       want -= off; aim -= off;
     }
     turn = calm || away ? aim : turn + (aim - turn) * (held ? .5 : ease);
-    if (!away) place(open, turn);
-    if (!away && (held || speed || Math.abs(goal - open) > .0004 || Math.abs(aim - turn) > .02)) requestAnimationFrame(tick);
+    if (!away) place(open, turn, come);
+    if (!away && (held || speed || Math.abs(goal - open) > .0004 || Math.abs(at.come - come) > .0004 || Math.abs(aim - turn) > .02)) requestAnimationFrame(tick);
     else running = false;
   };
   const go = () => { if (!running) { running = true; last = performance.now(); requestAnimationFrame(tick); } };
@@ -309,7 +332,7 @@
   list.addEventListener('focusin', e => {
     if (!e.target.matches(':focus-visible')) return;
     const p = prints.find(q => q.el.contains(e.target));
-    if (!calm && progress().open < 1) scrollTo({ top: scrollY + dome.getBoundingClientRect().top + innerHeight * .75 });
+    if (!calm && progress().open < 1) scrollTo({ top: scrollY + dome.getBoundingClientRect().top + innerHeight * 1.08 });
     speed = 0; atTop = p; go();
   });
 
@@ -343,5 +366,5 @@
   addEventListener('scroll', go, { passive: true });
   addEventListener('resize', fresh);
   document.fonts?.ready.then(fresh); // the words' height decides where the inner arch sits
-  measure(); open = calm ? 1 : progress().open; place(open, 0); go();
+  measure(); open = calm ? 1 : progress().open; come = progress().come; place(open, 0, come); go();
 }
