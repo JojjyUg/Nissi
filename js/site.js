@@ -109,6 +109,15 @@
     }, { rootMargin: '0px 0px 4% 0px' });
     document.querySelectorAll('[data-r]').forEach(el => arrive.observe(el));
 
+    // The service being read, or pointed at, brings its photograph to the top of the pile.
+    const services = [...document.querySelectorAll('.core li')];
+    const show = li => services.forEach(s => s.classList.toggle('now', s === li));
+    const read = new IntersectionObserver(list => {
+      const e = list.find(e => e.isIntersecting);
+      if (e) show(e.target);
+    }, { rootMargin: '-46% 0px -46% 0px' });
+    services.forEach(li => { read.observe(li); li.addEventListener('pointerenter', () => show(li)); });
+
     // Statement words deepen with the scroll; photographs drift inside their frames.
     const line = document.getElementById('statement');
     const under = line.closest('.under');
@@ -118,11 +127,17 @@
     }));
     const spans = [...line.children], pics = [...document.querySelectorAll('[data-p]')];
     let due = false;
+    const joins = document.querySelectorAll('.join:first-child');
     const draw = () => {
       due = false;
       // The statement waits under the hero, so its words follow how far that opening has gone.
       const h = innerHeight, n = (-under.getBoundingClientRect().top / h - .55) / .6 * spans.length;
       spans.forEach((s, i) => { s.style.opacity = i < n ? 1 : .3; });
+      // Torn joins creep a little further over the sheet before them as they climb the screen.
+      for (const t of joins) {
+        const y = t.parentElement.getBoundingClientRect().top;
+        if (y > -200 && y < h + 200) t.style.setProperty('--creep', (-32 * Math.max(0, Math.min(1, 1 - y / h))).toFixed(1) + 'px');
+      }
       for (const p of pics) {
         const r = p.parentElement.getBoundingClientRect();
         if (r.bottom < -80 || r.top > h + 80) continue;

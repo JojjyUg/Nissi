@@ -1,6 +1,6 @@
-/* Tokens. Each colour has one job: deep for the weighty moments; white, sand and leaf are papers; bright lime means "give"; red is only ever the thread. */
+/* Tokens. Each colour has one job: deep for the weighty moments; white, scrub (the blue of the team's uniforms), leaf and pool are papers; bright lime means "give"; red is only ever the thread. */
 :root{
-  --lime:#a6ce39; --teal:#54a7b0; --deep:#0d3a40; --leaf:#e3ecc4; --mist:#eef1e7; --sand:#eadfc8; --quiet:#46605f; --line:#d3d9ca; --thread:#c4302b;
+  --lime:#a6ce39; --teal:#54a7b0; --deep:#0d3a40; --leaf:#e3ecc4; --mist:#eef1e7; --scrub:#bfd9e4; --pool:#2a6468; --quiet:#46605f; --line:#d3d9ca; --thread:#c4302b;
   --head:"Bricolage Grotesque","Trebuchet MS",sans-serif; --body:"Figtree","Segoe UI",sans-serif;
   /* Titles: key moments, standard sections, minor titles. Item names use --t4. */
   --t1:clamp(40px,5.3vw,76px); --t2:clamp(34px,3.7vw,52px); --t3:clamp(27px,2.6vw,36px); --t4:clamp(21px,1.7vw,25px);
@@ -33,7 +33,7 @@ a{color:inherit}
 .split{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:20px clamp(32px,6vw,96px);align-items:end}
 .split.top-line{align-items:start}
 .nb{white-space:nowrap}
-.intro{font-size:clamp(18px,1.4vw,20px);max-width:32em}.intro .btn{margin-top:26px}
+.intro{font-size:clamp(18px,1.4vw,20px);max-width:32em}.intro p,p.intro{text-wrap:pretty}.intro .btn{margin-top:26px}
 .skip{position:absolute;left:-999px;background:#fff;padding:12px 20px;z-index:20}.skip:focus{left:12px;top:12px}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:6px 24px;border-radius:99px;background:var(--deep);color:#fff;font-weight:600;text-align:center;text-decoration:none;transition:background .2s,transform .2s}
 .btn:hover{background:#1d5a5f}.btn:active{transform:scale(.97)}
@@ -67,6 +67,15 @@ a{color:inherit}
 .tear i::after{content:"";position:absolute;inset:calc(100% - 1px) 0 auto;height:60vh;background:var(--paper)}
 .tear .white{--img:url(../img/paper-white.webp);--paper:#fff}
 .tear .deep{--img:url(../img/paper-deep.webp);--paper:var(--deep)}
+.tear .scrub{--img:url(../img/paper-scrub.webp);--paper:var(--scrub);background-position-x:30%}
+.tear .leaf{--img:url(../img/paper-leaf.webp);--paper:var(--leaf);background-position-x:62%}
+.tear .teal{--img:url(../img/paper-teal.webp);--paper:var(--pool);background-position-x:18%}
+/* A join: the torn top edge of one sheet, laid over the end of the one before. It creeps upward as it is scrolled (js/site.js). */
+.join{z-index:1;inset-inline:calc(50% - 50vw)}.join:first-child{inset-block:0 auto}
+.join i{translate:0 var(--creep,0)}.join i::after{height:0}
+.sheet,#homes,#team,#volunteer,.name{position:relative}
+.sheet{padding:clamp(48px,6vw,92px) 0 calc(var(--h) + clamp(20px,3vw,48px))}
+.photo{border:clamp(8px,.9vw,13px) solid #fff;border-radius:3px!important;background:#fff;rotate:-1.4deg;box-shadow:0 0 0 1px rgb(13 58 64/.07),0 3px 5px rgb(20 30 30/.16),0 18px 36px rgb(20 30 30/.2)}
 .fibre{--img:url(../img/paper-core-1.webp);bottom:calc(var(--crack) - var(--sink))}
 .print{--mask:url(../img/paper-mask-1.webp);
   -webkit-mask:linear-gradient(#000,#000) 0 0/100% calc(100% - var(--h) + 1px) no-repeat,var(--mask) 50% 100%/calc(var(--h)*10.667) var(--h) repeat-x;
@@ -110,7 +119,6 @@ dt{font:600 var(--t4)/1.15 var(--head);letter-spacing:-.01em;margin-bottom:10px}
 .dome-text{width:min(460px,100% - 40px);margin:40px auto 0;text-align:center}
 .dome-text p{margin:16px auto 0;max-width:25em;color:var(--quiet)}
 .dome-text .steps{justify-content:center;margin-top:20px}
-.tear .sand{--img:url(../img/paper-sand.webp);--paper:var(--sand);background-position-x:30%}
 .dome-lead{padding:clamp(24px,4vw,60px) 20px;text-align:center;font:600 var(--t1)/1 var(--head);letter-spacing:-.035em;text-wrap:balance}
 .dome.on .dome-pin .dome-lead{padding:0;font-size:var(--lead);pointer-events:none}
 .dome.on .dome-pin .dome-lead span{position:absolute;left:0;top:0;width:var(--side);text-wrap:balance;will-change:transform}
@@ -137,23 +145,22 @@ dt{font:600 var(--t4)/1.15 var(--head);letter-spacing:-.01em;margin-bottom:10px}
 .dome .tear{z-index:50}
 @media (hover:hover) and (prefers-reduced-motion:no-preference){.dome.on:not(.held) button:hover img{transform:rotate(var(--straight,0deg)) scale(1.16);box-shadow:0 0 0 1px rgb(13 58 64/.07),0 6px 10px rgb(13 58 64/.18),0 26px 50px rgb(13 58 64/.32)}}
 /* The ground the dome stands on */
-.ground{position:relative;background:var(--sand);padding:clamp(36px,5vw,76px) 0 calc(var(--h) + 24px)}
+.ground{position:relative;background:var(--scrub);padding:clamp(36px,5vw,76px) 0 calc(var(--h) + 24px)}
 .ground .wrap{display:grid;grid-template-columns:minmax(0,1.28fr) minmax(0,1fr);gap:clamp(36px,5vw,72px) clamp(36px,6vw,96px);align-items:end}
-.ground .key{grid-column:1/-1;max-width:15.5em}
+.ground .key{grid-column:1/-1;max-width:17em}
 /* The print is slipped behind the torn sheet below it */
-.tucked{align-self:stretch;margin-bottom:calc(-24px - var(--h)*1.05);display:flex}
+.tucked{align-self:stretch;clip-path:inset(-60px -60px 0);margin-bottom:calc(-24px - var(--h)*1.05);display:flex}
 .tucked img{width:100%;height:100%;min-height:clamp(380px,42vw,620px);object-position:42% 50%;border:clamp(8px,.9vw,13px) solid #fff;border-radius:3px;background:#fff;rotate:-1.6deg;transform-origin:50% 100%;box-shadow:0 0 0 1px rgb(13 58 64/.07),0 3px 5px rgb(20 30 30/.16),0 18px 36px rgb(20 30 30/.2)}
-.ground .tear{z-index:1}
 .origin{display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 22px;align-items:center}
 .origin img{height:84px;width:auto;mix-blend-mode:multiply}.origin strong{font-weight:600}
 /* The three promises, knotted along the thread */
 .ground dl{position:relative;display:grid;gap:clamp(22px,2.3vw,34px);margin-top:clamp(28px,3vw,44px);padding-left:44px}
 .ground dl::before{content:"";position:absolute;left:10px;top:12px;bottom:0;width:2.5px;border-radius:2px;background:var(--thread);transform-origin:0 0;transition:transform 1.5s .15s var(--ease)}
 .ground dl>div{position:relative}
-.ground dl>div::before{content:"";position:absolute;left:-41px;top:.5em;width:17px;height:17px;border-radius:50%;background:var(--sand);border:2.5px solid var(--thread)}
+.ground dl>div::before{content:"";position:absolute;left:-41px;top:.5em;width:17px;height:17px;border-radius:50%;background:var(--scrub);border:2.5px solid var(--thread)}
 .ground dt{margin-bottom:5px}.ground dd{font-size:17px;text-wrap:pretty}
 .js .ground dl:not(.in)::before{transform:scaleY(0)}
-@media (max-width:1000px){.ground .wrap{grid-template-columns:minmax(0,1fr)}.tucked{margin-bottom:0}.tucked img{height:auto;min-height:0}}
+@media (max-width:1000px){.ground .wrap{grid-template-columns:minmax(0,1fr)}.tucked{margin-bottom:0;clip-path:none}.tucked img{height:auto;min-height:0}}
 /* One print, held up close */
 .look{border:0;padding:0;background:none;max-width:none;max-height:none;width:100%;height:100%;color:#fff;overflow:auto}
 .look[open]{display:grid;place-content:center;justify-items:center;gap:18px;padding:20px}
@@ -166,12 +173,24 @@ dt{font:600 var(--t4)/1.15 var(--head);letter-spacing:-.01em;margin-bottom:10px}
 ::view-transition-old(root),::view-transition-new(root){animation-duration:.3s}
 
 /* What we do: medical care, then the homes it serves */
-.work{background:linear-gradient(#fff,var(--mist) 30%);overflow:clip}
-.core{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px clamp(28px,5vw,80px);margin-top:var(--m)}
-.core p{margin-top:8px;color:var(--quiet)}
-.care{margin-top:var(--m);background:var(--deep);color:#fff;padding:var(--g);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:var(--g);overflow:clip}
-.care .pic{border-radius:calc(var(--r) - 6px);min-height:440px}.care .pic img{object-position:60% 50%}
-.care-text{align-self:center;padding:clamp(28px,3.6vw,60px) clamp(12px,3.6vw,60px)}
+.work{padding-top:clamp(28px,4vw,60px);overflow:clip}
+.work .split{align-items:start}.work .split h2{font-size:var(--t1);line-height:1;letter-spacing:-.03em;max-width:9.5em}.work .intro{padding-top:.5em}
+/* Three services. On a wide screen their photographs lie in one pile and the service being read brings its own to the top. */
+.core{display:grid;gap:clamp(36px,5vw,56px);margin-top:var(--m);padding-bottom:calc(var(--h) + clamp(28px,4vw,64px))}
+.core h3{font-size:var(--t3);line-height:1.08;letter-spacing:-.025em}.core p{margin-top:10px;color:var(--quiet)}
+.core img{width:100%;aspect-ratio:4/3;margin-top:20px;border:clamp(8px,.8vw,12px) solid #fff;border-radius:3px;background:#fff;rotate:var(--lean,-1.2deg);box-shadow:0 0 0 1px rgb(13 58 64/.08),0 3px 5px rgb(20 30 30/.16),0 16px 32px rgb(20 30 30/.18)}
+.core li:nth-child(2){--lean:1.6deg}.core li:nth-child(3){--lean:-2.6deg}
+@media (min-width:600px) and (max-width:1000px){.core li{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px;align-items:center}.core img{margin:0}.core li:nth-child(even) img{order:-1}}
+@media (min-width:1001px){
+  .core{position:relative;gap:0;padding-right:54%;min-height:calc(38vw + var(--h) + 60px);max-width:none;align-content:start}
+  .core li{padding:clamp(28px,3.1vw,46px) 0;border-top:1px solid var(--line);cursor:default}
+  .core li>div{transition:translate .5s var(--ease)}.core h3{transition:color .35s}
+  .core img{position:absolute;right:1%;top:0;width:48%;margin:0;transition:rotate .6s var(--ease),translate .6s var(--ease),scale .6s var(--ease)}
+  .js .core li:not(.now) h3{color:#6a817f}.js .core li.now>div{translate:14px 0}
+  .core li.now img{z-index:2}.js .core li:not(.now) img{scale:.965;translate:0 10px;rotate:calc(var(--lean)*2.4)}
+}
+.care{color:#fff;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:clamp(32px,5vw,80px);align-items:center}
+#care{background:var(--deep)}.care .pic{height:clamp(440px,42vw,600px)}.care .pic img{object-position:60% 50%;filter:brightness(1.18)}
 .care ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(22px,2.4vw,34px) clamp(24px,3.4vw,56px);margin-top:clamp(26px,3vw,42px)}
 .care li p{margin-top:6px;font-size:16px;line-height:1.5;color:#d3e0dc}
 .village{padding-top:var(--m)}
@@ -181,10 +200,10 @@ dt{font:600 var(--t4)/1.15 var(--head);letter-spacing:-.01em;margin-bottom:10px}
 .steps button:hover{background:#1d5a5f}.steps button:disabled{background:#d3dbcf;cursor:default}
 .steps svg{width:24px;fill:none;stroke:#fff;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
 .steps button:disabled svg{stroke:var(--quiet)}
-.walk{margin-top:clamp(8px,1.6vw,24px);overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x proximity;scroll-padding-inline:var(--edge);scrollbar-width:thin;scrollbar-color:#b39a6d var(--sand)}
+.walk{margin-top:clamp(8px,1.6vw,24px);overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x proximity;scroll-padding-inline:var(--edge);scrollbar-width:thin;scrollbar-color:#8a9a62 var(--leaf)}
 .walk:focus-visible{outline-offset:-5px}
-/* Prints stand on torn sand-coloured ground */
-.scene{--w:clamp(264px,26vw,372px);--up:calc(var(--w)*.4);display:grid;grid-auto-flow:column;grid-auto-columns:var(--w);width:max-content;min-width:100%;padding:18px var(--edge) 0;background:url(../img/paper-sand.webp) 0 var(--up)/100% 130px no-repeat,linear-gradient(var(--sand),var(--sand)) 0 calc(var(--up) + 128px) no-repeat}
+/* Prints stand on torn grass-green ground */
+.scene{--w:clamp(264px,26vw,372px);--up:calc(var(--w)*.4);display:grid;grid-auto-flow:column;grid-auto-columns:var(--w);width:max-content;min-width:100%;padding:18px var(--edge) 0;background:url(../img/paper-leaf.webp) 0 var(--up)/100% 130px no-repeat,linear-gradient(var(--leaf),var(--leaf)) 0 calc(var(--up) + 128px) no-repeat}
 .scene li{scroll-snap-align:start;padding-right:28px}
 .scene img,.torn>div{rotate:var(--lean,-1.4deg);transition:rotate .5s var(--ease),translate .5s var(--ease)}
 .scene li:nth-child(even){--lean:1.2deg}.scene li:nth-child(3n){--lean:-.6deg}
@@ -194,8 +213,10 @@ dt{font:600 var(--t4)/1.15 var(--head);letter-spacing:-.01em;margin-bottom:10px}
 .scene .torn>div{aspect-ratio:4/3;display:flex;flex-direction:column;justify-content:center;padding:0 13%;background:url(../img/scrap-lime.webp) 50%/100% 100% no-repeat;filter:drop-shadow(0 4px 7px rgb(20 30 30/.2))}
 .torn h4{font-size:var(--t3);line-height:1.08}
 @media (hover:hover) and (prefers-reduced-motion:no-preference){.scene li:hover :is(img,div:only-child){rotate:0deg;translate:0 -4px}}
-.borrowed{background:var(--sand);padding-bottom:clamp(28px,3vw,44px);font-size:15px;line-height:1.5}
+.borrowed{background:var(--leaf);padding-bottom:calc(var(--h) + 20px);font-size:15px;line-height:1.5}
 .borrowed p{max-width:75ch}.borrowed details p{line-height:2.1}.borrowed details a{padding-block:7px}.borrowed summary{display:inline-block;padding:10px 0;font-weight:600;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+
+#care h3{font-size:var(--t2);line-height:1.04}
 
 /* Team */
 .team{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:var(--g);margin-top:var(--m)}
@@ -213,15 +234,17 @@ dt{font:600 var(--t4)/1.15 var(--head);letter-spacing:-.01em;margin-bottom:10px}
 .t1>div{margin:var(--g);padding:clamp(24px,2.8vw,42px);max-width:460px;background:var(--deep);color:#fff;border-radius:calc(var(--r) - 8px);z-index:1}
 .t1 p{margin:14px 0 24px}
 .t2,.t3{padding:clamp(26px,2.6vw,40px);display:flex;flex-direction:column;align-items:flex-start;gap:14px}
-.t2{background:var(--sand)}.t3{background:var(--mist)}
+.t2{background:var(--scrub)}.t3{background:var(--leaf)}
 .t2 .plain,.t3 .plain{margin-top:auto}
 .bento a::after{content:"";position:absolute;inset:0;border-radius:var(--r)} /* the whole card is the link */
 .bento .btn:active{transform:none} /* a transform here would shrink that link mid-press */
 
 /* Give */
-.give{background:var(--leaf);padding:var(--g);display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}
-.give .pic{min-height:660px;border-radius:calc(var(--r) - 6px)}.give .pic img{object-position:60% 40%}
-.give form{align-self:center;width:min(100%,600px);justify-self:center;padding:clamp(28px,3.4vw,52px) clamp(12px,3vw,48px)}
+#give{background:var(--leaf)}
+#help{padding-bottom:calc(var(--h) + clamp(20px,3vw,48px))}#volunteer{padding-bottom:calc(var(--h) + clamp(20px,3vw,48px))}
+.give{display:grid;gap:clamp(24px,4vw,64px);grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}
+.give .pic{min-height:660px}.give .pic img{object-position:60% 40%}
+.give form{align-self:center;width:min(100%,600px);justify-self:end}
 fieldset{border:0;padding:0;margin:22px 0 0}.give .key+fieldset{margin-top:30px}
 legend{padding:0;margin-bottom:8px;font-weight:600}
 .side{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:0 clamp(12px,1.6vw,20px)}
@@ -254,20 +277,20 @@ legend{padding:0;margin-bottom:8px;font-weight:600}
 
 /* Camps */
 .camps{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:var(--m) clamp(32px,6vw,96px)}
-.lead{background:#2a6468;color:#fff;border-radius:var(--r);padding:clamp(28px,3.4vw,52px);display:flex;flex-direction:column;justify-content:space-between;gap:48px;min-height:420px}
+#camps{background:var(--pool);color:#fff}#camps :focus-visible{outline-color:#fff}
+.lead{display:flex;flex-direction:column;justify-content:space-between;gap:48px;min-height:340px}
 .lead p{font-weight:500;font-size:19px;line-height:1.4;max-width:21em}
-.lead strong{display:block;font:600 clamp(76px,8vw,116px)/.9 var(--head);letter-spacing:-.025em;margin:0 0 14px -.03em}
+.lead strong{display:block;font:600 clamp(96px,12vw,184px)/.9 var(--head);letter-spacing:-.025em;margin:0 0 14px -.03em}
 .camps ol{align-self:center}
-.camps li{display:grid;grid-template-columns:8em minmax(0,1fr);gap:8px 24px;padding:clamp(22px,2.4vw,34px) 0;border-top:1px solid var(--line)}
+.camps li{display:grid;grid-template-columns:8em minmax(0,1fr);gap:8px 24px;padding:clamp(22px,2.4vw,34px) 0;border-top:1px solid rgb(255 255 255/.24)}
 .camps li:first-child{border:0}
-.camps time{padding-top:.4em;font-weight:500;color:var(--quiet)}.camps li p{margin-top:10px;color:var(--quiet);max-width:30em}
+.camps time{padding-top:.4em;font-weight:500;color:#d6e6e4}.camps li p{margin-top:10px;color:#d6e6e4;max-width:30em}
 
 /* Name */
-.name{background:var(--mist);padding:var(--g);display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:var(--g)}
-.name-text{align-self:center;padding:clamp(32px,5vw,88px) clamp(14px,5vw,88px)}
+.name{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(36px,6vw,96px)}
+.name-text{align-self:center}.name h2{font-size:var(--t1);line-height:1}
 .name p{margin-top:22px;font-size:clamp(18px,1.4vw,21px);max-width:31em}
-/* The arch is flatter than a half circle so that it clears the taller man's cap */
-.name .pic{height:clamp(420px,54vw,740px);border-radius:50% 50% calc(var(--r) - 6px) calc(var(--r) - 6px)/24% 24% calc(var(--r) - 6px) calc(var(--r) - 6px)}.name .pic img{object-position:50% 0}
+.name .pic{height:clamp(420px,50vw,700px);rotate:1.4deg}.name .pic img{object-position:50% 0}
 
 /* Footer: the page parts from the teal sheet and the photograph opens between them */
 footer{position:relative;color:#fff}
@@ -293,7 +316,7 @@ footer{position:relative;color:#fff}
   .js .pic:hover>[data-p]{scale:1.175}
   .t2,.t3{transition:transform .35s var(--ease),background .3s}
   .t2:hover,.t3:hover{transform:translateY(-4px)}
-  .t2:hover{background:#e3d5b8}.t3:hover{background:#e2e8d7}
+  .t2:hover{background:#b1cfdc}.t3:hover{background:#d9e4b4}
   .bento article:hover .plain{background-size:35% 2px}
 }
 
@@ -325,7 +348,7 @@ footer{position:relative;color:#fff}
   /* The page dims behind the open menu, so the panel never merges with what is under it */
   body::before{content:"";position:fixed;inset:0;z-index:9;background:rgb(13 58 64/.55);opacity:0;pointer-events:none;transition:opacity .2s}
   body:has(.menu[open])::before{opacity:1;pointer-events:auto}
-  .care{grid-template-columns:minmax(0,1fr)}.care .pic{min-height:0;aspect-ratio:2/1}
+  .care{grid-template-columns:minmax(0,1fr)}.care .pic{height:auto;aspect-ratio:2/1}
   .village-head{grid-template-columns:minmax(0,1fr) auto}.village-head p{grid-row:2;grid-column:1/3}
   .team{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:28px}
   .bento{grid-template-columns:repeat(2,minmax(0,1fr))}.t1{grid-column:1/3;min-height:560px}.t2,.t3{min-height:270px}
@@ -335,11 +358,11 @@ footer{position:relative;color:#fff}
   .split,.care,.give,.camps,.name,.partners{grid-template-columns:minmax(0,1fr)}
   .foot-photo img{object-position:88% 50%}
   .figure strong{font-size:min(29vw,200px)}.statement{grid-column:1/-1}
-  .core,.ground .wrap{grid-template-columns:minmax(0,1fr)}
+  .lead{gap:28px}
   .care .pic{aspect-ratio:3/2}
   .give .pic{min-height:0;height:300px}
   .faces{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:28px}.faces li:nth-child(even){margin-top:36px}
-  .lead{min-height:340px}.camps li{grid-template-columns:minmax(0,1fr)}
+  .lead{min-height:0}.camps li{grid-template-columns:minmax(0,1fr)}
 }
 @media (max-width:560px){
   .team{grid-template-columns:repeat(2,minmax(0,1fr))}

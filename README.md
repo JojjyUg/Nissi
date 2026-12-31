@@ -41,7 +41,7 @@ To take payments online, paste the foundation's own links into the form tag in `
 
 ## Colours and fonts
 
-All colours are named at the top of `css/site.css`, and each has one job: deep teal for the weighty moments; white, sand and leaf green are the papers; bright lime is only for giving; red is only the thread. Headings are Bricolage Grotesque and everything else is Figtree. The name beside the logo keeps its own lettering, Funnel Display. `share.jpg` has the headline and colours built in, so remake it if either changes.
+All colours are named at the top of `css/site.css`, and each has one job: deep teal for the weighty moments; white, scrub blue, leaf green and pool teal are the papers; bright lime is only for giving; red is only the thread. Headings are Bricolage Grotesque and everything else is Figtree. The name beside the logo keeps its own lettering, Funnel Display. `share.jpg` has the headline and colours built in, so remake it if either changes.
 
 ## Torn paper and reveals
 
@@ -52,6 +52,10 @@ In `index.html`, `data-drift` and `data-rise` set how far a layer travels, as a 
 ## Water, toilets and homes photos
 
 The photos in `img/homes` are free library photos, not Nissi's own work, and the page says so. Their licences require the names and links under "Photo credits", so keep those for as long as the photos are used. When Nissi's own photo of something is ready, save it over the matching file (4:3), correct its `alt` text and remove its credit. Remove the note as well once every photo is Nissi's. The waste pit card is words on torn paper because no suitable free photo was found.
+
+### Joins between sections
+
+Wherever the paper colour changes, the lower section begins with `<div class="tear join"><i class="..."></i></div>`; the class names its own colour (`white`, `deep`, `scrub`, `leaf` or `teal`). A new colour needs its own `img/paper-....webp` strip. Leave room for the torn edge (`--h`) at the end of the section above.
 
 ## Photo dome
 
