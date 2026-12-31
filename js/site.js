@@ -118,6 +118,42 @@
     }, { rootMargin: '-46% 0px -46% 0px' });
     services.forEach(li => { read.observe(li); li.addEventListener('pointerenter', () => show(li)); });
 
+    // Section changes. Each sheet's shape follows the scroll with a little give, and is finished before its words are reached.
+    const sheets = [...document.querySelectorAll('[data-move]')].map(el => ({ el, t: null, u: null }));
+    const held = [...document.querySelectorAll('[data-held]')];
+    const hold = () => held.forEach(el => el.style.setProperty('--stick', Math.min(0, innerHeight - el.offsetHeight) + 'px'));
+    let moving = false, before = 0;
+    const move = now => {
+      const h = innerHeight, ease = 1 - Math.exp(-Math.min(now - before, 50) / 90), part = n => Math.max(0, Math.min(1, n));
+      before = now;
+      let more = false;
+      const seen = sheets.map(s => (s.el.dataset.held === undefined ? s.el : s.el.parentElement).getBoundingClientRect());
+      sheets.forEach((s, i) => {
+        const r = seen[i], line = s.el.classList.contains('stitch');
+        const t = line ? part((h * .95 - r.top) / (h * .6)) : part((h - r.top) / (h * .5)), u = part((h * .92 - r.bottom) / (h * .6));
+        const off = r.bottom < -h * .2 || r.top > h * 1.2;
+        const nt = s.t === null || off ? t : s.t + (t - s.t) * ease, nu = s.u === null || off ? u : s.u + (u - s.u) * ease;
+        const dt = Math.abs(t - nt) > .001 ? nt : t, du = Math.abs(u - nu) > .001 ? nu : u;
+        if (dt !== t || du !== u) more = true;
+        if (dt !== s.t) s.el.style.setProperty('--t', dt.toFixed(4));
+        if (du !== s.u) s.el.style.setProperty('--u', du.toFixed(4));
+        s.t = dt; s.u = du;
+      });
+      if (more) requestAnimationFrame(move); else moving = false;
+    };
+    const stir = () => { if (!moving) { moving = true; before = performance.now(); requestAnimationFrame(move); } };
+    addEventListener('scroll', stir, { passive: true });
+    new ResizeObserver(() => { hold(); stir(); }).observe(document.body);
+    addEventListener('resize', () => { hold(); stir(); });
+    hold(); stir();
+    // A field reached by keyboard while the next page lies over it brings its own page back.
+    document.addEventListener('focusin', e => {
+      const s = e.target.closest('[data-held]');
+      if (!s) return;
+      const r = e.target.getBoundingClientRect(), cover = s.nextElementSibling.getBoundingClientRect().top;
+      if (r.bottom > cover) scrollBy({ top: cover - r.bottom - innerHeight * .3, behavior: 'instant' });
+    });
+
     // Statement words deepen with the scroll; photographs drift inside their frames.
     const line = document.getElementById('statement');
     const under = line.closest('.under');
@@ -127,17 +163,11 @@
     }));
     const spans = [...line.children], pics = [...document.querySelectorAll('[data-p]')];
     let due = false;
-    const joins = document.querySelectorAll('.join:first-child');
     const draw = () => {
       due = false;
       // The statement waits under the hero, so its words follow how far that opening has gone.
       const h = innerHeight, n = (-under.getBoundingClientRect().top / h - .55) / .6 * spans.length;
       spans.forEach((s, i) => { s.style.opacity = i < n ? 1 : .3; });
-      // Torn joins creep a little further over the sheet before them as they climb the screen.
-      for (const t of joins) {
-        const y = t.parentElement.getBoundingClientRect().top;
-        if (y > -200 && y < h + 200) t.style.setProperty('--creep', (-32 * Math.max(0, Math.min(1, 1 - y / h))).toFixed(1) + 'px');
-      }
       for (const p of pics) {
         const r = p.parentElement.getBoundingClientRect();
         if (r.bottom < -80 || r.top > h + 80) continue;
@@ -276,7 +306,7 @@
       const [p, q] = [size.notes[i * 2], size.notes[i * 2 + 1]];
       t.style.display = p && (i || fits) ? '' : 'none';
       if (!p) return;
-      const y1 = p[1] - nh * .22, y2 = q[1] - nh * .22, sag = phone ? 10 : nh * .32;
+      const y1 = p[1] - nh * .37, y2 = q[1] - nh * .37, sag = phone ? 10 : nh * .32;
       t.setAttribute('d', `M-10 ${y1 - sag} Q${p[0] / 2} ${y1 - sag * .2} ${p[0]} ${y1} Q${(p[0] + q[0]) / 2} ${(y1 + y2) / 2 + sag * 1.6} ${q[0]} ${y2} Q${(q[0] + W) / 2} ${y2 - sag * .2} ${W + 10} ${y2 - sag}`);
     });
   };

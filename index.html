@@ -119,11 +119,11 @@
         <button type="button" data-turn="-1" aria-label="Turn the photographs on"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
       </div>
     </div>
-    <div class="tear" aria-hidden="true"><i class="scrub"></i></div>
   </div>
 </section>
 
-<section class="ground" aria-labelledby="origin-title">
+<div class="pair">
+<section class="ground" data-move data-held aria-labelledby="origin-title">
   <div class="wrap">
     <h2 id="origin-title" class="key">Nissi Medical Outreach began in 2018, with a few medical students and one village.</h2>
     <div class="tucked"><img src="img/one-village-800.webp" srcset="img/one-village-800.webp 800w, img/one-village.webp 1400w" sizes="(max-width:800px) 90vw, 55vw" width="1400" height="933" loading="lazy" alt="A health worker leans in to examine a baby held in a man's arms"></div>
@@ -136,7 +136,6 @@
       </dl>
     </div>
   </div>
-  <div class="tear join" aria-hidden="true"><i class="white"></i></div>
 </section>
 
 <dialog class="look" aria-label="Photograph">
@@ -144,7 +143,7 @@
   <form method="dialog"><button class="btn white">Close</button></form>
 </dialog>
 
-<section id="work" class="work">
+<section id="work" class="work over">
   <div class="wrap">
     <div class="split">
       <h2>Health, clean water and healthier homes</h2>
@@ -157,8 +156,7 @@
     </ul>
   </div>
 
-  <div id="care" class="sheet">
-    <div class="tear join" aria-hidden="true"><i class="deep"></i></div>
+  <div id="care" class="sheet slant" data-move>
     <div class="wrap care">
     <div class="pic photo" data-r><img data-p src="img/examination.webp" width="1280" height="853" loading="lazy" alt="Two health workers in white coats see a young boy at a wooden table"></div>
     <div class="care-text">
@@ -176,7 +174,6 @@
   </div>
 
   <div id="homes" class="village">
-    <div class="tear join" aria-hidden="true"><i class="white"></i></div>
     <div class="wrap village-head">
       <h3 class="minor">Water, toilets and <span class="nb">cared-for</span> homes</h3>
       <p>Good health is kept at home. We work with households on how they cook, clean and care for the ground around them.</p>
@@ -194,18 +191,18 @@
         <li><img src="img/homes/tippy-tap.webp" width="680" height="510" loading="lazy" alt="A child pressing a stick with one foot to tip water from a hanging yellow jerrycan"><div><h4>Tippy-taps</h4><p>Hand washing worked by foot, near the toilet.</p></div></li>
         <li><img src="img/homes/stoves.webp" width="800" height="600" loading="lazy" alt="Two wood-burning stoves with pots on top, in front of a thatched house"><div><h4>Energy-saving stoves</h4><p>Sigiri and lorena stoves that need less fuel.</p></div></li>
         <li><img src="img/homes/compound.webp" width="800" height="600" loading="lazy" alt="A swept compound ringed by thatched houses, seen from above"><div><h4>Clean compound competitions</h4><p>Neighbours compete for the best-kept home.</p></div></li>
-        <li class="torn"><div><h4>Waste pits</h4><p>A proper place for rubbish, away from the house.</p></div></li>
+        <li class="words"><div><h4>Waste pits</h4><p>A proper place for rubbish, away from the house.</p></div></li>
       </ul>
     </div>
-    <div class="borrowed"><div class="wrap">
+    <div class="borrowed" data-move><div class="wrap">
       <p>These photos show the kind of work we do. They come from free photo libraries, not from our own projects.</p>
       <details><summary>Photo credits</summary><p>Borehole: <a href="https://wordpress.org/photos/photo/1869cecbc5/">Joan Namunina</a>, <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a>; toilets: <a href="https://commons.wikimedia.org/wiki/File:Ventilated_Improved_Pit_(VIP)_latrine_facility_with_external_vent_pipes.jpg">Maltiba</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>; dish rack: <a href="https://commons.wikimedia.org/wiki/File:Utensils_rack.jpg">Dixon099</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>; tippy-tap: <a href="https://www.flickr.com/photos/31579017@N04/10321935515">Frodo1977</a>, <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>; stoves: <a href="https://commons.wikimedia.org/wiki/File:Clean_Cooking_in_Refugee_Settlement.jpg">Laura Toledano</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>; compound: <a href="https://commons.wikimedia.org/wiki/File:Iteso_Homestead2.jpg">Dixon099</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. All cropped and resized; the tippy-tap photo is also lightened.</p></details>
     </div></div>
   </div>
 </section>
+</div>
 
 <section id="team" class="wrap sec">
-  <div class="tear join" aria-hidden="true"><i class="white"></i></div>
   <h2>The people behind the camps</h2>
   <!-- Before launch: add full names and roles. A role left empty does not show. -->
   <ul class="team">
@@ -220,6 +217,8 @@
     <p>Next Generation Ministries and Dr. Rebecca Hunter, for four days of care in Gulu in 2024.</p>
   </div>
 </section>
+
+<svg class="stitch" data-move viewBox="0 0 1000 170" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M-10 40 C120 150 230 150 330 84 S470 -18 520 52 S420 160 480 120 S740 10 1010 104"/></svg>
 
 <section id="help" class="wrap sec tight">
   <h2>Where help is needed now</h2>
@@ -245,8 +244,8 @@
   </div>
 </section>
 
-<section id="give" class="sheet">
-  <div class="tear join" aria-hidden="true"><i class="leaf"></i></div>
+<div id="give" class="pair">
+<section class="sheet giving" data-move data-held>
   <div class="wrap give">
   <div class="pic photo" data-r><img data-p src="img/health-talk.webp" srcset="img/health-talk.webp 1280w, img/health-talk-1800.webp 1800w" sizes="(min-width:761px) 1500px, 100vw" width="1280" height="853" loading="lazy" alt="A nurse stands at the door of a mud-walled building, teaching a seated crowd of women and children"></div>
   <!-- Online payment: paste the foundation's own https links below. While a link is empty, that option stays hidden and giving goes through WhatsApp. -->
@@ -299,8 +298,8 @@
   </div>
 </section>
 
-<section id="volunteer" class="wrap sec">
-  <div class="tear join" aria-hidden="true"><i class="white"></i></div>
+<section id="volunteer" class="over sec">
+  <div class="wrap">
   <div class="split top-line">
     <h2>You do not have to be a doctor</h2>
     <div class="intro">
@@ -314,10 +313,11 @@
     <li data-r><div class="face"><img src="img/training6.webp" width="765" height="1020" loading="lazy" style="object-position:30% 50%" alt="Young people sit in a circle on mats outdoors around a sheet of red cloth during a lesson"></div><span>Teach a class outdoors</span></li>
     <li data-r><div class="face"><img src="img/training2.webp" width="1016" height="762" loading="lazy" style="object-position:12% 50%" alt="A woman in a pink dress marks out a pattern on cloth at a table outside"></div><span>Measure and cut cloth</span></li>
   </ul>
+  </div>
 </section>
+</div>
 
-<section id="camps" class="sheet">
-  <div class="tear join" aria-hidden="true"><i class="teal"></i></div>
+<section id="camps" class="sheet climb" data-move>
   <div class="wrap camps">
   <div class="lead" data-r>
     <h2>Where we have been</h2>
@@ -332,7 +332,6 @@
 </section>
 
 <section class="wrap sec name">
-  <div class="tear join" aria-hidden="true"><i class="white"></i></div>
   <div class="name-text">
     <h2>Why we are called Nissi</h2>
     <p>After the battle with Amalek, Moses built an altar and named it “The Lord is my banner” (Exodus 17:15). In Hebrew the last word is <i>nissi</i>, my banner.</p>

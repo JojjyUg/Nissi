@@ -51,14 +51,14 @@ In `index.html`, `data-drift` and `data-rise` set how far a layer travels, as a 
 
 ## Water, toilets and homes photos
 
-The photos in `img/homes` are free library photos, not Nissi's own work, and the page says so. Their licences require the names and links under "Photo credits", so keep those for as long as the photos are used. When Nissi's own photo of something is ready, save it over the matching file (4:3), correct its `alt` text and remove its credit. Remove the note as well once every photo is Nissi's. The waste pit card is words on torn paper because no suitable free photo was found.
+The photos in `img/homes` are free library photos, not Nissi's own work, and the page says so. Their licences require the names and links under "Photo credits", so keep those for as long as the photos are used. When Nissi's own photo of something is ready, save it over the matching file (4:3), correct its `alt` text and remove its credit. Remove the note as well once every photo is Nissi's. The waste pit card is words on a coloured card because no suitable free photo was found.
 
-### Joins between sections
+### How the other sections change
 
-Wherever the paper colour changes, the lower section begins with `<div class="tear join"><i class="..."></i></div>`; the class names its own colour (`white`, `deep`, `scrub`, `leaf` or `teal`). A new colour needs its own `img/paper-....webp` strip. Leave room for the torn edge (`--h`) at the end of the section above.
+Torn paper is only used under the hero and above the footer. In between, each section has its own movement, described beside its rule under "How the other sections change hands" in `css/site.css`. `js/site.js` gives anything marked `data-move` two numbers, `--t` (0 to 1 as it arrives) and `--u` (0 to 1 as it leaves), and the CSS turns them into a shape. `data-held` keeps a section still while the next one, marked `over`, slides across it; the two must sit together in a `pair`. With motion off or no JavaScript, every section is simply in place.
 
 ## Photo dome
 
 The dome's photos are in `img/dome`: a small one (480 by 360) for the dome, and a `-large` one that opens when it is tapped. Each photo is one line in the `prints` list in `index.html`. Its `alt` text is also the caption people read, so change it there. The first nine make the outer arch and the rest the inner one; if that split changes, update the numbers beside `wheel(` in `js/site.js`. Without JavaScript the photos show as a simple wall.
 
-The four torn notes around the pile are the `notes` list in `index.html`. Keep each to a short bold fact and one line under it. Phones show only the first two, so put the strongest facts first.
+The four notes around the pile are the `notes` list in `index.html`. Keep each to a short bold fact and one line under it. Phones show only the first two, so put the strongest facts first.

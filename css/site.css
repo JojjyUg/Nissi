@@ -58,7 +58,7 @@ a{color:inherit}
 .menu nav a{display:block;padding:12px 0;font:600 24px/1.2 var(--head);text-decoration:none}
 .menu nav a+a{border-top:1px solid var(--line)}
 
-/* Torn paper. A tear has two halves cut along the same line, so closed they fit exactly:
+/* Torn paper, used in two places only: the opening under the hero and the one above the footer. A tear has two halves cut along the same line, so closed they fit exactly:
    the lower half (.tear) is a rendered sheet with its own white core;
    the upper half is .print, whose bottom edge is masked to that line, with its core (.fibre) tucked beneath until the halves part. */
 :root{--h:clamp(116px,12.5vw,180px); /* height of the torn strip */ --sink:36px; /* how far it sits below the join */ --crack:2px}
@@ -67,14 +67,25 @@ a{color:inherit}
 .tear i::after{content:"";position:absolute;inset:calc(100% - 1px) 0 auto;height:60vh;background:var(--paper)}
 .tear .white{--img:url(../img/paper-white.webp);--paper:#fff}
 .tear .deep{--img:url(../img/paper-deep.webp);--paper:var(--deep)}
-.tear .scrub{--img:url(../img/paper-scrub.webp);--paper:var(--scrub);background-position-x:30%}
-.tear .leaf{--img:url(../img/paper-leaf.webp);--paper:var(--leaf);background-position-x:62%}
-.tear .teal{--img:url(../img/paper-teal.webp);--paper:var(--pool);background-position-x:18%}
-/* A join: the torn top edge of one sheet, laid over the end of the one before. It creeps upward as it is scrolled (js/site.js). */
-.join{z-index:1;inset-inline:calc(50% - 50vw)}.join:first-child{inset-block:0 auto}
-.join i{translate:0 var(--creep,0)}.join i::after{height:0}
+
+/* How the other sections change hands. js/site.js gives each [data-move] two numbers:
+   --t runs 0 to 1 as it arrives, --u runs 0 to 1 as it leaves. Without scripts, or with motion off, every sheet is simply in place. */
+[data-move]{--t:1;--u:0}
 .sheet,#homes,#team,#volunteer,.name{position:relative}
-.sheet{padding:clamp(48px,6vw,92px) 0 calc(var(--h) + clamp(20px,3vw,48px))}
+.sheet{padding:clamp(64px,7.5vw,120px) 0}
+.ground{scale:calc(.82 + .18*var(--t));transform-origin:50% 0;border-radius:calc((1 - var(--t))*72px)} /* a card that widens to the whole page */
+.slant{clip-path:polygon(0 calc((1 - var(--t))*17vw),100% 0,100% calc(100% - var(--u)*9vw),0 100%)} .slant{padding-bottom:max(9vw,64px)} /* arrives on a slope and leaves on one */
+.giving{border-radius:50% 50% 0 0/calc((1 - var(--t))*52vh) calc((1 - var(--t))*52vh) 0 0;overflow:clip}.giving .wrap{opacity:calc(var(--t)*3 - 1.6)} /* comes up like the sun, a curve that flattens into the page */
+.climb{--s:calc((1 - var(--t))*46vh);clip-path:polygon(0 calc(var(--s)*.15),25% calc(var(--s)*.15),25% calc(var(--s)*.5),50% calc(var(--s)*.5),50% calc(var(--s)*.95),75% calc(var(--s)*.95),75% calc(var(--s)*1.5),100% calc(var(--s)*1.5),100% calc(100% - var(--u)*clamp(60px,7vw,116px)),75% calc(100% - var(--u)*clamp(60px,7vw,116px)),75% calc(100% - var(--u)*clamp(40px,4.7vw,77px)),50% calc(100% - var(--u)*clamp(40px,4.7vw,77px)),50% calc(100% - var(--u)*clamp(20px,2.3vw,38px)),25% calc(100% - var(--u)*clamp(20px,2.3vw,38px)),25% 100%,0 100%)} /* four columns, climbing in turn */
+.climb .wrap{opacity:calc(var(--t)*3 - 2)} /* the words wait until the columns are nearly level */
+.borrowed{border-radius:0 0 50% 50%/0 0 calc(var(--u)*12vw) calc(var(--u)*12vw)}                   /* the ground curves away like a hill */
+.stitch{display:block;width:100%;height:clamp(90px,12vw,170px);fill:none;stroke:var(--thread);stroke-width:2.5;overflow:visible}
+.stitch path{vector-effect:non-scaling-stroke;stroke-dasharray:calc(var(--t)*1.02) 2}
+/* .over slides up across the sheet before it, which is held still by --stick */
+.pair{position:relative}.over{position:relative;z-index:2;background:#fff}
+.js .over{border-radius:clamp(28px,4vw,60px) clamp(28px,4vw,60px) 0 0;box-shadow:0 -30px 40px -22px rgb(13 58 64/.22);margin-top:24svh} /* the margin is a pause: the held sheet stays whole for that long */
+.js [data-held]{position:sticky;top:var(--stick,0);min-height:100svh;display:grid;align-content:center}
+/* A photograph printed with a white border */
 .photo{border:clamp(8px,.9vw,13px) solid #fff;border-radius:3px!important;background:#fff;rotate:-1.4deg;box-shadow:0 0 0 1px rgb(13 58 64/.07),0 3px 5px rgb(20 30 30/.16),0 18px 36px rgb(20 30 30/.2)}
 .fibre{--img:url(../img/paper-core-1.webp);bottom:calc(var(--crack) - var(--sink))}
 .print{--mask:url(../img/paper-mask-1.webp);
@@ -112,7 +123,7 @@ dt{font:600 var(--t4)/1.15 var(--head);letter-spacing:-.01em;margin-bottom:10px}
 
 /* Photo dome. Without scripts it is a plain wall of prints; js/site.js adds .on and places each print on the arches. */
 .dome{position:relative}
-.dome-pin{position:relative;overflow:clip;padding:clamp(24px,4vw,60px) 0 calc(var(--h) + 20px)}
+.dome-pin{position:relative;overflow:clip;padding:clamp(24px,4vw,60px) 0}
 .prints{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;padding-inline:var(--edge)}
 .prints button{display:block;width:100%;padding:0;border:0;background:none;cursor:pointer;font:inherit}
 .prints img{width:100%;aspect-ratio:4/3;border:solid #fff;border-width:6px 6px 6px;border-radius:3px;background:#fff;box-shadow:0 0 0 1px rgb(13 58 64/.07),0 2px 3px rgb(20 30 30/.14),0 8px 18px rgb(20 30 30/.12);transition:transform .45s var(--ease),box-shadow .45s}
@@ -124,15 +135,17 @@ dt{font:600 var(--t4)/1.15 var(--head);letter-spacing:-.01em;margin-bottom:10px}
 .dome.on .dome-pin .dome-lead span{position:absolute;left:0;top:0;width:var(--side);text-wrap:balance;will-change:transform}
 .dome.on:not(.tall) .dome-pin .dome-lead span:last-child{width:4.7em} /* two lines, to answer the two on the left */
 .dome.on:not(.tall) .dome-lead span:first-child{text-align:right}.dome.on:not(.tall) .dome-lead span:last-child{text-align:left}
-/* Notes on torn scraps, strung along a red thread behind the pile */
+/* Notes on cut card, strung along a red thread behind the pile */
 .notes{display:flex;flex-wrap:wrap;justify-content:center;gap:12px 20px;padding:0 20px clamp(24px,4vw,48px)}
-.notes li{--n:var(--note,220px);width:var(--n);aspect-ratio:560/270;padding:0 calc(var(--n)*.09);display:flex;flex-direction:column;justify-content:center;font-size:max(13px,calc(var(--n)*.066));line-height:1.25;text-align:center;text-wrap:balance;background:50%/100% 100% no-repeat;filter:drop-shadow(0 3px 5px rgb(20 30 30/.2))}
+.notes li{--n:var(--note,220px);width:var(--n);aspect-ratio:560/270;padding:calc(var(--n)*.07) calc(var(--n)*.07) calc(var(--n)*.02);display:flex;flex-direction:column;justify-content:center;font-size:max(13px,calc(var(--n)*.066));line-height:1.25;text-align:center;text-wrap:balance;border-radius:5px;box-shadow:0 0 0 1px rgb(13 58 64/.06),0 2px 3px rgb(20 30 30/.12),0 8px 18px rgb(20 30 30/.12)}
+.notes li::before{content:"";position:absolute;left:50%;top:9%;width:7px;height:7px;margin-left:-3.5px;border-radius:50%;background:var(--thread)} /* the knot that holds it */
 .notes strong{display:block;font:600 1.75em/1.1 var(--head);letter-spacing:-.025em;margin-bottom:.15em}
-.notes .lime{background-image:url(../img/scrap-lime.webp)}.notes .blue{background-image:url(../img/scrap-blue.webp)}.notes .sand{background-image:url(../img/scrap-sand.webp)}.notes .mist{background-image:url(../img/scrap-mist.webp)}
+.notes li{position:relative}.notes .lime{background:#cfe08f}.notes .blue{background:var(--scrub)}.notes .sand{background:#fff}.notes .mist{background:var(--leaf)}
 .dome.on .dome-pin .notes{display:block;padding:0;pointer-events:none}
 .dome.on .dome-pin .notes li{position:absolute;left:0;top:0;will-change:transform}
 .thread{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;fill:none;stroke:var(--thread);stroke-width:2.5;stroke-linecap:round}
 .dome.on{height:262svh}
+.dome.on .dome-pin::after{content:"";position:absolute;inset:auto 0 0;height:90px;z-index:39;background:linear-gradient(rgb(255 255 255/0),#fff);pointer-events:none} /* the lowest prints fade out instead of being cut off */
 .dome.on .dome-pin{position:sticky;top:0;height:100svh;min-height:540px;padding:0;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}
 .dome.held .dome-pin,.dome.held button{cursor:grabbing}
 .dome.on .prints{display:block;padding:0}
@@ -142,14 +155,12 @@ dt{font:600 var(--t4)/1.15 var(--head);letter-spacing:-.01em;margin-bottom:10px}
 .dome.on .dome-text{position:absolute;left:50%;bottom:var(--foot);width:var(--room);margin:0;translate:-50% 0;z-index:40;pointer-events:none}
 .dome.on .dome-text h2{font-size:var(--dh)}
 .dome.on .dome-text .steps{pointer-events:auto}
-.dome .tear{z-index:50}
 @media (hover:hover) and (prefers-reduced-motion:no-preference){.dome.on:not(.held) button:hover img{transform:rotate(var(--straight,0deg)) scale(1.16);box-shadow:0 0 0 1px rgb(13 58 64/.07),0 6px 10px rgb(13 58 64/.18),0 26px 50px rgb(13 58 64/.32)}}
 /* The ground the dome stands on */
-.ground{position:relative;background:var(--scrub);padding:clamp(36px,5vw,76px) 0 calc(var(--h) + 24px)}
+.ground{position:relative;background:var(--scrub);padding:clamp(36px,5vw,76px) 0 clamp(64px,7vw,110px)}
 .ground .wrap{display:grid;grid-template-columns:minmax(0,1.28fr) minmax(0,1fr);gap:clamp(36px,5vw,72px) clamp(36px,6vw,96px);align-items:end}
 .ground .key{grid-column:1/-1;max-width:17em}
-/* The print is slipped behind the torn sheet below it */
-.tucked{align-self:stretch;clip-path:inset(-60px -60px 0);margin-bottom:calc(-24px - var(--h)*1.05);display:flex}
+.tucked{align-self:stretch;display:flex}
 .tucked img{width:100%;height:100%;min-height:clamp(380px,42vw,620px);object-position:42% 50%;border:clamp(8px,.9vw,13px) solid #fff;border-radius:3px;background:#fff;rotate:-1.6deg;transform-origin:50% 100%;box-shadow:0 0 0 1px rgb(13 58 64/.07),0 3px 5px rgb(20 30 30/.16),0 18px 36px rgb(20 30 30/.2)}
 .origin{display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 22px;align-items:center}
 .origin img{height:84px;width:auto;mix-blend-mode:multiply}.origin strong{font-weight:600}
@@ -160,7 +171,7 @@ dt{font:600 var(--t4)/1.15 var(--head);letter-spacing:-.01em;margin-bottom:10px}
 .ground dl>div::before{content:"";position:absolute;left:-41px;top:.5em;width:17px;height:17px;border-radius:50%;background:var(--scrub);border:2.5px solid var(--thread)}
 .ground dt{margin-bottom:5px}.ground dd{font-size:17px;text-wrap:pretty}
 .js .ground dl:not(.in)::before{transform:scaleY(0)}
-@media (max-width:1000px){.ground .wrap{grid-template-columns:minmax(0,1fr)}.tucked{margin-bottom:0;clip-path:none}.tucked img{height:auto;min-height:0}}
+@media (max-width:1000px){.ground .wrap{grid-template-columns:minmax(0,1fr)}.tucked img{height:auto;min-height:0}}
 /* One print, held up close */
 .look{border:0;padding:0;background:none;max-width:none;max-height:none;width:100%;height:100%;color:#fff;overflow:auto}
 .look[open]{display:grid;place-content:center;justify-items:center;gap:18px;padding:20px}
@@ -173,16 +184,16 @@ dt{font:600 var(--t4)/1.15 var(--head);letter-spacing:-.01em;margin-bottom:10px}
 ::view-transition-old(root),::view-transition-new(root){animation-duration:.3s}
 
 /* What we do: medical care, then the homes it serves */
-.work{padding-top:clamp(28px,4vw,60px);overflow:clip}
+.work{padding-top:clamp(64px,7vw,112px);overflow:clip}
 .work .split{align-items:start}.work .split h2{font-size:var(--t1);line-height:1;letter-spacing:-.03em;max-width:9.5em}.work .intro{padding-top:.5em}
 /* Three services. On a wide screen their photographs lie in one pile and the service being read brings its own to the top. */
-.core{display:grid;gap:clamp(36px,5vw,56px);margin-top:var(--m);padding-bottom:calc(var(--h) + clamp(28px,4vw,64px))}
+.core{display:grid;gap:clamp(36px,5vw,56px);margin-top:var(--m);padding-bottom:clamp(64px,8vw,130px)}
 .core h3{font-size:var(--t3);line-height:1.08;letter-spacing:-.025em}.core p{margin-top:10px;color:var(--quiet)}
 .core img{width:100%;aspect-ratio:4/3;margin-top:20px;border:clamp(8px,.8vw,12px) solid #fff;border-radius:3px;background:#fff;rotate:var(--lean,-1.2deg);box-shadow:0 0 0 1px rgb(13 58 64/.08),0 3px 5px rgb(20 30 30/.16),0 16px 32px rgb(20 30 30/.18)}
 .core li:nth-child(2){--lean:1.6deg}.core li:nth-child(3){--lean:-2.6deg}
 @media (min-width:600px) and (max-width:1000px){.core li{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px;align-items:center}.core img{margin:0}.core li:nth-child(even) img{order:-1}}
 @media (min-width:1001px){
-  .core{position:relative;gap:0;padding-right:54%;min-height:calc(38vw + var(--h) + 60px);max-width:none;align-content:start}
+  .core{position:relative;gap:0;padding-right:54%;min-height:calc(38vw + 130px);max-width:none;align-content:start}
   .core li{padding:clamp(28px,3.1vw,46px) 0;border-top:1px solid var(--line);cursor:default}
   .core li>div{transition:translate .5s var(--ease)}.core h3{transition:color .35s}
   .core img{position:absolute;right:1%;top:0;width:48%;margin:0;transition:rotate .6s var(--ease),translate .6s var(--ease),scale .6s var(--ease)}
@@ -202,18 +213,18 @@ dt{font:600 var(--t4)/1.15 var(--head);letter-spacing:-.01em;margin-bottom:10px}
 .steps button:disabled svg{stroke:var(--quiet)}
 .walk{margin-top:clamp(8px,1.6vw,24px);overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x proximity;scroll-padding-inline:var(--edge);scrollbar-width:thin;scrollbar-color:#8a9a62 var(--leaf)}
 .walk:focus-visible{outline-offset:-5px}
-/* Prints stand on torn grass-green ground */
-.scene{--w:clamp(264px,26vw,372px);--up:calc(var(--w)*.4);display:grid;grid-auto-flow:column;grid-auto-columns:var(--w);width:max-content;min-width:100%;padding:18px var(--edge) 0;background:url(../img/paper-leaf.webp) 0 var(--up)/100% 130px no-repeat,linear-gradient(var(--leaf),var(--leaf)) 0 calc(var(--up) + 128px) no-repeat}
+/* Prints stand on grass-green ground */
+.scene{--w:clamp(264px,26vw,372px);--up:calc(var(--w)*.4);display:grid;grid-auto-flow:column;grid-auto-columns:var(--w);width:max-content;min-width:100%;padding:18px var(--edge) 0;background:linear-gradient(var(--leaf),var(--leaf)) 0 var(--up) no-repeat}
 .scene li{scroll-snap-align:start;padding-right:28px}
-.scene img,.torn>div{rotate:var(--lean,-1.4deg);transition:rotate .5s var(--ease),translate .5s var(--ease)}
+.scene img,.words>div{rotate:var(--lean,-1.4deg);transition:rotate .5s var(--ease),translate .5s var(--ease)}
 .scene li:nth-child(even){--lean:1.2deg}.scene li:nth-child(3n){--lean:-.6deg}
 .scene img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border:7px solid #fff;border-radius:3px;background:#fff;box-shadow:0 0 0 1px rgb(13 58 64/.07),0 2px 3px rgb(20 30 30/.16),0 12px 24px rgb(20 30 30/.16)}
 .scene li>div{padding:18px 0 clamp(24px,2.6vw,36px)}
 .scene p{margin-top:6px;font-size:16px;line-height:1.45}
-.scene .torn>div{aspect-ratio:4/3;display:flex;flex-direction:column;justify-content:center;padding:0 13%;background:url(../img/scrap-lime.webp) 50%/100% 100% no-repeat;filter:drop-shadow(0 4px 7px rgb(20 30 30/.2))}
-.torn h4{font-size:var(--t3);line-height:1.08}
+.scene .words>div{aspect-ratio:4/3;display:flex;flex-direction:column;justify-content:center;padding:0 13%;background:#cfe08f;border-radius:3px;box-shadow:0 0 0 1px rgb(13 58 64/.07),0 2px 3px rgb(20 30 30/.16),0 12px 24px rgb(20 30 30/.16)}
+.words h4{font-size:var(--t3);line-height:1.08}
 @media (hover:hover) and (prefers-reduced-motion:no-preference){.scene li:hover :is(img,div:only-child){rotate:0deg;translate:0 -4px}}
-.borrowed{background:var(--leaf);padding-bottom:calc(var(--h) + 20px);font-size:15px;line-height:1.5}
+.borrowed{background:var(--leaf);padding-bottom:clamp(64px,9vw,150px);font-size:15px;line-height:1.5}
 .borrowed p{max-width:75ch}.borrowed details p{line-height:2.1}.borrowed details a{padding-block:7px}.borrowed summary{display:inline-block;padding:10px 0;font-weight:600;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
 
 #care h3{font-size:var(--t2);line-height:1.04}
@@ -240,8 +251,7 @@ dt{font:600 var(--t4)/1.15 var(--head);letter-spacing:-.01em;margin-bottom:10px}
 .bento .btn:active{transform:none} /* a transform here would shrink that link mid-press */
 
 /* Give */
-#give{background:var(--leaf)}
-#help{padding-bottom:calc(var(--h) + clamp(20px,3vw,48px))}#volunteer{padding-bottom:calc(var(--h) + clamp(20px,3vw,48px))}
+.giving{background:var(--leaf)}
 .give{display:grid;gap:clamp(24px,4vw,64px);grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}
 .give .pic{min-height:660px}.give .pic img{object-position:60% 40%}
 .give form{align-self:center;width:min(100%,600px);justify-self:end}
@@ -332,7 +342,7 @@ footer{position:relative;color:#fff}
 }
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}*{transition:none!important}.dome.on{height:auto}.dome.on .dome-pin{position:relative}
-  /* No held screens: each section simply follows the last, tucked under its torn edge */
+  /* No held screens: each section simply follows the last */
   .under{margin-top:calc(var(--h)*-1)}.under::after{display:none}.pin{position:relative}
   .stop{top:var(--h)}.impact-stage .pin{padding-top:calc(var(--h) + 40px)}
   .foot-photo{margin-top:0}.page-edge{top:-1px}.foot-photo img{object-position:50% 40%}
