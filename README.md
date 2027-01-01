@@ -13,7 +13,8 @@ Then open http://localhost:8000
 - `index.html`: the page
 - `css/site.css`: design tokens at the top, then one block per section
 - `js/site.js`: giving panel, phone menu, the walk past the home photos and scroll motion
-- `js/ribbon.js`: the satin heart and the folding N
+- `js/ribbon.js`: the satin heart
+- `js/banner.js`: the cloth banner under "Why we are called Nissi"
 - `img/`: logo, camp photographs, torn edges and brush strokes. `share.jpg` is the picture shown when the link is shared
 
 ## Giving
@@ -46,7 +47,7 @@ All colours are named at the top of `css/site.css`, and each has one job: deep t
 
 ## Torn paper and reveals
 
-A tear is two halves cut along the same line, so when they are closed they fit exactly. The hero photograph parts from the white page, and the white page parts from the teal footer sheet. The section between them has the class `under`: it waits there and is uncovered as the halves separate. In `css/site.css`, `--hold` sets how long it stays once it is fully open. The paper itself is the `img/paper-*.webp` images; the ones ending in 1 belong with `paper-white`, and the ones ending in 2 with `paper-deep`.
+A tear is two halves cut along the same line, so when they are closed they fit exactly. The hero photograph parts from the white page, and the white page parts from the footer photograph. The section between them has the class `under`: it waits there and is uncovered as the halves separate. In `css/site.css`, `--hold` sets how long it stays once it is fully open. The paper itself is the `img/paper-*.webp` images; the ones ending in 1 belong with `paper-white`, and the ones ending in 2 with `paper-deep`.
 
 In `index.html`, `data-drift` and `data-rise` set how far a layer travels, as a share of the screen height: `0` holds it still, and a larger number moves it further. Visitors who ask their device for less motion see the sections one after another, with nothing held or moving.
 
@@ -64,11 +65,17 @@ The middle of the page follows one camp day: morning at the outreach photograph,
 
 `img/people-459.svg` has exactly 459 marks, one for each person at the Gingo Village camp. If that figure is ever corrected, the picture must be redrawn to match.
 
-### Wall, heart and ribbon
+### Wall, heart and banner
 
 `img/wall.webp` is the plaster behind the white sections. It passes at two thirds of the page's speed; change `.66` in `js/site.js` to make it slower or faster.
 
-The heart and the N are original artwork, drawn live by `js/ribbon.js`: one satin ribbon curls into a heart, the other lies across the page like a banner and folds into an N for Nissi. Their colours are `front` and `back` at the top of each shape. `img/heart.webp` and `img/ribbon-n.webp` are pictures of the finished shapes. They mark where each one comes to rest, and are shown when a device cannot draw them, so remake them if a shape or colour changes.
+The heart is original artwork, drawn live by `js/ribbon.js`: a satin ribbon that curls up as the visitor scrolls. `img/heart.webp` marks where it comes to rest and is shown when a device cannot draw it.
+
+The banner under "Why we are called Nissi" is drawn by `js/banner.js`. It is the red thread grown into a cloth: it unrolls with the scroll, sways, and settles within a few seconds. The verse is read from the page and printed into the cloth, so edit it in `index.html` as ordinary text. The two reds are in `mix(vec3(...` in the script. `img/banner.webp` is the plain cloth, shown when motion is off or the device cannot draw it; remake it if the colour changes.
+
+### Footer
+
+The schoolgirls' photograph is behind the whole footer. The white page tears away from it, and it then rolls slowly from the tent down to their faces while the words come up over it. `23%` in the `.roll img` rule is how far it travels; the shade that keeps the words readable is `.foot-sheet::before`.
 
 ### Photographs
 

@@ -203,10 +203,16 @@
 </div>
 
 <section id="team" class="wrap sec">
+  <div class="split">
   <h2>The people behind the camps</h2>
+  <div class="partners">
+    <h3>Partners who have served with us</h3>
+    <p>Next Generation Ministries and Dr. Rebecca Hunter, for four days of care in Gulu in 2024.</p>
+  </div>
+  </div>
   <!-- Before launch: add full names and roles. A role left empty does not show. -->
   <div class="hung">
-  <svg class="line" viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0 Q50 20 100 0"/></svg>
+  <svg class="line" data-move viewBox="0 0 1000 100" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M0 70 C120 10 210 10 330 50 S560 100 690 46 S900 10 1000 60"/></svg>
   <ul class="team">
     <li data-r><div class="pic"><img src="img/baale.webp" width="322" height="310" loading="lazy" alt="Portrait of Dr. Emmanuel Baale in a white coat with a stethoscope"></div><div><h3>Dr. Emmanuel Baale</h3><p>Founder and medical director, Nissi Medical Outreach</p></div></li>
     <li data-r><div class="pic"><img src="img/Jemba.webp" width="670" height="606" loading="lazy" alt="Portrait of Jemba, smiling, in blue scrubs, glasses and a cap"></div><div><h3>Jemba</h3><p></p></div></li>
@@ -214,10 +220,6 @@
     <li data-r><div class="pic"><img src="img/Okware.webp" width="421" height="501" loading="lazy" alt="Portrait of Okware, smiling, arms folded"></div><div><h3>Okware</h3><p></p></div></li>
     <li data-r><div class="pic"><img src="img/Slyvia.webp" width="361" height="378" loading="lazy" alt="Portrait of Slyvia, smiling, in a teal shirt"></div><div><h3>Slyvia</h3><p></p></div></li>
   </ul>
-  </div>
-  <div class="partners">
-    <h3>Partners who have served with us</h3>
-    <p>Next Generation Ministries and Dr. Rebecca Hunter, for four days of care in Gulu in 2024.</p>
   </div>
 </section>
 
@@ -346,37 +348,31 @@
   </div>
 </section>
 
-<section class="name" data-stage>
-  <h2>Why we are called Nissi</h2>
-  <div class="two-up" data-drift=".04"><img src="img/volunteers.webp" width="900" height="1200" loading="lazy" alt="Two volunteers, one in a white coat and one in blue scrubs, stand arm in arm beside a camp tent"></div>
-  <div class="name-text">
-    <div class="flag"><div class="satin banner-n" data-satin="n"><img src="img/ribbon-n.webp" width="800" height="900" loading="lazy" alt=""></div></div>
-    <p class="verse">“The Lord is my banner”</p>
-    <div class="why">
-      <p>After the battle with Amalek, Moses built an altar and gave it that name (Exodus 17:15). In Hebrew the last word is <i>nissi</i>, my banner.</p>
-      <p>The victory was God’s, and the altar said so. We carry the name for the same reason: whatever good comes of this work, the credit is his.</p>
+<section class="name" aria-labelledby="name-title">
+  <!-- The cloth is drawn by js/banner.js, which prints the verse on it -->
+  <div class="cloth">
+    <div class="woven wrap">
+      <h2 id="name-title">Why we are called Nissi</h2>
+      <p class="verse">The Lord is my banner</p>
+      <div class="why">
+        <p>After the battle with Amalek, Moses built an altar and named it “The Lord is my banner” (Exodus 17:15). In Hebrew the last word is <i>nissi</i>, my banner.</p>
+        <p>The victory was God’s, and the altar said so. We carry the name for the same reason: whatever good comes of this work, the credit is his.</p>
+      </div>
     </div>
   </div>
 </section>
 </main>
 
-<footer>
-  <!-- The white page and the teal sheet are two halves of one torn sheet. They part, and the photograph is waiting between them. -->
+<footer data-move data-through>
+  <!-- The white page is torn away from the photograph, which then rolls slowly behind everything the footer says. -->
   <div class="under foot-photo">
     <div class="page-edge" aria-hidden="true"><i class="fibre" data-peel></i><div class="print"></div></div>
-    <div class="pin">
-      <img data-rise=".5" src="img/footer-girls.webp" srcset="img/footer-girls-1200.webp 1200w, img/footer-girls.webp 2000w" sizes="max(100vw,133vh)" width="2000" height="1500" loading="lazy" alt="Schoolgirls and a nurse stand together in front of a camp tent, smiling and holding up reusable sanitary pads">
-      <div class="tear" aria-hidden="true"><i class="deep"></i></div>
-    </div>
-  </div>
-  <div id="contact" class="foot-sheet">
-    <div class="wrap">
-      <div class="foot-top">
-        <p class="close">Come and see the work. We would love to hear from you.</p>
-      <a class="btn white big" href="https://wa.me/256782862777?text=Hello%20Nissi%2C%20please%20send%20me%20news%20from%20your%20latest%20camp.">Message us on WhatsApp</a>
-    </div>
-    <div class="foot">
-      <a class="logo" href="#main"><img src="img/nissi-foundation-mark.svg" alt="" width="42" height="54"><span>Nissi<br>Foundation</span></a>
+    <div class="pin"><div class="roll" data-rise=".42"><img src="img/footer-girls.webp" srcset="img/footer-girls-1200.webp 1200w, img/footer-girls.webp 2000w" sizes="max(100vw,176vh)" width="2000" height="1500" loading="lazy" alt="Schoolgirls and a nurse stand together in front of a camp tent, smiling and holding up reusable sanitary pads"></div></div>
+    <div id="contact" class="foot-sheet">
+      <div class="wrap">
+        <p class="close">Come and see the work</p>
+        <div class="foot">
+          <div class="hello"><p>We would love to hear from you.</p><a class="btn white big" href="https://wa.me/256782862777?text=Hello%20Nissi%2C%20please%20send%20me%20news%20from%20your%20latest%20camp.">Message us on WhatsApp</a></div>
       <nav aria-label="Footer">
     <a href="#foundation">Foundation</a>
     <a href="#work">What we do</a>
@@ -391,13 +387,18 @@
         <a href="mailto:nissimedicaloutreach@gmail.com">nissimedicaloutreach@gmail.com</a>
         <span>Bukerere, Kagala, Mukono, Uganda</span>
       </address>
+        </div>
+        <div class="end">
+          <a class="logo" href="#main"><img src="img/nissi-foundation-mark.svg" alt="" width="42" height="54"><span>Nissi<br>Foundation</span></a>
+          <!-- Before launch: add the registration number after the name, for example "Registered in Uganda, no. ...". -->
+          <p>© 2026 Nissi Foundation</p>
+        </div>
+      </div>
     </div>
-    <!-- Before launch: add the registration number after the name, for example "Registered in Uganda, no. ...". -->
-    <p class="end">© 2026 Nissi Foundation</p>
-  </div>
   </div>
 </footer>
 <script src="js/site.js"></script>
 <script src="js/ribbon.js"></script>
+<script src="js/banner.js"></script>
 </body>
 </html>

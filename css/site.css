@@ -77,8 +77,7 @@ a{color:inherit}
 .ground{scale:calc(.82 + .18*var(--t));transform-origin:50% 0;border-radius:calc((1 - var(--t))*72px)} /* a card that widens to the whole page */
 .slant{clip-path:polygon(0 calc((1 - var(--t))*17vw),100% 0,100% calc(100% - var(--u)*9vw),0 100%)} /* arrives on a slope and leaves on one */
 .giving{border-radius:50% 50% 0 0/calc((1 - var(--t))*52vh) calc((1 - var(--t))*52vh) 0 0;overflow:clip}.giving .wrap{opacity:calc(var(--t)*3 - 1.6)} /* comes up like the sun, a curve that flattens into the page */
-.climb{--s:calc((1 - var(--t))*46vh);clip-path:polygon(0 calc(var(--s)*.15),25% calc(var(--s)*.15),25% calc(var(--s)*.5),50% calc(var(--s)*.5),50% calc(var(--s)*.95),75% calc(var(--s)*.95),75% calc(var(--s)*1.5),100% calc(var(--s)*1.5),100% calc(100% - var(--u)*clamp(60px,7vw,116px)),75% calc(100% - var(--u)*clamp(60px,7vw,116px)),75% calc(100% - var(--u)*clamp(40px,4.7vw,77px)),50% calc(100% - var(--u)*clamp(40px,4.7vw,77px)),50% calc(100% - var(--u)*clamp(20px,2.3vw,38px)),25% calc(100% - var(--u)*clamp(20px,2.3vw,38px)),25% 100%,0 100%)} /* four columns, climbing in turn */
-.climb .wrap{opacity:calc(var(--t)*3 - 2)} /* the words wait until the columns are nearly level */
+.climb{clip-path:polygon(0 0,100% calc((1 - var(--t))*15vw),100% 100%,0 100%)} /* the other slope, answering the one above */
 .borrowed{border-radius:0 0 50% 50%/0 0 calc(var(--u)*12vw) calc(var(--u)*12vw)}                   /* the ground curves away like a hill */
 .stitch{display:block;width:100%;height:clamp(90px,12vw,170px);fill:none;stroke:var(--thread);stroke-width:2.5;overflow:visible}
 .stitch path{vector-effect:non-scaling-stroke;stroke-dasharray:calc(var(--t)*1.02) 2}
@@ -90,12 +89,12 @@ a{color:inherit}
    One stretch of wall runs behind the whole page; the sheets that slide over others carry their own piece of it, always lined up with the rest. */
 .wall{position:absolute;inset:0;z-index:-1;overflow:clip;border-radius:inherit;pointer-events:none}
 .wall i{position:sticky;top:0;display:block;height:100svh;overflow:hidden}
-.wall b{position:absolute;inset:0 0 -700px;background:linear-gradient(rgb(255 255 255/.6),rgb(255 255 255/.6)),url(../img/wall.webp) 50% 0/700px 700px;will-change:transform}
+.wall b{position:absolute;inset:0 0 -700px;background:linear-gradient(rgb(255 255 255/.8),rgb(255 255 255/.8)),url(../img/wall.webp) 50% 0/700px 700px;will-change:transform}
 .over{isolation:isolate}
-/* Two satin ribbons, drawn by js/ribbon.js across the whole width of .satin. The picture inside marks where the finished shape comes to rest, and is what shows if they cannot be drawn. */
+/* The satin heart, drawn by js/ribbon.js across the whole width of .satin. The picture inside marks where the finished shape comes to rest, and is what shows if they cannot be drawn. */
 #volunteer{overflow:clip}.table{position:relative}
 .satin{position:absolute;z-index:-1;left:50%;width:100vw;translate:-50% 0;pointer-events:none}
-.satin img{position:absolute;height:auto}.satin canvas{position:absolute;inset:0;width:100%;height:100%}.satin.live img{visibility:hidden}
+.satin img{position:absolute;height:auto}.satin canvas{position:absolute;inset:0;width:100%;height:100%}.satin.live img{visibility:hidden}.satin :is(canvas,img){filter:drop-shadow(16px 26px 22px rgb(40 20 20/.3))}
 .heart{top:-40px;height:calc(40vw + 60px)}
 .heart img{right:var(--edge);top:20px;width:min(36vw,520px);aspect-ratio:9/8}
 .fibre{--img:url(../img/paper-core-1.webp);bottom:calc(var(--crack) - var(--sink))}
@@ -176,16 +175,16 @@ dt{font:600 var(--t4)/1.15 var(--head);letter-spacing:-.01em;margin-bottom:10px}
 /* Morning: where the outreach began */
 .ground{position:relative;overflow:clip;background:var(--deep)}
 .ground .over-place .key{max-width:19em;font-size:clamp(36px,min(4.7vw,8.4vh),74px)}.ground .place img{object-position:46% 100%}.js .ground [data-p]{scale:1.02;translate:0}
-.since{position:relative;margin:clamp(20px,6vh,60px) 0 clamp(28px,7vh,72px) auto;width:min(94vw,calc(100vw - var(--edge)*1.6));padding:clamp(30px,3.6vw,56px) var(--edge) clamp(34px,4vw,60px) clamp(24px,4.4vw,72px);background:var(--scrub);border-radius:var(--r) 0 0 var(--r);box-shadow:0 4px 10px rgb(4 20 23/.25),0 34px 80px rgb(4 20 23/.5)}
+.since{position:relative;margin-top:6vh;padding:clamp(56px,9vh,110px) var(--edge) clamp(44px,8vh,84px);color:#fff;background:linear-gradient(rgb(6 28 32/0),rgb(6 28 32/.8) 24%,rgb(6 28 32/.92))}
 .origin{display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 22px;align-items:center}
 .origin p{font-size:clamp(19px,1.7vw,25px);line-height:1.4;max-width:32em;text-wrap:pretty}
-.origin img{height:clamp(76px,7vw,104px);width:auto;mix-blend-mode:multiply}
+.origin img{height:clamp(84px,7vw,108px);width:auto;padding:10px 12px;background:#fff;border-radius:var(--soft)}
 /* The three promises, knotted along the thread */
 .ground dl{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(22px,3vw,48px);margin-top:clamp(28px,3vw,46px);padding-top:40px}
 .ground dl::before{content:"";position:absolute;left:8px;right:calc(var(--edge)*-1);top:8px;height:2.5px;background:var(--thread);transform-origin:0 0;transition:transform 1.6s .15s var(--ease)}
 .ground dl>div{position:relative}
-.ground dl>div::before{content:"";position:absolute;left:0;top:-40px;width:18px;height:18px;border-radius:50%;background:var(--scrub);border:2.5px solid var(--thread)}
-.ground dt{margin-bottom:6px;font:600 var(--t4)/1.18 var(--head);letter-spacing:-.012em}.ground dd{font-size:17px;text-wrap:pretty}
+.ground dl>div::before{content:"";position:absolute;left:0;top:-40px;width:18px;height:18px;border-radius:50%;background:var(--thread)}
+.ground dt{margin-bottom:6px;font:600 var(--t4)/1.18 var(--head);letter-spacing:-.012em}.ground dd{font-size:17px;color:#d6e4e3;text-wrap:pretty}
 .js .ground dl:not(.in)::before{transform:scaleX(0)}
 @media (max-width:760px){
   .ground dl{grid-template-columns:minmax(0,1fr);padding:0 0 0 40px}
@@ -229,7 +228,7 @@ dt{font:600 var(--t4)/1.15 var(--head);letter-spacing:-.01em;margin-bottom:10px}
 .care .minor{font-size:var(--t1);line-height:.98;letter-spacing:-.03em;text-shadow:0 2px 30px #0a2c31}
 .care ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,2.6vw,38px) clamp(24px,3.4vw,52px);margin-top:clamp(30px,3.6vw,54px)}
 .care h4,.care li p{text-shadow:0 1px 14px #0a2c31}.care li p{margin-top:6px;font-size:16.5px;line-height:1.5;color:#dbe6e3}
-.village{padding-top:clamp(56px,7vw,110px)}
+#care{z-index:1}.village{margin-top:-9vw;padding-top:calc(9vw + clamp(64px,8vw,124px));background:var(--leaf)}
 .village-head{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1.1fr) auto;gap:16px clamp(28px,4vw,64px);align-items:end}
 .village-head .minor{font-size:var(--t1);line-height:.98;letter-spacing:-.03em}
 .steps{display:flex;gap:8px}
@@ -239,8 +238,8 @@ dt{font:600 var(--t4)/1.15 var(--head);letter-spacing:-.01em;margin-bottom:10px}
 .steps button:disabled svg{stroke:var(--quiet)}
 .walk{margin-top:clamp(8px,1.6vw,24px);overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x proximity;scroll-padding-inline:var(--edge);scrollbar-width:thin;scrollbar-color:#8a9a62 var(--leaf)}
 .walk:focus-visible{outline-offset:-5px}
-/* Photographs of different sizes stand on grass-green ground, some close by and some further off */
-.scene{--w:clamp(222px,22vw,320px);--tall:calc(var(--w)*1.34);display:grid;grid-template-rows:var(--tall) auto;grid-auto-flow:column;grid-auto-columns:max-content;width:max-content;min-width:100%;padding:18px var(--edge) 0;background:linear-gradient(#d3dba4,var(--leaf) 110px) 0 calc(var(--tall)*.74) no-repeat}
+/* Photographs of different sizes stand on one grass-green field */
+.scene{--w:clamp(222px,22vw,320px);--tall:calc(var(--w)*1.34);display:grid;grid-template-rows:var(--tall) auto;grid-auto-flow:column;grid-auto-columns:max-content;width:max-content;min-width:100%;padding:18px var(--edge) 0;}
 .scene li{--k:1;position:relative;isolation:isolate;width:calc(var(--w)*var(--k) + clamp(28px,3.4vw,52px));padding-right:clamp(28px,3.4vw,52px);display:grid;grid-row:span 2;grid-template-rows:subgrid;scroll-snap-align:start}
 .scene li:nth-child(1){--k:1.72}.scene li:nth-child(2){--k:1.02}.scene li:nth-child(3){--k:1.36}.scene li:nth-child(4){--k:1}.scene li:nth-child(5){--k:1.5}.scene li:nth-child(6){--k:1.14}
 .scene img{grid-area:1/1;align-self:end}.scene li>div{grid-area:2/1}.scene .words>div{grid-area:1/1;align-self:end}
@@ -249,24 +248,21 @@ dt{font:600 var(--t4)/1.15 var(--head);letter-spacing:-.01em;margin-bottom:10px}
 .scene li>div{padding:22px 0 clamp(24px,2.6vw,36px)}
 .scene h4{font-size:calc(var(--t4)*(.72 + .3*var(--k)))}
 .scene p{margin-top:6px;font-size:16px;line-height:1.45;max-width:24em}
-.scene .words>div{aspect-ratio:4/3;display:flex;flex-direction:column;justify-content:center;padding:0 13%;background:#cfe08f;border-radius:var(--soft)}
+.scene .words>div{aspect-ratio:4/3;display:flex;flex-direction:column;justify-content:center;padding:0 13%;background:#fff;border-radius:var(--soft)}
 .words h4{font-size:var(--t3);line-height:1.08}
 @media (hover:hover) and (prefers-reduced-motion:no-preference){.scene li:hover :is(img,div:only-child){translate:0 -6px}}
 .borrowed{background:var(--leaf);padding-bottom:clamp(64px,9vw,150px);font-size:15px;line-height:1.5}
 .borrowed p{max-width:75ch}.borrowed details p{line-height:2.9}.borrowed details a{display:inline-block;padding-block:10px;line-height:1.6}.borrowed summary{display:inline-block;padding:10px 0;font-weight:600;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
 
 #team h2,#need-title{font-size:var(--t1);line-height:1;letter-spacing:-.03em}
-/* Team: five portraits hung from the red thread */
-.hung{position:relative;--sag:clamp(40px,5vw,74px);margin-top:clamp(20px,2.4vw,36px)}
-.line{position:absolute;top:0;left:50%;width:100vw;height:var(--sag);translate:-50% 0;fill:none;stroke:var(--thread);stroke-width:2.5;overflow:visible}.line path{vector-effect:non-scaling-stroke}
-.team{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(10px,1.2vw,18px);align-items:start;position:relative;padding-bottom:calc(var(--sag) + 10px)}
-.team li{--drop:.48;position:relative;top:calc(var(--sag)*var(--drop) - 12px);transform-origin:50% 12px}
-.team li:is(:nth-child(2),:nth-child(4)){--drop:.87}.team li:nth-child(3){--drop:1}
-.team li::before{content:"";position:absolute;z-index:2;left:50%;top:5px;width:13px;height:13px;margin-left:-6.5px;border-radius:50%;background:var(--thread)}
-.team .pic{aspect-ratio:4/5;background:var(--scrub);border-radius:var(--soft)}
-.team li:first-child .pic{display:flex;align-items:flex-end}.team li:first-child img{height:88%;object-position:50% 100%} /* a cut-out: leave air above the head */
-.team h3{margin-top:16px}.team p{margin-top:4px;font-size:15px;line-height:1.4;color:var(--quiet)}.team p:empty{display:none}
-.partners{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:8px clamp(32px,6vw,96px);align-items:baseline;margin-top:var(--m);padding-top:26px;border-top:1px solid var(--line)}
+/* Team: five portraits in one line, with the thread running behind them from one to the next */
+.hung{position:relative;margin-top:var(--m)}
+.line{position:absolute;top:16%;left:50%;width:100vw;height:34%;translate:-50% 0;fill:none;stroke:var(--thread);stroke-width:2.5;overflow:visible}.line path{vector-effect:non-scaling-stroke;stroke-dasharray:calc(var(--t)*1.02) 2}
+.team{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(14px,1.9vw,30px);position:relative}
+.team .pic{aspect-ratio:3/4;background:var(--scrub);border-radius:var(--soft)}
+.team li:first-child .pic{display:flex;align-items:flex-end}.team li:first-child img{height:86%;object-position:50% 100%} /* a cut-out: leave air above the head */
+.team h3{margin-top:18px}.team p{margin-top:4px;font-size:15px;line-height:1.4;color:var(--quiet)}.team p:empty{display:none}
+.partners h3{font-size:17px;letter-spacing:0;font-family:var(--body)}.partners p{margin-top:6px}
 .partners p{font-size:clamp(18px,1.4vw,20px)}
 
 /* Dusk: the light goes as the visitor reads on, and the needs are what is still lit */
@@ -279,13 +275,14 @@ dt{font:600 var(--t4)/1.15 var(--head);letter-spacing:-.01em;margin-bottom:10px}
 .dusk .over-place .key{max-width:12.5em}
 #help{position:relative;padding-block:clamp(56px,9vh,110px) clamp(110px,20vh,200px);scroll-margin-top:0;color:#fff}
 .bento{display:grid;gap:clamp(20px,2.4vw,36px);grid-template-columns:minmax(0,1.5fr) minmax(0,1fr) minmax(0,1fr);margin-top:var(--m)}
-.bento article{position:relative;border-radius:var(--r);color:var(--deep)}
-.t1{background:#fff;padding:clamp(28px,3.4vw,54px);display:grid}.t1>div{display:flex;flex-direction:column;align-items:flex-start}.t1 .btn{margin-top:auto}
-.t1 .minor{font-size:var(--t1);line-height:.97;letter-spacing:-.035em}
-.t1 p{margin:22px 0 30px;font-size:clamp(18px,1.4vw,21px);max-width:26em}
-.t2,.t3{padding:0 clamp(22px,2vw,32px) clamp(22px,2vw,30px);display:flex;flex-direction:column;align-items:flex-start;gap:12px}
-.t2{background:var(--scrub)}.t3{background:var(--leaf)}
-.bento .photo{align-self:stretch;width:auto;max-width:none;aspect-ratio:4/3;margin:0 calc(clamp(22px,2vw,32px)*-1) 10px;border-radius:var(--r) var(--r) 0 0}.t2 a,.t3 a{margin-top:auto}
+.bento article{position:relative;border-radius:var(--r)}
+/* The largest need is said straight onto the evening; the other two are photographs, still lit */
+.t1{align-self:end;padding-right:clamp(0px,3vw,52px)}
+.t1 .minor{font-size:clamp(44px,6vw,92px);line-height:.94;letter-spacing:-.04em}
+.t1 p{margin:clamp(18px,2vw,28px) 0 clamp(24px,2.6vw,38px);font-size:clamp(18px,1.5vw,22px);line-height:1.5;max-width:24em;color:#d6e4e3}
+.t2,.t3{min-height:clamp(430px,41vw,640px);padding:clamp(22px,2vw,32px);display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-end;gap:10px;overflow:hidden;isolation:isolate;background:var(--deep)}
+.t2::before,.t3::before{content:"";position:absolute;inset:30% 0 0;z-index:-1;background:linear-gradient(rgb(5 26 30/0),rgb(5 26 30/.84) 52%,rgb(5 26 30/.95))}
+.bento .photo{position:absolute;inset:0;z-index:-2;width:100%;height:100%;max-width:none;transition:scale 1.2s var(--ease)}.t2 .photo{object-position:62% 50%}.t3 .photo{object-position:70% 50%}
 .bento a::after{content:"";position:absolute;inset:0;border-radius:var(--r)} /* the whole card is the link */
 .bento .btn:active{transform:none} /* a transform here would shrink that link mid-press */
 
@@ -335,7 +332,7 @@ legend{padding:0;margin-bottom:8px;font-weight:600;font-size:16px}
 #volunteer h2{font-size:clamp(44px,7vw,108px);line-height:.94;letter-spacing:-.04em}
 .faces{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:clamp(36px,4vw,64px) clamp(16px,2vw,32px);margin-top:clamp(40px,5vw,76px);padding-bottom:clamp(20px,4vw,60px)}
 .faces li{grid-column:span 4;align-self:start}
-.faces li:nth-child(1){grid-column:1/8}.faces li:nth-child(2){grid-column:1/5}.faces li:nth-child(3){margin-top:clamp(28px,5vw,84px)}.faces li:nth-child(4){margin-top:clamp(10px,2vw,32px)}
+.faces li:nth-child(1){grid-column:1/8}.faces li:nth-child(2){grid-column:1/5}
 .face{overflow:hidden;aspect-ratio:4/3;border-radius:var(--soft)}.faces li:nth-child(n+2) .face{aspect-ratio:3/4}.faces li:nth-child(4) img{object-position:32% 50%}
 .face img{width:100%;height:100%}
 .faces span{display:block;padding-top:16px;font:600 clamp(18px,1.9vw,28px)/1.15 var(--head);letter-spacing:-.02em}
@@ -353,40 +350,44 @@ legend{padding:0;margin-bottom:8px;font-weight:600;font-size:16px}
 .camps li{padding-top:22px;border-top:2px solid rgb(255 255 255/.4)}.camps li h3{margin-top:14px}
 .camps time{padding-top:.4em;font-weight:500;color:#d6e6e4}.camps li p{margin-top:10px;color:#d6e6e4;max-width:30em}
 
-/* Name: the banner is drawn out from behind the two of them and folds into the letter */
-.name{isolation:isolate;overflow:clip;padding:calc(var(--s)*1.1) var(--edge) calc(var(--s)*.8);display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6.4fr);gap:clamp(36px,4.6vw,72px) clamp(36px,6.4vw,104px)}
-.name h2{grid-column:1/-1;font-size:clamp(44px,7.1vw,112px);line-height:.94;letter-spacing:-.04em}
-.two-up img{width:100%;height:100%;min-height:min(56vw,660px);object-position:50% 18%;border-radius:var(--soft)}
-.flag{--n:clamp(230px,31vw,460px);position:relative;height:var(--n);margin-bottom:clamp(18px,2.4vw,38px)}
-.banner-n{left:calc(var(--n)*.4);top:-240px;bottom:-240px}.banner-n img{left:50%;top:240px;height:var(--n);width:auto;max-width:none;aspect-ratio:8/9;translate:-50% 0}
-.verse{font:600 var(--t1)/1 var(--head);letter-spacing:-.035em;text-wrap:balance}
-.why{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px clamp(24px,2.8vw,44px);margin-top:clamp(18px,2vw,30px);font-size:clamp(17px,1.25vw,19px)}
+/* Name: a satin banner hangs the full width of the page, unrolled by the scroll (js/banner.js). The picture stands in where it cannot be drawn. */
+.name{position:relative;padding-bottom:clamp(120px,12vw,180px);color:#fff}.name::after{content:"";display:block;height:42svh}
+.cloth{position:sticky;top:0;height:max(100svh,620px);background:#7d0f14 url(../img/banner.webp) 50% 100%/cover}
+.cloth.live{background:none}.cloth canvas{position:absolute;inset:0 0 -130px;width:100%;height:calc(100% + 130px)}
+.woven{position:relative;height:100%;display:flex;flex-direction:column;padding-block:clamp(104px,14vh,140px) clamp(76px,11vh,118px)}
+.name h2{font-size:var(--t3);line-height:1.1;letter-spacing:-.022em}
+.verse{margin-block:auto;font:600 min(16.4vw,27svh)/.86 var(--head);letter-spacing:-.036em;max-width:6.3em;text-wrap:balance}.live .verse{color:transparent}
+.why{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px clamp(28px,4.4vw,72px);margin-left:auto;width:min(100%,880px);font-size:clamp(16px,1.25vw,19px);line-height:1.5}
 .why p,.care li p,.lead p,.partners p,.t2 p,.t3 p{text-wrap:pretty}
 
 /* Footer: the page parts from the teal sheet and the photograph opens between them */
-footer{position:relative;color:#fff}
-.foot-photo{--v:100lvh;--hold:30svh;z-index:2;margin-top:calc(var(--h) - var(--sink) - var(--v))} /* 100lvh: phones hide their address bar by this point */
+footer{position:relative;color:#fff;--p:.7}
+.foot-photo{--v:100lvh;--hold:12svh;z-index:2;margin-top:calc(var(--h) - var(--sink) - var(--v))} /* 100lvh: phones hide their address bar by this point */
+.foot-photo::after{display:none}
 .foot-photo .pin{background:#8fa3ad}
-.foot-photo img{position:absolute;inset:-6% 0 0;width:100%;height:106%;max-width:none;object-position:50% 70%}
+/* The slow roll: from the sky above the tent down to the faces, over the whole length of the footer */
+.roll{position:absolute;inset:0}.roll img{position:absolute;inset:-6% 0 auto;width:100%;height:138%;max-width:none;object-position:44% 50%;transform:translate3d(0,calc(var(--p)*-23%),0);will-change:transform}
 .page-edge{position:absolute;inset:calc(var(--v) - var(--h) + var(--sink) - var(--crack)) 0 auto;height:var(--h);z-index:2;pointer-events:none}
 .page-edge .fibre{--img:url(../img/paper-core-2.webp);bottom:0}
-.page-edge .print{--mask:url(../img/paper-mask-2.webp);height:100%;background:linear-gradient(rgb(255 255 255/.6),rgb(255 255 255/.6)),url(../img/wall.webp) 50% 100%/700px 700px}
-.foot-sheet{position:relative;z-index:3;background:var(--deep);padding:clamp(20px,3vw,48px) 0 32px}
-.foot-top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:32px}
-.close{font:600 var(--t1)/1 var(--head);letter-spacing:-.035em;max-width:12em;text-wrap:balance}
-.foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:36px 64px;margin-top:clamp(56px,7vw,104px);padding-top:36px;border-top:1px solid #2c626a}
-.foot nav{display:grid;grid-template-columns:repeat(2,auto);gap:0 40px;align-content:start}
-.foot nav a,address a,address span{display:block;padding:9px 0;text-underline-offset:4px;overflow-wrap:anywhere}
+.page-edge .print{--mask:url(../img/paper-mask-2.webp);height:100%;background:linear-gradient(rgb(255 255 255/.8),rgb(255 255 255/.8)),url(../img/wall.webp) 50% 100%/700px 700px}
+.foot-sheet{position:relative;z-index:3;margin-top:calc(var(--v) + var(--hold));padding:0 0 28px}
+.foot-sheet::before{content:"";position:absolute;inset:-26vh 0 0;background:linear-gradient(rgb(5 30 34/0),rgb(5 30 34/.62) 26vh,rgb(5 30 34/.86) 62%,rgb(5 30 34/.94))} /* the shade comes up with the words */
+.foot-sheet>.wrap{position:relative}
+.close{font:600 clamp(54px,8.5vw,136px)/.9 var(--head);letter-spacing:-.05em;text-wrap:balance}
+.foot{display:grid;grid-template-columns:minmax(0,1.5fr) auto auto;gap:36px clamp(40px,7vw,120px);margin-top:clamp(30px,4.4vw,64px)}
+.hello p{margin-bottom:20px;font-size:clamp(19px,1.6vw,24px)}
+.foot nav{display:grid;grid-template-columns:repeat(2,auto);gap:0 clamp(28px,3vw,48px);align-content:start}
+.foot nav a,address a,address span{display:block;padding:7px 0;text-underline-offset:4px;overflow-wrap:anywhere}
 .foot nav a{text-decoration:none}.foot nav a:hover{text-decoration:underline}address{font-style:normal}
-.end{margin-top:40px;font-size:15px;color:#b9d8dc}
+.end{display:flex;align-items:center;justify-content:space-between;gap:20px;margin-top:clamp(26px,3.4vw,48px);padding-top:22px;border-top:1px solid rgb(255 255 255/.28);font-size:15px}.end .logo img{height:42px}
 
 /* Small answers to the pointer */
 @media (hover:hover) and (prefers-reduced-motion:no-preference){
   .pic>img,.face>img{transition:scale .6s var(--ease)}
   .team .pic:hover>img,.face:hover>img{scale:1.035}
   .t2,.t3{transition:transform .35s var(--ease),background .3s}
-  .t2:hover,.t3:hover{transform:translateY(-6px)}
-  .t2:hover{background:#b1cfdc}.t3:hover{background:#d9e4b4}
+  
+  .t2:hover .photo,.t3:hover .photo{scale:1.05}
   .bento article:hover .plain{background-size:35% 2px}
 }
 
@@ -395,10 +396,6 @@ footer{position:relative;color:#fff}
   [data-drift],[data-rise]{will-change:transform}
   .js [data-r]{transition:transform .6s var(--ease),background .3s}
   .js [data-r]:not(.in){transform:translateY(20px)}
-  /* Each portrait swings on its knot once, as if just hung */
-  .js .team li.in{animation:swing 2.6s var(--ease) both;animation-delay:calc(var(--i,0)*.12s)}
-  .team li:nth-child(2){--i:1}.team li:nth-child(3){--i:2}.team li:nth-child(4){--i:3}.team li:nth-child(5){--i:4}
-  @keyframes swing{0%{rotate:-6deg}22%{rotate:4deg}44%{rotate:-2.6deg}66%{rotate:1.5deg}84%{rotate:-.6deg}100%{rotate:0deg}}
   .js li[data-r]:nth-child(2){transition-delay:.05s}.js li[data-r]:nth-child(3){transition-delay:.1s}.js li[data-r]:nth-child(4){transition-delay:.15s}.js li[data-r]:nth-child(5){transition-delay:.2s}
   .js [data-p]{scale:1.14;translate:0 var(--y,0)}
   .statement span{transition:opacity .3s}
@@ -409,7 +406,7 @@ footer{position:relative;color:#fff}
   /* No held screens: each section simply follows the last */
   .under{margin-top:calc(var(--h)*-1)}.under::after{display:none}.pin{position:relative}
   .stop{top:var(--h)}.impact-stage .pin{padding-top:calc(var(--h) + 40px)}
-  .foot-photo{margin-top:0}.page-edge{top:-1px}.foot-photo img{object-position:50% 40%}
+  .foot-photo{margin-top:0}.page-edge{top:-1px}.foot-sheet{margin-top:-34vh}.name::after{display:none}.cloth{position:relative}
 }
 
 @media (max-width:1000px){
@@ -427,25 +424,26 @@ footer{position:relative;color:#fff}
   .view{position:relative;inset:auto;height:clamp(300px,64vw,560px)}.view::after{display:none}.give{padding-top:clamp(28px,5vw,48px)}.give form{width:100%;--gap:var(--edge)}#covers{margin-top:26px}
   .care{min-height:0;padding-top:0;margin-top:-56px}.care-text{width:100%}
   .village-head{grid-template-columns:minmax(0,1fr) auto}.village-head p{grid-row:2;grid-column:1/3}
-  .team{grid-template-columns:repeat(6,minmax(0,1fr));gap:34px 22px;padding-bottom:0}.team li{grid-column:span 2}.team li:nth-child(4){grid-column:2/4}.team li:nth-child(1),.team li:nth-child(3){--drop:.55}.team li:nth-child(2){--drop:1}.team li:nth-child(n+4){--drop:.6}
-  .bento{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:clamp(20px,2.4vw,36px)}.t1{grid-column:1/3}
+  .line{display:none}.team{grid-template-columns:repeat(6,minmax(0,1fr));gap:34px 22px}.team li{grid-column:span 2}.team li:nth-child(4){grid-column:2/4}
+  .foot{grid-template-columns:repeat(2,auto)}.hello{grid-column:1/3}
+  .bento{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:clamp(36px,5vw,56px)}.t1{grid-column:1/3}
 }
 @media (max-width:760px){
   .top{height:68px;padding:0 10px 0 18px;margin-bottom:-80px}.logo{font-size:17px;gap:9px}.logo img{height:40px}
-  .split,.camps,.name,.why,.partners{grid-template-columns:minmax(0,1fr)}
-  .foot-photo img{object-position:88% 50%}
+  .split,.camps,.why{grid-template-columns:minmax(0,1fr)}
+  .roll img{object-position:88% 50%}
   .figure strong{font-size:min(29vw,200px)}.statement{grid-column:1/-1}
   .people{margin-right:0}.camps ol{grid-template-columns:minmax(0,1fr);gap:30px}
-  .two-up img{height:auto;min-height:0;aspect-ratio:4/5}.flag{--n:62vw;margin-block:20px 26px}.banner-n{left:50%}
+  .verse{font-size:min(22vw,17svh)}.why{line-height:1.45}
   .table{padding-top:82vw}.heart{top:-10px;height:90vw}.heart img{right:12vw;top:4vw;width:76vw}.faces li:nth-child(4) .face{aspect-ratio:4/3}
   .faces li,.faces li:nth-child(1){grid-column:1/-1}.faces li:nth-child(n+2){margin-top:0}.faces li:nth-child(2){grid-column:3/-1}.faces li:nth-child(3){grid-column:1/11}
   .ground .place img{object-position:22% 50%}
 }
 @media (max-width:560px){
-  .team{grid-template-columns:repeat(2,minmax(0,1fr));gap:30px 14px}.team li,.team li:nth-child(4){grid-column:auto}.team li:first-child{grid-column:1/3;width:70%;justify-self:center}.team li:nth-child(1){--drop:1}.team li:nth-child(n+2){--drop:.5}
+  .team{grid-template-columns:repeat(2,minmax(0,1fr));gap:30px 14px}.team li,.team li:nth-child(4){grid-column:auto}.team li:first-child{grid-column:1/3;width:72%}
   .bento{grid-template-columns:minmax(0,1fr);}.t1{grid-column:auto}
   .care ul{grid-template-columns:minmax(0,1fr)}
-  .top .btn{padding-inline:18px}.foot{flex-direction:column}
+  .top .btn{padding-inline:18px}.foot{grid-template-columns:minmax(0,1fr);gap:26px}.hello{grid-column:auto}
 }
 @media (max-width:380px){
   .other{flex-wrap:wrap;gap:0 10px;padding-top:10px}.other span{flex:1 0 100%}.other b{margin-left:0}.other input{flex:1}
