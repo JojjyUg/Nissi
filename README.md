@@ -47,7 +47,7 @@ All colours are named at the top of `css/site.css`, and each has one job: deep t
 
 ## Torn paper and reveals
 
-A tear is two halves cut along the same line, so when they are closed they fit exactly. The hero photograph parts from the white page, and the white page parts from the footer photograph. The section between them has the class `under`: it waits there and is uncovered as the halves separate. In `css/site.css`, `--hold` sets how long it stays once it is fully open. The paper itself is the `img/paper-*.webp` images; the ones ending in 1 belong with `paper-white`, and the ones ending in 2 with `paper-deep`.
+A tear is two halves cut along the same line, so when they are closed they fit exactly. The hero photograph parts from the white page, and the red banner parts from the footer photograph. The section between them has the class `under`: it waits there and is uncovered as the halves separate. In `css/site.css`, `--hold` sets how long it stays once it is fully open. The paper itself is the `img/paper-*.webp` images; the ones ending in 1 belong with `paper-white`, and the ones ending in 2 with `paper-deep`.
 
 In `index.html`, `data-drift` and `data-rise` set how far a layer travels, as a share of the screen height: `0` holds it still, and a larger number moves it further. Visitors who ask their device for less motion see the sections one after another, with nothing held or moving.
 
@@ -75,7 +75,7 @@ The banner under "Why we are called Nissi" is drawn by `js/banner.js`. It is the
 
 ### Footer
 
-The schoolgirls' photograph is behind the whole footer. The white page tears away from it, and it then rolls slowly from the tent down to their faces while the words come up over it. `23%` in the `.roll img` rule is how far it travels; the shade that keeps the words readable is `.foot-sheet::before`.
+The schoolgirls' photograph is behind the whole footer. The red banner is the sheet that tears away from it: the cloth runs down into the torn strip and is cut by `img/paper-mask-2.webp`, with the white core showing along the edge. The photograph then rolls slowly from the tent down to their faces while the words come up over it. `23%` in the `.roll img` rule is how far it travels; the shade that keeps the words readable is `.foot-sheet::before`.
 
 ### Photographs
 

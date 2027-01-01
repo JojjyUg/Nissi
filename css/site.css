@@ -351,9 +351,13 @@ legend{padding:0;margin-bottom:8px;font-weight:600;font-size:16px}
 .camps time{padding-top:.4em;font-weight:500;color:#d6e6e4}.camps li p{margin-top:10px;color:#d6e6e4;max-width:30em}
 
 /* Name: a satin banner hangs the full width of the page, unrolled by the scroll (js/banner.js). The picture stands in where it cannot be drawn. */
-.name{position:relative;padding-bottom:clamp(120px,12vw,180px);color:#fff}.name::after{content:"";display:block;height:42svh}
-.cloth{position:sticky;top:0;height:max(100svh,620px);background:#7d0f14 url(../img/banner.webp) 50% 100%/cover}
-.cloth.live{background:none}.cloth canvas{position:absolute;inset:0 0 -130px;width:100%;height:calc(100% + 130px)}
+.name{position:relative;margin-top:-1px;color:#fff}.name::after{content:"";display:block;height:34svh}
+.cloth{position:sticky;top:0;height:max(100svh,620px)}
+/* The cloth itself is the sheet that tears open on the footer: it runs on below this section, into the torn strip, and is cut along the same line as the white core beneath it */
+.cloth::before,.cloth canvas{content:"";position:absolute;inset:0 0 auto;width:100%;height:calc(100% + var(--h) - var(--crack));--mask:url(../img/paper-mask-2.webp);
+  -webkit-mask:linear-gradient(#000,#000) 0 0/100% calc(100% - var(--h) + 1px) no-repeat,var(--mask) 50% 100%/calc(var(--h)*10.667) var(--h) repeat-x;
+  mask:linear-gradient(#000,#000) 0 0/100% calc(100% - var(--h) + 1px) no-repeat,var(--mask) 50% 100%/calc(var(--h)*10.667) var(--h) repeat-x}
+.cloth::before{background:#7d0f14 url(../img/banner.webp) 50% 100%/cover}.cloth.live::before{display:none}
 .woven{position:relative;height:100%;display:flex;flex-direction:column;padding-block:clamp(104px,14vh,140px) clamp(76px,11vh,118px)}
 .name h2{font-size:var(--t3);line-height:1.1;letter-spacing:-.022em}
 .verse{margin-block:auto;font:600 min(16.4vw,27svh)/.86 var(--head);letter-spacing:-.036em;max-width:6.3em;text-wrap:balance}.live .verse{color:transparent}
@@ -369,7 +373,6 @@ footer{position:relative;color:#fff;--p:.7}
 .roll{position:absolute;inset:0}.roll img{position:absolute;inset:-6% 0 auto;width:100%;height:138%;max-width:none;object-position:44% 50%;transform:translate3d(0,calc(var(--p)*-23%),0);will-change:transform}
 .page-edge{position:absolute;inset:calc(var(--v) - var(--h) + var(--sink) - var(--crack)) 0 auto;height:var(--h);z-index:2;pointer-events:none}
 .page-edge .fibre{--img:url(../img/paper-core-2.webp);bottom:0}
-.page-edge .print{--mask:url(../img/paper-mask-2.webp);height:100%;background:linear-gradient(rgb(255 255 255/.8),rgb(255 255 255/.8)),url(../img/wall.webp) 50% 100%/700px 700px}
 .foot-sheet{position:relative;z-index:3;margin-top:calc(var(--v) + var(--hold));padding:0 0 28px}
 .foot-sheet::before{content:"";position:absolute;inset:-26vh 0 0;background:linear-gradient(rgb(5 30 34/0),rgb(5 30 34/.62) 26vh,rgb(5 30 34/.86) 62%,rgb(5 30 34/.94))} /* the shade comes up with the words */
 .foot-sheet>.wrap{position:relative}

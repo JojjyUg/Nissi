@@ -79,9 +79,9 @@
     const step = now => {
       const r = cloth.getBoundingClientRect(), h = innerHeight, dt = Math.min(now - then, 50) / 1000;
       then = now;
-      if (r.bottom < -150 || r.top > h + 20) { busy = false; len = null; return; }
-      // The hem stays a little above the bottom of the screen on the way in, and is fully down as the cloth reaches the top.
-      const f = part((h - r.top) / h), to = tall * .955 * f * (.84 + .16 * f);
+      if (r.bottom < tall - H - 20 || r.top > h + 20) { busy = false; len = null; return; }
+      // The hem runs a little above the bottom of the screen on the way in, then drops out of sight: from there the cloth is one sheet down to the tear.
+      const f = part((h - r.top) / h), to = tall * .84 * f + (H + 160 - tall * .84) * f ** 7;
       len = len === null ? to : len + (to - len) * (1 - Math.exp(-dt / .12));
       if (Math.abs(to - len) < .2) len = to;
       // Scrolling moves the air; the cloth goes on swaying for a few seconds and then hangs still.
