@@ -70,6 +70,14 @@ The middle of the page follows one camp day: morning at the outreach photograph,
 
 The heart and the N are original artwork, drawn live by `js/ribbon.js`: one satin ribbon curls into a heart, the other lies across the page like a banner and folds into an N for Nissi. Their colours are `front` and `back` at the top of each shape. `img/heart.webp` and `img/ribbon-n.webp` are pictures of the finished shapes. They mark where each one comes to rest, and are shown when a device cannot draw them, so remake them if a shape or colour changes.
 
+### Photographs
+
+Photographs have no border and no tilt: softly rounded corners (`--soft`), or straight off the edge of the page. None is shown larger than its own pixels on a screen up to 1920 wide. Before replacing one, check the new file is at least as large as the `width` and `height` written beside it in `index.html`.
+
+### Giving
+
+Each cause has its own photograph, `img/gift-camp.webp`, `gift-clinic`, `gift-medicine` and `gift-school`, each with a smaller `-900` copy for phones. They sit in the `view` block in the same order as the choices, and choosing a cause brings its photograph up. To add a cause, add a photograph, a choice, one more line to the `.giving:has(` rule in `css/site.css`, and its words under `CAUSES` in `js/site.js`. The clinic photograph shows a camp, because the Mukono clinic is not built yet.
+
 ## Photo dome
 
 The dome's photos are in `img/dome`: a small one (480 by 360) for the dome, and a `-large` one that opens when it is tapped. Each photo is one line in the `prints` list in `index.html`. Its `alt` text is also the caption people read, so change it there. The first nine make the outer arch and the rest the inner one; if that split changes, update the numbers beside `wheel(` in `js/site.js`. Without JavaScript the photos show as a simple wall.
