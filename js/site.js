@@ -1,4 +1,5 @@
-{
+// One script for every page. Each block runs only on a page that has its section.
+if (document.getElementById('gift')) {
   // Giving panel. The chosen cause, amount, currency and rhythm all reach the button and the message.
   const AMOUNTS = { UGX: [40000, 100000, 200000, 400000], USD: [10, 25, 50, 100] };
   const CAUSES = {
@@ -67,8 +68,12 @@
     const cause = e.target.closest('[data-cause]')?.dataset.cause;
     if (cause) { form.querySelector(`[name=cause][value=${cause}]`).checked = true; update(); }
   });
+  // give.html?cause=clinic opens with that cause chosen.
+  const asked = new URLSearchParams(location.search).get('cause');
+  if (asked in CAUSES) form.querySelector(`[name=cause][value=${asked}]`).checked = true;
   update();
-
+}
+{
   // Phone menu closes after a choice, on Escape, or on a tap anywhere else.
   const menu = document.querySelector('.menu');
   document.addEventListener('click', e => {
@@ -78,25 +83,26 @@
     if (e.key === 'Escape' && menu.open) { menu.open = false; menu.querySelector('summary').focus(); }
   });
 }
-{
-  // Walking past the prints: the buttons move by one and rest at either end.
-  const walk = document.querySelector('.walk'), steps = document.querySelector('#homes .steps');
-  const [back, on] = steps.querySelectorAll('button');
-  const calm = matchMedia('(prefers-reduced-motion:reduce)');
-  const rest = () => {
-    const end = walk.scrollWidth - walk.clientWidth;
-    steps.hidden = end < 4;
-    back.disabled = walk.scrollLeft < 4;
-    on.disabled = walk.scrollLeft > end - 4;
+if (document.getElementById('offer')) {
+  // Offer to serve. What is ticked and the town go into the WhatsApp message.
+  const form = document.getElementById('offer'), town = document.getElementById('town'), btn = document.getElementById('offerBtn');
+  const list = a => a.length < 2 ? a.join('') : a.slice(0, -1).join(', ') + ' and ' + a.at(-1);
+  const write = () => {
+    const jobs = [...form.querySelectorAll('[name=job]:checked')].map(j => j.value), at = town.value.trim();
+    btn.href = 'https://wa.me/256782862777?text=' + encodeURIComponent('Hello Nissi, I would like to volunteer.'
+      + (jobs.length ? ` I can help with ${list(jobs)}.` : '') + (at ? ` I live in ${at}.` : ''));
   };
-  steps.addEventListener('click', e => {
-    const b = e.target.closest('button');
-    if (b) walk.scrollBy({ left: b.dataset.step * walk.querySelector('li').offsetWidth, behavior: calm.matches ? 'auto' : 'smooth' });
-  });
-  walk.addEventListener('scroll', rest, { passive: true });
-  addEventListener('resize', rest);
-  rest();
+  form.addEventListener('input', write);
+  form.addEventListener('submit', e => { e.preventDefault(); btn.click(); });
+  write();
 }
+// The photograph chosen on the home page grows into the opening of the page it leads to.
+document.querySelector('.doors')?.addEventListener('click', e => {
+  const a = e.target.closest('a');
+  if (!a || e.ctrlKey || e.metaKey || e.shiftKey) return;
+  document.querySelectorAll('.doors img').forEach(i => { i.style.viewTransitionName = a.contains(i) ? 'opening' : ''; });
+});
+addEventListener('pageshow', e => { if (e.persisted) document.querySelectorAll('.doors img').forEach(i => { i.style.viewTransitionName = ''; }); });
 {
   // Motion. Runs only when the visitor has not asked for less of it.
   const calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
@@ -118,18 +124,16 @@
       if (e) show(e.target.parentElement);
     }, { rootMargin: '-46% 0px -46% 0px' });
     services.forEach(li => read.observe(li.firstElementChild));
-    show(services[0]);
+    if (services.length) show(services[0]);
 
     // Section changes. Each sheet's shape follows the scroll with a little give, and is finished before its words are reached.
     const sheets = [...document.querySelectorAll('[data-move]')].map(el => ({ el, through: 'through' in el.dataset, t: null, u: null, p: null }));
-    const held = [...document.querySelectorAll('[data-held]')];
-    const hold = () => held.forEach(el => el.style.setProperty('--stick', Math.min(0, innerHeight - el.offsetHeight) + 'px'));
     let moving = false, before = 0;
     const move = now => {
       const h = innerHeight, ease = 1 - Math.exp(-Math.min(now - before, 50) / 90), part = n => Math.max(0, Math.min(1, n));
       before = now;
       let more = false;
-      const seen = sheets.map(s => (s.el.dataset.held === undefined ? s.el : s.el.parentElement).getBoundingClientRect());
+      const seen = sheets.map(s => s.el.getBoundingClientRect());
       sheets.forEach((s, i) => {
         const r = seen[i], line = s.el.classList.contains('stitch');
         const t = line ? part((h * .95 - r.top) / (h * .6)) : part((h - r.top) / (h * .5)), u = part((h * .92 - r.bottom) / (h * .6));
@@ -148,17 +152,9 @@
     };
     const stir = () => { if (!moving) { moving = true; before = performance.now(); requestAnimationFrame(move); } };
     addEventListener('scroll', stir, { passive: true });
-    new ResizeObserver(() => { hold(); stir(); }).observe(document.body);
-    addEventListener('resize', () => { hold(); stir(); });
-    hold(); stir();
-    // A field reached by keyboard while the next page lies over it brings its own page back.
-    document.addEventListener('focusin', e => {
-      const s = e.target.closest('[data-held]');
-      if (!s) return;
-      const r = e.target.getBoundingClientRect(), cover = s.nextElementSibling.getBoundingClientRect().top;
-      if (r.bottom > cover) scrollBy({ top: cover - r.bottom - innerHeight * .3, behavior: 'instant' });
-    });
-
+    new ResizeObserver(stir).observe(document.body);
+    addEventListener('resize', stir);
+    stir();
     // The wall passes at two thirds of the page's speed. Each piece is placed by where it is on the screen, so the pieces always match.
     const walls = [...document.querySelectorAll('.wall')], TILE = 700;
     let hung = false;
@@ -180,17 +176,17 @@
 
     // Statement words deepen with the scroll; photographs drift inside their frames.
     const line = document.getElementById('statement');
-    const under = line.closest('.under');
-    const words = line.textContent.split(' ');
-    line.replaceChildren(...words.flatMap(w => {
+    const under = line?.closest('.under');
+    const words = line ? line.textContent.split(' ') : [];
+    line?.replaceChildren(...words.flatMap(w => {
       const s = document.createElement('span'); s.textContent = w; return [s, ' '];
     }));
-    const spans = [...line.children], pics = [...document.querySelectorAll('[data-p]')];
+    const spans = line ? [...line.children] : [], pics = [...document.querySelectorAll('[data-p]')];
     let due = false;
     const draw = () => {
       due = false;
       // The statement waits under the hero, so its words follow how far that opening has gone.
-      const h = innerHeight, n = (-under.getBoundingClientRect().top / h - .55) / .6 * spans.length;
+      const h = innerHeight, n = under ? (-under.getBoundingClientRect().top / h - .55) / .6 * spans.length : 0;
       spans.forEach((s, i) => { s.style.opacity = i < n ? 1 : .3; });
       for (const p of pics) {
         const r = p.parentElement.getBoundingClientRect();
@@ -247,7 +243,7 @@
     });
   }
 }
-{
+if (document.querySelector('.dome')) {
   // Photo dome. Sixteen prints on two arches; each arch is a whole wheel, so it can be turned without end.
   const dome = document.querySelector('.dome'), pin = dome.querySelector('.dome-pin'), list = dome.querySelector('.prints');
   const lead = dome.querySelector('.dome-lead'), lines = [...lead.children];
@@ -286,19 +282,19 @@
   const measure = () => {
     W = pin.clientWidth; H = pin.clientHeight;
     const phone = W < 761, foot = Math.min(H * .1, 90);
-    const cy = H - foot, w = phone ? Math.min(W * .34, 170) : 0;
+    const cy = H - foot, w = phone ? Math.min(W * .34, H * .165, 170) : 0;
     const ry = cy - 104 - (phone ? w * .5 : Math.min(H * .1, 84));
     const rx = phone ? Math.max(W * .8, 300) : Math.min(W * .44, ry * 1.42);
     const pw = phone ? w : Math.min(Math.sqrt(rx * ry) * (H < 760 ? .275 : .31), 250);
-    const ix = phone ? W * .62 : rx * .67, k = phone ? .9 : H < 760 ? .72 : .8;
+    const ix = phone ? W * .7 : rx * .67, k = phone ? .9 : H < 760 ? .72 : .8;
     dome.style.setProperty('--w', pw + 'px');
     dome.style.setProperty('--foot', foot + (phone ? 28 : 22) + 'px');
-    const room = phone ? W * .62 : (ix - pw * .5) * 1.7;
-    dome.style.setProperty('--room', Math.max(230, Math.min(room, 620)) + 'px');
-    dome.style.setProperty('--dh', Math.max(26, Math.min(room * .098, H * (H < 760 ? .043 : .052), 52)) + 'px');
+    const room = phone ? W * .6 : (ix - pw * .5) * 1.7;
+    dome.style.setProperty('--room', Math.max(W < 350 ? 200 : 230, Math.min(room, 620)) + 'px');
+    dome.style.setProperty('--dh', Math.max(W < 350 ? 22 : 26, Math.min(room * .098, H * (H < 760 ? .043 : .052), 52)) + 'px');
     // The inner arch rises as far as the words beneath it need, without touching the outer one.
-    const roof = text.offsetHeight + pw * k * .62 + (phone ? 0 : H < 760 ? 62 : 34);
-    const iy = phone ? ry - w * 1.02 : Math.min(Math.max(ry * .65, roof), ry - pw * (H < 760 ? .6 : .7));
+    const roof = text.offsetHeight + pw * k * .62 + (phone ? 40 : H < 760 ? 62 : 34);
+    const iy = phone ? Math.max(ry - w * .84, Math.min(roof, ry - w * .6)) : Math.min(Math.max(ry * .65, roof), ry - pw * (H < 760 ? .6 : .7));
     size = { cy, pw, outer: [rx, ry], inner: [ix, iy], k };
     // The opening line: either side of the pile, or above and below it on a tall screen.
     const tall = phone || W < H, half = pw * 1.75 * .66, edge = Math.max(20, W * .045, (W - 1320) / 2);
@@ -386,7 +382,7 @@
         t.style.opacity = inn < .01 || out > .99 ? 0 : 1;
       });
     }
-    const t = smooth(Math.max(0, Math.min(1, (o - .55) / .35)));
+    const t = smooth(Math.max(0, Math.min(1, (o - (W < 761 ? .7 : .55)) / .3)));
     text.style.opacity = t.toFixed(3);
     text.style.transform = `translateY(${((1 - t) * 40).toFixed(1)}px)`;
     text.style.visibility = t ? 'visible' : 'hidden';

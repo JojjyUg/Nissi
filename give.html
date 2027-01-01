@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Give | Nissi Foundation</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>@media (prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}</style>
+<meta name="description" content="Give to the next free medical camp, a clinic in Mukono, medicine, or visits that help girls stay in school in Uganda.">
+<!-- What WhatsApp and Facebook show when the link is shared. These need full addresses, so change them on every page if the site moves to another domain. -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Nissi Foundation">
+<meta property="og:title" content="Give | Nissi Foundation">
+<meta property="og:description" content="Choose what your gift will carry: the next camp, a clinic, medicine or school visits.">
+<meta property="og:url" content="https://nissi.jojjy.dev/give.html">
+<link rel="canonical" href="https://nissi.jojjy.dev/give.html">
+<meta property="og:image" content="https://nissi.jojjy.dev/img/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A nurse listening to a smiling woman, beside the words: Care that comes to the village">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/nissi-foundation-mark.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..700&family=Figtree:ital,wght@0,400;0,500;0,600;1,400&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Funnel+Display:wght@600&text=NisFoundat&display=swap">
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <a class="logo" href="index.html"><img src="img/nissi-foundation-mark.svg" alt="" width="42" height="54"><span>Nissi<br>Foundation</span></a>
+  <nav class="links" aria-label="Main">
+    <a href="work.html">What we do</a>
+    <a href="camps.html">Camps</a>
+    <a href="about.html">About us</a>
+    <a href="volunteer.html">Volunteer</a>
+  </nav>
+  <a class="btn lime" href="give.html" aria-current="page">Give</a>
+  <details class="menu">
+    <summary><span class="when-shut">Menu</span><span class="when-open">Close</span></summary>
+    <nav aria-label="Phone">
+    <a href="index.html">Home</a>
+    <a href="work.html">What we do</a>
+    <a href="camps.html">Camps</a>
+    <a href="about.html">About us</a>
+    <a href="volunteer.html">Volunteer</a>
+    <a href="#contact">Contact</a>
+    </nav>
+  </details>
+</header>
+
+<main id="main">
+<div class="wall" aria-hidden="true"><i><b></b></i></div>
+<section id="give" class="giving" aria-labelledby="give-title">
+  <!-- One photograph for each cause, in the order of the choices below. The chosen one shows. -->
+  <div class="view"><img src="img/gift-camp-900.webp" srcset="img/gift-camp-900.webp 900w, img/gift-camp.webp 1700w" sizes="(min-width:1001px) max(55vw,150svh), 100vw" width="1700" height="1133" fetchpriority="high" alt="A nurse in blue scrubs teaches a seated crowd of women and children outside a mud-walled building"><img src="img/gift-clinic-900.webp" srcset="img/gift-clinic-900.webp 900w, img/gift-clinic.webp 1700w" sizes="(min-width:1001px) max(55vw,150svh), 100vw" width="1700" height="1133" loading="lazy" alt="A health worker in a white coat examines a young boy while his family looks on"><img src="img/gift-medicine-900.webp" srcset="img/gift-medicine-900.webp 900w, img/gift-medicine.webp 1700w" sizes="(min-width:1001px) max(55vw,150svh), 100vw" width="1700" height="1133" loading="lazy" alt="A health worker and a mother share a high five across a table of medicine"><img src="img/gift-school-900.webp" srcset="img/gift-school-900.webp 900w, img/gift-school.webp 1700w" sizes="(min-width:1001px) max(55vw,150svh), 100vw" width="1700" height="1275" loading="lazy" alt="Schoolgirls stand in front of a white tent, holding up the reusable pads they have made"></div>
+  <div class="wrap give">
+  <!-- Online payment: paste the foundation's own https links below. While a link is empty, that option stays hidden and giving goes through WhatsApp. -->
+  <form id="gift" data-pesapal="" data-worldremit="">
+    <h1 id="give-title">What will your gift carry?</h1>
+    <fieldset class="causes">
+      <legend class="unseen">Where should it go?</legend>
+      <div class="opts">
+        <label class="opt"><input type="radio" name="cause" value="camp" checked><span>The next camp</span></label>
+        <label class="opt"><input type="radio" name="cause" value="clinic"><span>A clinic in Mukono</span></label>
+        <label class="opt"><input type="radio" name="cause" value="medicine"><span>Medicine</span></label>
+        <label class="opt"><input type="radio" name="cause" value="school"><span>School visits</span></label>
+      </div>
+    </fieldset>
+    <div class="side">
+      <fieldset>
+        <legend>How often?</legend>
+        <div class="opts bar">
+          <label class="opt"><input type="radio" name="often" value="once" checked><span>Once</span></label>
+          <label class="opt"><input type="radio" name="often" value="monthly"><span>Monthly</span></label>
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend>Currency</legend>
+        <div class="opts bar">
+          <label class="opt"><input type="radio" name="cur" value="UGX" checked><span>UGX</span></label>
+          <label class="opt"><input type="radio" name="cur" value="USD"><span>USD</span></label>
+        </div>
+      </fieldset>
+    </div>
+    <fieldset>
+      <legend>How much?</legend>
+      <div class="opts bar amounts">
+        <label class="opt"><input type="radio" name="amt" value="0"><span>40,000</span></label>
+        <label class="opt"><input type="radio" name="amt" value="1" checked><span>100,000</span></label>
+        <label class="opt"><input type="radio" name="amt" value="2"><span>200,000</span></label>
+        <label class="opt"><input type="radio" name="amt" value="3"><span>400,000</span></label>
+      </div>
+      <label class="other"><span>Other amount</span><b id="unit">UGX</b><input id="other" type="text" inputmode="decimal" maxlength="13" placeholder="0" autocomplete="off"></label>
+    </fieldset>
+    <p id="covers" aria-live="polite">Helps buy medicine and test kits.</p>
+    <a class="btn big lime" id="giveBtn" href="https://wa.me/256782862777?text=Hello%20Nissi%2C%20I%20would%20like%20to%20give%20UGX%20100%2C000%20for%20the%20next%20camp.">Give UGX 100,000</a>
+    <small id="how">Opens WhatsApp with your message ready. The team will help you complete your gift.</small>
+    <ul class="pay" hidden>
+      <li id="payPesapal" hidden><img src="img/pesapal.png" width="500" height="180" loading="lazy" alt=""><span>Your gift is paid through Pesapal.</span></li>
+      <li id="payWorldremit" hidden><img src="img/WorldRemit.png" width="500" height="153" loading="lazy" alt=""><a href="#give">Send from abroad with WorldRemit</a></li>
+    </ul>
+    <p id="orWhatsApp" hidden><a href="https://wa.me/256782862777?text=Hello%20Nissi%2C%20I%20would%20like%20to%20give.">Or arrange it on WhatsApp</a></p>
+  </form>
+  </div>
+</section>
+
+<section class="needs torn" aria-labelledby="need-title">
+  <div id="help" class="wrap">
+  <h2 id="need-title">Where help is needed now</h2>
+  <div class="bento">
+    <article class="t1" data-r>
+      <div>
+        <h3 class="minor">Build a clinic in Mukono</h3>
+        <p>A camp leaves at sunset. A clinic stays. We are raising money for a small health centre, open day and night.</p>
+        <a class="btn lime" href="#give" data-cause="clinic">Help build the clinic</a>
+      </div>
+    </article>
+    <article class="t2" data-r>
+      <img class="photo" src="img/sorting-medicine.webp" width="940" height="853" loading="lazy" alt="Three volunteers sort boxes of medicine on a table">
+      <h3 class="minor">Medicine for the next camp</h3>
+      <p>Malaria tests and treatment, prenatal checks and child wellness for people far from a health centre.</p>
+      <a class="plain" href="#give" data-cause="medicine">Give medicine</a>
+    </article>
+    <article class="t3" data-r>
+      <img class="photo" src="img/training1.webp" width="1016" height="762" loading="lazy" alt="Women and girls hold up the reusable pads they have made">
+      <h3 class="minor">Keep girls in school</h3>
+      <p>In Namutumba, girls learned to make reusable sanitary pads. Help carry that teaching to more schools.</p>
+      <a class="plain" href="#give" data-cause="school">Support a school visit</a>
+    </article>
+  </div>
+  </div>
+</section>
+</main>
+
+<footer data-move data-through>
+  <!-- The last sheet of the page is torn away from the photograph. This is the white core of that tear; the photograph then rolls slowly behind everything the footer says. -->
+  <div class="under foot-photo">
+    <div class="page-edge" aria-hidden="true"><i class="fibre" data-peel></i></div>
+    <div class="pin"><div class="roll" data-rise=".52"><img src="img/footer-girls.webp" srcset="img/footer-girls-1200.webp 1200w, img/footer-girls.webp 2000w" sizes="max(100vw,176vh)" width="2000" height="1500" loading="lazy" alt="Schoolgirls and a nurse stand together in front of a camp tent, smiling and holding up reusable sanitary pads"></div></div>
+    <div id="contact" class="foot-sheet">
+      <div class="wrap">
+        <p class="close">Come and see the work</p>
+        <div class="foot">
+          <div class="hello"><p>We would love to hear from you.</p><a class="btn white big" href="https://wa.me/256782862777?text=Hello%20Nissi%2C%20please%20send%20me%20news%20from%20your%20latest%20camp.">Message us on WhatsApp</a></div>
+      <nav aria-label="Footer">
+    <a href="index.html">Home</a>
+    <a href="work.html">What we do</a>
+    <a href="camps.html">Camps</a>
+    <a href="about.html">About us</a>
+    <a href="volunteer.html">Volunteer</a>
+    <a href="give.html" aria-current="page">Give</a>
+      </nav>
+      <address>
+        <a href="tel:+256782862777">+256 782 862777</a>
+        <!-- Before launch: change to an address on the foundation's own domain. -->
+        <a href="mailto:nissimedicaloutreach@gmail.com">nissimedicaloutreach@gmail.com</a>
+        <span>Bukerere, Kagala, Mukono, Uganda</span>
+      </address>
+        </div>
+        <div class="end">
+          <a class="logo" href="index.html"><img src="img/nissi-foundation-mark.svg" alt="" width="42" height="54"><span>Nissi<br>Foundation</span></a>
+          <!-- Before launch: add the registration number after the name, for example "Registered in Uganda, no. ...". -->
+          <p>© 2026 Nissi Foundation</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</footer>
+<script src="js/site.js"></script>
+</body>
+</html>

@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <title>Nissi Foundation: care that comes to the village</title>
-<meta name="claude:search" content="Homepage design for Nissi Foundation, a Ugandan charity and the parent of Nissi Medical Outreach. Visitors read about its health, water, sanitation and household programmes, choose a gift amount, see past medical camps and offer to volunteer. Deep teal and lime on white plaster, torn paper edges, a dome of photographs, light that moves from morning to dusk, a red ribbon that curls into a heart and a teal one that folds into an N. Nonprofit website, charity landing page, donation page.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<style>@media (prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}</style>
 <meta name="description" content="Nissi Foundation is the home of Nissi Medical Outreach, working on health, clean water, sanitation and healthier homes in Uganda.">
-<!-- What WhatsApp and Facebook show when the link is shared. These need full addresses, so change all three if the site moves to another domain. -->
+<!-- What WhatsApp and Facebook show when the link is shared. These need full addresses, so change them on every page if the site moves to another domain. -->
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Nissi Foundation">
 <meta property="og:title" content="Nissi Foundation: care that comes to the village">
@@ -28,25 +28,22 @@
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="top">
-  <a class="logo" href="#main"><img src="img/nissi-foundation-mark.svg" alt="" width="42" height="54"><span>Nissi<br>Foundation</span></a>
+  <a class="logo" href="index.html" aria-current="page"><img src="img/nissi-foundation-mark.svg" alt="" width="42" height="54"><span>Nissi<br>Foundation</span></a>
   <nav class="links" aria-label="Main">
-    <a href="#foundation">Foundation</a>
-    <a href="#work">What we do</a>
-    <a href="#team">Team</a>
-    <a href="#help">Needs</a>
-    <a href="#camps">Past camps</a>
-    <a href="#volunteer">Volunteer</a>
+    <a href="work.html">What we do</a>
+    <a href="camps.html">Camps</a>
+    <a href="about.html">About us</a>
+    <a href="volunteer.html">Volunteer</a>
   </nav>
-  <a class="btn lime" href="#give">Give</a>
+  <a class="btn lime" href="give.html">Give</a>
   <details class="menu">
     <summary><span class="when-shut">Menu</span><span class="when-open">Close</span></summary>
     <nav aria-label="Phone">
-    <a href="#foundation">Foundation</a>
-    <a href="#work">What we do</a>
-    <a href="#team">Team</a>
-    <a href="#help">Needs</a>
-    <a href="#camps">Past camps</a>
-    <a href="#volunteer">Volunteer</a>
+    <a href="index.html" aria-current="page">Home</a>
+    <a href="work.html">What we do</a>
+    <a href="camps.html">Camps</a>
+    <a href="about.html">About us</a>
+    <a href="volunteer.html">Volunteer</a>
     <a href="#contact">Contact</a>
     </nav>
   </details>
@@ -63,8 +60,8 @@
       <h1>Care that comes to the village</h1>
       <p>Nissi Foundation works with Ugandan communities on health, clean water, safe toilets and healthier homes.</p>
       <div class="row">
-        <a class="btn lime big" href="#give" data-cause="camp">Give to the next camp</a>
-        <a class="plain" href="#work">See what we do</a>
+        <a class="btn lime big" href="give.html">Give to the next camp</a>
+        <a class="plain" href="work.html">See what we do</a>
       </div>
     </div>
   </div>
@@ -73,7 +70,7 @@
 
 <!-- The photograph and the white page are two halves of one torn sheet. They part, and this section is waiting between them. -->
 <section class="under impact-stage" aria-labelledby="statement">
-  <span id="foundation" class="stop"></span>
+  <span class="stop"></span>
   <div class="pin">
     <div class="wrap impact" data-rise=".4" data-fade>
       <p class="figure"><strong>6,000+</strong> patients seen at free village camps</p>
@@ -89,12 +86,12 @@
   <div class="dome-pin">
     <!-- Stands around the pile of prints while it is closed -->
     <p class="dome-lead"><span>Behind every number,</span> <span>there is a face.</span></p>
-    <!-- Notes on the thread. The same facts appear under "Where we have been"; keep the two in step. On a phone only the first two show here. -->
+    <!-- Notes on the thread: what every camp promises. On a phone only the first two show here. -->
     <ul class="notes">
-      <li class="lime"><strong>459 people</strong> at one camp in Gingo Village, 2024</li>
-      <li class="blue"><strong>4 days</strong> of care in Gulu, 2024</li>
-      <li class="sand"><strong>16 Feb 2026</strong> a camp day in Luwero District</li>
-      <li class="mist"><strong>Namutumba</strong> where girls made their own pads</li>
+      <li class="lime"><strong>Free care</strong> no one pays to be examined</li>
+      <li class="blue"><strong>Free tests</strong> and medicine, on the day</li>
+      <li class="sand"><strong>Close to home</strong> a tree, a school or a hall becomes the clinic</li>
+      <li class="mist"><strong>Lasting lessons</strong> to help keep illness away</li>
     </ul>
     <ul class="prints">
       <li><button type="button" data-w="1500" data-h="1000"><img src="img/dome/high-five.webp" width="480" height="360" loading="lazy" draggable="false" alt="A high five across the medicine table."></button></li>
@@ -116,7 +113,7 @@
     </ul>
     <div class="dome-text">
       <h2 id="dome-title">Come and spend a day at camp</h2>
-      <p>A tree for shade, a table, and someone who listens. Turn the photographs, or open one to look closer.</p>
+      <p><span class="roomy">A tree for shade, a table, and someone who listens.</span> Turn the photographs, or open one to look closer.</p>
       <div class="steps" hidden>
         <button type="button" data-turn="1" aria-label="Turn the photographs back"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
         <button type="button" data-turn="-1" aria-label="Turn the photographs on"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
@@ -125,248 +122,36 @@
   </div>
 </section>
 
-<div class="pair">
-<section class="ground" data-move data-held aria-labelledby="origin-title">
-  <div class="place"><img data-p src="img/scene-baby-1000.webp" srcset="img/scene-baby-1000.webp 1000w, img/scene-baby.webp 2000w" sizes="max(100vw,150svh)" width="2000" height="1333" loading="lazy" alt="A father holds his baby on his lap while a health worker leans in to examine the child"></div>
-  <div class="over-place"><div class="wrap"><h2 id="origin-title" class="key">Nissi Medical Outreach began in 2018, with a few medical students and one village.</h2></div></div>
-    <div class="since">
-      <div class="origin"><img src="img/nissi-medical-outreach.webp" width="300" height="359" loading="lazy" alt=""><p>It is one of the services of Nissi Foundation: free medical camps for people who live far from a health centre.</p></div>
-      <dl data-r>
-        <div><dt>Free medical care</dt><dd>At a camp, no one pays to be examined, tested or given medicine.</dd></div>
-        <div><dt>Close to home</dt><dd>A tree, a school or a mud-walled hall becomes the clinic.</dd></div>
-        <div><dt>Teaching that remains</dt><dd>Nurses teach hygiene, nutrition and how to prevent disease.</dd></div>
-      </dl>
-    </div>
-</section>
-
 <dialog class="look" aria-label="Photograph">
   <figure><img alt=""><figcaption></figcaption></figure>
   <form method="dialog"><button class="btn white">Close</button></form>
 </dialog>
 
-<section id="work" class="work over">
-  <div class="wall" aria-hidden="true"><i><b></b></i></div>
-  <div class="wrap">
-    <div class="split">
-      <h2>Health, clean water and healthier homes</h2>
-      <p class="intro">People fall sick again when the water is dirty and there is no toilet. So we work on both the illness and its causes.</p>
-    </div>
-    <ul class="core">
-      <li class="now"><div><h3>Medical outreaches and mobile camps</h3><p>Clinicians and medicine travel to the community.</p></div><img src="img/tree-table.webp" width="1080" height="810" loading="lazy" alt="Two health workers sit with a woman at a wooden table under the trees"></li>
-      <li><div><h3>Community health education</h3><p>Teaching that helps people prevent disease.</p></div><img src="img/lesson.webp" width="1080" height="1080" loading="lazy" alt="Young people gather closely around two women during a lesson outdoors"></li>
-      <li><div><h3>Family health improvement</h3><p>Support that follows the whole household.</p></div><img src="img/mother-baby.webp" width="1500" height="1000" loading="lazy" alt="A health worker smiles with a mother and her baby in a mud-walled room"></li>
-    </ul>
-  </div>
-
-  <div id="care" class="sheet slant" data-move>
-    <div class="hall"><img data-p src="img/scene-hall-1000.webp" srcset="img/scene-hall-1000.webp 1000w, img/scene-hall.webp 2000w" sizes="(max-width:1000px) 100vw, 75vw" width="2000" height="1333" loading="lazy" alt="Two health workers in white coats see a young boy at a wooden table"></div>
-    <div class="wrap care">
-    <div class="care-text">
-      <h3 class="minor">Specialised medical care</h3>
-      <ul>
-        <li><h4>Mothers and children</h4><p>Prenatal checkups, safe delivery support, immunisation drives and care after birth.</p></li>
-        <li><h4>Teeth and mouth</h4><p>Free checkups, extractions and teaching on oral hygiene.</p></li>
-        <li><h4>Eyes</h4><p>Vision screening, reading glasses and basic eye drops.</p></li>
-        <li><h4>Menstrual hygiene</h4><p>Girls and women learn to make reusable pads and receive dignity kits.</p></li>
-        <li><h4>Mental health</h4><p>Trauma counselling, mentorship and emotional support for families and youth.</p></li>
-        <li><h4>Youth and reproductive health</h4><p>Teaching suited to each age, and work to prevent early marriage.</p></li>
-      </ul>
-    </div>
-    </div>
-  </div>
-
-  <div id="homes" class="village">
-    <div class="wrap village-head">
-      <h3 class="minor">Water, toilets and <span class="nb">cared-for</span> homes</h3>
-      <p>Good health is kept at home. We work with households on how they cook, clean and care for the ground around them.</p>
-      <div class="steps" hidden>
-        <button type="button" data-step="-1" aria-label="Previous photos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
-        <button type="button" data-step="1" aria-label="More photos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
-      </div>
-    </div>
-    <!-- Prints standing on one stretch of ground, walked through sideways -->
-    <div class="walk" role="region" aria-label="Our work on water, toilets and homes" tabindex="0">
-      <ul class="scene">
-        <li><img src="img/homes/borehole.webp" width="800" height="600" loading="lazy" alt="A hand pump on a concrete apron"><div><h4>Wells and boreholes</h4><p>Built new, or repaired where they have failed.</p></div></li>
-        <li><img src="img/homes/toilets.webp" width="800" height="600" loading="lazy" alt="A block of latrines with a tall vent pipe behind each one"><div><h4>Toilets</h4><p>VIP latrines for communities and schools.</p></div></li>
-        <li><img src="img/homes/dish-rack.webp" width="800" height="600" loading="lazy" alt="Pots, plates and cups drying on a wooden rack outdoors"><div><h4>Obutandaalo</h4><p>Raised racks where dishes dry off the ground.</p></div></li>
-        <li><img src="img/homes/tippy-tap.webp" width="680" height="510" loading="lazy" alt="A child pressing a stick with one foot to tip water from a hanging yellow jerrycan"><div><h4>Tippy-taps</h4><p>Hand washing worked by foot, near the toilet.</p></div></li>
-        <li><img src="img/homes/stoves.webp" width="800" height="600" loading="lazy" alt="Two wood-burning stoves with pots on top, in front of a thatched house"><div><h4>Energy-saving stoves</h4><p>Sigiri and lorena stoves that need less fuel.</p></div></li>
-        <li><img src="img/homes/compound.webp" width="800" height="600" loading="lazy" alt="A swept compound ringed by thatched houses, seen from above"><div><h4>Clean compound competitions</h4><p>Neighbours compete for the best-kept home.</p></div></li>
-        <li class="words"><div><h4>Waste pits</h4><p>A proper place for rubbish, away from the house.</p></div></li>
-      </ul>
-    </div>
-    <div class="borrowed" data-move><div class="wrap">
-      <p>These photos show the kind of work we do. They come from free photo libraries, not from our own projects.</p>
-      <details><summary>Photo credits</summary><p>Borehole: <a href="https://wordpress.org/photos/photo/1869cecbc5/">Joan Namunina</a>, <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a>; toilets: <a href="https://commons.wikimedia.org/wiki/File:Ventilated_Improved_Pit_(VIP)_latrine_facility_with_external_vent_pipes.jpg">Maltiba</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>; dish rack: <a href="https://commons.wikimedia.org/wiki/File:Utensils_rack.jpg">Dixon099</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>; tippy-tap: <a href="https://www.flickr.com/photos/31579017@N04/10321935515">Frodo1977</a>, <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>; stoves: <a href="https://commons.wikimedia.org/wiki/File:Clean_Cooking_in_Refugee_Settlement.jpg">Laura Toledano</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>; compound: <a href="https://commons.wikimedia.org/wiki/File:Iteso_Homestead2.jpg">Dixon099</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. All cropped and resized; the tippy-tap photo is also lightened.</p></details>
-    </div></div>
-  </div>
-</section>
-</div>
-
-<section id="team" class="wrap sec">
-  <div class="split">
-  <h2>The people behind the camps</h2>
-  <div class="partners">
-    <h3>Partners who have served with us</h3>
-    <p>Next Generation Ministries and Dr. Rebecca Hunter, for four days of care in Gulu in 2024.</p>
-  </div>
-  </div>
-  <!-- Before launch: add full names and roles. A role left empty does not show. -->
-  <div class="hung">
-  <svg class="line" data-move viewBox="0 0 1000 100" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M0 70 C120 10 210 10 330 50 S560 100 690 46 S900 10 1000 60"/></svg>
-  <ul class="team">
-    <li data-r><div class="pic"><img src="img/baale.webp" width="322" height="310" loading="lazy" alt="Portrait of Dr. Emmanuel Baale in a white coat with a stethoscope"></div><div><h3>Dr. Emmanuel Baale</h3><p>Founder and medical director, Nissi Medical Outreach</p></div></li>
-    <li data-r><div class="pic"><img src="img/Jemba.webp" width="670" height="606" loading="lazy" alt="Portrait of Jemba, smiling, in blue scrubs, glasses and a cap"></div><div><h3>Jemba</h3><p></p></div></li>
-    <li data-r><div class="pic"><img src="img/Lyton.webp" width="431" height="498" loading="lazy" alt="Portrait of Lyton in blue scrubs"></div><div><h3>Lyton</h3><p></p></div></li>
-    <li data-r><div class="pic"><img src="img/Okware.webp" width="421" height="501" loading="lazy" alt="Portrait of Okware, smiling, arms folded"></div><div><h3>Okware</h3><p></p></div></li>
-    <li data-r><div class="pic"><img src="img/Slyvia.webp" width="361" height="378" loading="lazy" alt="Portrait of Slyvia, smiling, in a teal shirt"></div><div><h3>Slyvia</h3><p></p></div></li>
+<!-- The way on to the other pages. The photograph that is chosen grows into the opening of its page. -->
+<nav class="doors" aria-labelledby="doors-title">
+  <h2 id="doors-title" class="wrap">Come further in</h2>
+  <ul>
+    <li><a href="work.html"><img src="img/scene-talk-1000.webp" width="1000" height="666" loading="lazy" alt=""><span><strong>What we do</strong><small>Medical care, teaching, and the work that begins at home.</small></span></a></li>
+    <li><a href="camps.html"><img src="img/scene-class-1000.webp" width="1000" height="666" loading="lazy" alt=""><span><strong>Camps</strong><small>How a camp day goes, and the places we have been.</small></span></a></li>
+    <li><a href="about.html"><img src="img/volunteers.webp" width="900" height="1200" loading="lazy" alt=""><span><strong>About us</strong><small>How it began, who leads it, and the name we carry.</small></span></a></li>
+    <li><a href="volunteer.html"><img src="img/scene-sorting-1000.webp" width="1000" height="905" loading="lazy" alt=""><span><strong>Volunteer</strong><small>There is a job here for your hands too.</small></span></a></li>
   </ul>
-  </div>
-</section>
+</nav>
 
-<svg class="stitch" data-move viewBox="0 0 1000 170" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M-10 40 C120 150 230 150 330 84 S470 -18 520 52 S420 160 480 120 S740 10 1010 104"/></svg>
-
-<section class="dusk" data-move data-through aria-labelledby="need-title">
+<section class="dusk torn" data-move data-through>
+  <div class="scene-clip">
   <div class="place"><img src="img/scene-tent-1000.webp" srcset="img/scene-tent-1000.webp 1000w, img/scene-tent.webp 2000w" sizes="max(100vw,134svh)" width="2000" height="1500" loading="lazy" alt="People wait on chairs under a white tent and outside a blue building on a camp day"><i class="amber"></i><i class="night"></i></div>
-  <div class="over-place"><div class="wrap"><p class="key">By evening the tent comes down. The need does not.</p></div></div>
-  <div id="help" class="wrap">
-  <h2 id="need-title">Where help is needed now</h2>
-  <div class="bento">
-    <article class="t1" data-r>
-      <div>
-        <h3 class="minor">Build a clinic in Mukono</h3>
-        <p>A camp leaves at sunset. A clinic stays. We are raising money for a small health centre, open day and night.</p>
-        <a class="btn lime" href="#give" data-cause="clinic">Help build the clinic</a>
-      </div>
-    </article>
-    <article class="t2" data-r>
-      <img class="photo" src="img/sorting-medicine.webp" width="940" height="853" loading="lazy" alt="Three volunteers sort boxes of medicine on a table">
-      <h3 class="minor">Medicine for the next camp</h3>
-      <p>Malaria tests and treatment, prenatal checks and child wellness for people far from a health centre.</p>
-      <a class="plain" href="#give" data-cause="medicine">Give medicine</a>
-    </article>
-    <article class="t3" data-r>
-      <img class="photo" src="img/training1.webp" width="1016" height="762" loading="lazy" alt="Women and girls hold up the reusable pads they have made">
-      <h3 class="minor">Keep girls in school</h3>
-      <p>In Namutumba, girls learned to make reusable sanitary pads. Help carry that teaching to more schools.</p>
-      <a class="plain" href="#give" data-cause="school">Support a school visit</a>
-    </article>
+  <div class="over-place"><div class="wrap"><h2 class="key">By evening the tent comes down. The need does not.</h2></div></div>
+  <div class="wrap after-dark">
+    <p>Medicine for the next camp, a clinic that stays, girls who can keep going to school. Choose what your gift will carry.</p>
+    <div class="row"><a class="btn lime big" href="give.html">Choose your gift</a><a class="plain" href="give.html#help">See what is needed</a></div>
   </div>
-  </div>
-</section>
-
-<div id="give" class="pair">
-<section class="sheet giving" data-move data-held>
-  <!-- One photograph for each cause, in the order of the choices below. The chosen one shows. -->
-  <div class="view"><img src="img/gift-camp-900.webp" srcset="img/gift-camp-900.webp 900w, img/gift-camp.webp 1700w" sizes="(min-width:1001px) max(55vw,150svh), 100vw" width="1700" height="1133" loading="lazy" alt="A nurse in blue scrubs teaches a seated crowd of women and children outside a mud-walled building"><img src="img/gift-clinic-900.webp" srcset="img/gift-clinic-900.webp 900w, img/gift-clinic.webp 1700w" sizes="(min-width:1001px) max(55vw,150svh), 100vw" width="1700" height="1133" loading="lazy" alt="A health worker in a white coat examines a young boy while his family looks on"><img src="img/gift-medicine-900.webp" srcset="img/gift-medicine-900.webp 900w, img/gift-medicine.webp 1700w" sizes="(min-width:1001px) max(55vw,150svh), 100vw" width="1700" height="1133" loading="lazy" alt="A health worker and a mother share a high five across a table of medicine"><img src="img/gift-school-900.webp" srcset="img/gift-school-900.webp 900w, img/gift-school.webp 1700w" sizes="(min-width:1001px) max(55vw,150svh), 100vw" width="1700" height="1275" loading="lazy" alt="Schoolgirls stand in front of a white tent, holding up the reusable pads they have made"></div>
-  <div class="wrap give">
-  <!-- Online payment: paste the foundation's own https links below. While a link is empty, that option stays hidden and giving goes through WhatsApp. -->
-  <form id="gift" data-pesapal="" data-worldremit="">
-    <h2 class="key">What will your gift carry?</h2>
-    <fieldset class="causes">
-      <legend class="unseen">Where should it go?</legend>
-      <div class="opts">
-        <label class="opt"><input type="radio" name="cause" value="camp" checked><span>The next camp</span></label>
-        <label class="opt"><input type="radio" name="cause" value="clinic"><span>A clinic in Mukono</span></label>
-        <label class="opt"><input type="radio" name="cause" value="medicine"><span>Medicine</span></label>
-        <label class="opt"><input type="radio" name="cause" value="school"><span>School visits</span></label>
-      </div>
-    </fieldset>
-    <div class="side">
-      <fieldset>
-        <legend>How often?</legend>
-        <div class="opts bar">
-          <label class="opt"><input type="radio" name="often" value="once" checked><span>Once</span></label>
-          <label class="opt"><input type="radio" name="often" value="monthly"><span>Monthly</span></label>
-        </div>
-      </fieldset>
-      <fieldset>
-        <legend>Currency</legend>
-        <div class="opts bar">
-          <label class="opt"><input type="radio" name="cur" value="UGX" checked><span>UGX</span></label>
-          <label class="opt"><input type="radio" name="cur" value="USD"><span>USD</span></label>
-        </div>
-      </fieldset>
-    </div>
-    <fieldset>
-      <legend>How much?</legend>
-      <div class="opts bar amounts">
-        <label class="opt"><input type="radio" name="amt" value="0"><span>40,000</span></label>
-        <label class="opt"><input type="radio" name="amt" value="1" checked><span>100,000</span></label>
-        <label class="opt"><input type="radio" name="amt" value="2"><span>200,000</span></label>
-        <label class="opt"><input type="radio" name="amt" value="3"><span>400,000</span></label>
-      </div>
-      <label class="other"><span>Other amount</span><b id="unit">UGX</b><input id="other" type="text" inputmode="decimal" maxlength="13" placeholder="0" autocomplete="off"></label>
-    </fieldset>
-    <p id="covers" aria-live="polite">Helps buy medicine and test kits.</p>
-    <a class="btn big lime" id="giveBtn" href="https://wa.me/256782862777?text=Hello%20Nissi%2C%20I%20would%20like%20to%20give%20UGX%20100%2C000%20for%20the%20next%20camp.">Give UGX 100,000</a>
-    <small id="how">Opens WhatsApp with your message ready. The team will help you complete your gift.</small>
-    <ul class="pay" hidden>
-      <li id="payPesapal" hidden><img src="img/pesapal.png" width="500" height="180" loading="lazy" alt=""><span>Your gift is paid through Pesapal.</span></li>
-      <li id="payWorldremit" hidden><img src="img/WorldRemit.png" width="500" height="153" loading="lazy" alt=""><a href="#give">Send from abroad with WorldRemit</a></li>
-    </ul>
-    <p id="orWhatsApp" hidden><a href="https://wa.me/256782862777?text=Hello%20Nissi%2C%20I%20would%20like%20to%20give.">Or arrange it on WhatsApp</a></p>
-  </form>
-  </div>
-</section>
-
-<section id="volunteer" class="over sec" data-stage>
-  <div class="wall" aria-hidden="true"><i><b></b></i></div>
-  <div class="wrap">
-  <div class="split top-line">
-    <h2>You do not have to be a doctor</h2>
-    <div class="intro">
-      <p>Camps need clinicians. They also need people to sew, teach, carry tables and tents, translate and register patients. Tell us what you can do and where you live.</p>
-      <a class="btn big" href="https://wa.me/256782862777?text=Hello%20Nissi%2C%20I%20would%20like%20to%20volunteer.">Offer to serve</a>
-    </div>
-  </div>
-  <div class="table">
-  <div class="satin heart" data-satin="heart"><img src="img/heart.webp" width="900" height="800" loading="lazy" alt=""></div>
-  <ul class="faces">
-    <li data-drift="0"><div class="face"><img src="img/training3.webp" width="1016" height="762" loading="lazy" alt="A woman in a pink dress sews a reusable pad beside a sewing machine while others hold up finished ones"></div><span>Sew reusable pads</span></li>
-    <li data-drift=".07"><div class="face"><img src="img/counting-medicine.webp" width="640" height="981" loading="lazy" alt="A volunteer in a patterned shirt sorts boxes of medicine on a wooden table"></div><span>Count out medicine</span></li>
-    <li data-drift=".05"><div class="face"><img src="img/training6.webp" width="765" height="1020" loading="lazy" alt="Young people sit in a circle on mats outdoors around a sheet of red cloth during a lesson"></div><span>Teach a class outdoors</span></li>
-    <li data-drift=".02"><div class="face"><img src="img/training2.webp" width="1016" height="762" loading="lazy" alt="A woman in a pink dress marks out a pattern on cloth at a table outside"></div><span>Measure and cut cloth</span></li>
-  </ul>
-  </div>
-  </div>
-</section>
-</div>
-
-<section id="camps" class="sheet climb" data-move data-through>
-  <div class="wrap camps">
-  <div class="lead" data-r>
-    <h2>Where we have been</h2>
-    <p><strong>459</strong>people came to a free medical camp in Gingo Village, Mityana, in 2024. Each light here is one of them.</p>
-  </div>
-  <!-- 459 marks, one for each person at that camp -->
-  <div class="people" aria-hidden="true"><i></i></div>
-  <ol>
-    <li><time datetime="2026-02-16">16 Feb 2026</time><div><h3 class="minor">Luwero District</h3><p>Triage, prenatal consultations, malaria screening and child wellness checks.</p></div></li>
-    <li><time datetime="2024">2024</time><div><h3 class="minor">Gulu</h3><p>Four days of care with Next Generation Ministries and Dr. Rebecca Hunter.</p></div></li>
-    <li><time datetime="2024">2024</time><div><h3 class="minor">Namutumba</h3><p>Girls made reusable sanitary pads and learned about menstrual health.</p></div></li>
-  </ol>
-  </div>
-</section>
-
-<section class="name" aria-labelledby="name-title">
-  <!-- The cloth is drawn by js/banner.js, which prints the verse on it -->
-  <div class="cloth">
-    <div class="woven wrap">
-      <h2 id="name-title">Why we are called Nissi</h2>
-      <p class="verse">The Lord is my banner</p>
-      <div class="why">
-        <p>After the battle with Amalek, Moses built an altar and named it “The Lord is my banner” (Exodus 17:15). In Hebrew the last word is <i>nissi</i>, my banner.</p>
-        <p>The victory was God’s, and the altar said so. We carry the name for the same reason: whatever good comes of this work, the credit is his.</p>
-      </div>
-    </div>
   </div>
 </section>
 </main>
 
 <footer data-move data-through>
-  <!-- The banner above is torn away from the photograph. This is the white core of that tear; the photograph then rolls slowly behind everything the footer says. -->
+  <!-- The last sheet of the page is torn away from the photograph. This is the white core of that tear; the photograph then rolls slowly behind everything the footer says. -->
   <div class="under foot-photo">
     <div class="page-edge" aria-hidden="true"><i class="fibre" data-peel></i></div>
     <div class="pin"><div class="roll" data-rise=".52"><img src="img/footer-girls.webp" srcset="img/footer-girls-1200.webp 1200w, img/footer-girls.webp 2000w" sizes="max(100vw,176vh)" width="2000" height="1500" loading="lazy" alt="Schoolgirls and a nurse stand together in front of a camp tent, smiling and holding up reusable sanitary pads"></div></div>
@@ -376,12 +161,12 @@
         <div class="foot">
           <div class="hello"><p>We would love to hear from you.</p><a class="btn white big" href="https://wa.me/256782862777?text=Hello%20Nissi%2C%20please%20send%20me%20news%20from%20your%20latest%20camp.">Message us on WhatsApp</a></div>
       <nav aria-label="Footer">
-    <a href="#foundation">Foundation</a>
-    <a href="#work">What we do</a>
-    <a href="#team">Team</a>
-    <a href="#help">Needs</a>
-    <a href="#camps">Past camps</a>
-    <a href="#volunteer">Volunteer</a>
+    <a href="index.html" aria-current="page">Home</a>
+    <a href="work.html">What we do</a>
+    <a href="camps.html">Camps</a>
+    <a href="about.html">About us</a>
+    <a href="volunteer.html">Volunteer</a>
+    <a href="give.html">Give</a>
       </nav>
       <address>
         <a href="tel:+256782862777">+256 782 862777</a>
@@ -391,7 +176,7 @@
       </address>
         </div>
         <div class="end">
-          <a class="logo" href="#main"><img src="img/nissi-foundation-mark.svg" alt="" width="42" height="54"><span>Nissi<br>Foundation</span></a>
+          <a class="logo" href="index.html"><img src="img/nissi-foundation-mark.svg" alt="" width="42" height="54"><span>Nissi<br>Foundation</span></a>
           <!-- Before launch: add the registration number after the name, for example "Registered in Uganda, no. ...". -->
           <p>© 2026 Nissi Foundation</p>
         </div>
@@ -400,7 +185,5 @@
   </div>
 </footer>
 <script src="js/site.js"></script>
-<script src="js/ribbon.js"></script>
-<script src="js/banner.js"></script>
 </body>
 </html>
