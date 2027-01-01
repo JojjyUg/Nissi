@@ -163,9 +163,24 @@ main{position:relative;z-index:3;background:#fff}
 .send{display:flex;flex-wrap:wrap;align-items:center;gap:8px 24px;margin-top:clamp(28px,3vw,42px)}.send small{margin:0}
 
 /* Going from page to page. The rule that turns this on is in the head of each page, so it is known before the page is drawn. */
-.open>img,.ground .place img{view-transition-name:opening}.top{view-transition-name:top}
-::view-transition-group(top){z-index:2;animation-duration:.01s}::view-transition-group(opening){animation-duration:.55s;animation-timing-function:cubic-bezier(.2,.75,.15,1)}
-::view-transition-old(opening),::view-transition-new(opening){height:100%;object-fit:cover}
+.top{view-transition-name:top}
+::view-transition-group(top){z-index:2;animation-duration:.01s}
+@supports selector(:active-view-transition-type(rise)){
+  :root:active-view-transition-type(rise,back)::view-transition{background:#06262b}
+  :root:active-view-transition-type(rise,back)::view-transition-group(root){animation-duration:.65s}
+  :root:active-view-transition-type(rise,back)::view-transition-image-pair(root){isolation:auto}
+  :root:active-view-transition-type(rise,back)::view-transition-old(root),:root:active-view-transition-type(rise,back)::view-transition-new(root){mix-blend-mode:normal;animation:.65s cubic-bezier(.3,.7,.1,1) both;transform-origin:50% 0}
+  :root:active-view-transition-type(rise)::view-transition-new(root){animation-name:sheet-up}
+  :root:active-view-transition-type(rise)::view-transition-old(root){animation-name:page-under}
+  :root:active-view-transition-type(back)::view-transition-old(root){z-index:1;animation-name:sheet-up;animation-direction:reverse;animation-timing-function:cubic-bezier(.9,0,.7,.3)}
+  :root:active-view-transition-type(back)::view-transition-new(root){animation-name:page-under;animation-direction:reverse;animation-timing-function:cubic-bezier(.9,0,.7,.3)}
+  :root:active-view-transition-type(door) :is(.open,.ground){view-transition-name:opening}
+  :root:active-view-transition-type(door) :is(.open,.ground)+.over{view-transition-name:sheet}
+}
+@keyframes sheet-up{from{transform:translateY(100%);clip-path:inset(0 round 60px 60px 0 0)}70%{clip-path:inset(0 round 60px 60px 0 0)}to{transform:none;clip-path:inset(0 round 0)}}
+@keyframes page-under{to{transform:translateY(-7%) scale(.95);opacity:.35}}
+::view-transition-group(opening){animation-duration:.55s;animation-timing-function:cubic-bezier(.2,.75,.15,1)}
+::view-transition-old(opening),::view-transition-new(opening){height:100%;object-fit:cover;object-position:50% 0}
 
 /* Foundation: the largest figure on the page is the one that matters most, so it gets the whole opening */
 .impact-stage{--hold:35svh;z-index:1}

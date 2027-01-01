@@ -100,6 +100,7 @@ if (document.getElementById('offer')) {
 document.querySelector('.doors')?.addEventListener('click', e => {
   const a = e.target.closest('a');
   if (!a || e.ctrlKey || e.metaKey || e.shiftKey) return;
+  try { sessionStorage.setItem('door', a.pathname); } catch {}
   document.querySelectorAll('.doors img').forEach(i => { i.style.viewTransitionName = a.contains(i) ? 'opening' : ''; });
 });
 addEventListener('pageshow', e => { if (e.persisted) document.querySelectorAll('.doors img').forEach(i => { i.style.viewTransitionName = ''; }); });

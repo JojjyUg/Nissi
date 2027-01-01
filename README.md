@@ -18,6 +18,7 @@ Then open http://localhost:8000
 - `volunteer.html`: the jobs, and the form that offers help
 - `css/site.css`: design tokens at the top, then one block per section
 - `js/site.js`: the giving and volunteer forms, phone menu, photo dome and scroll motion. One file for every page; each block runs only where its section is present
+- `js/pages.js`: the move from one page to the next (the motion itself is in `css/site.css`, under "Going from page to page")
 - `js/ribbon.js`: the satin heart
 - `js/banner.js`: the cloth banner under "Why we are called Nissi"
 - `img/`: logo, camp photographs, torn edges and brush strokes. `share.jpg` is the picture shown when the link is shared
